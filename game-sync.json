@@ -1,0 +1,13 @@
+{
+  "site_version": 19,
+  "source_commit": "547a6d4c3f6e32e789d37fa6983bb18224f36f12",
+  "source_published_at": "2026-12-27T16:11:09.425475Z",
+  "game_entry": "play/index.html",
+  "files": 215,
+  "validation": {
+    "javascript_syntax": "passed",
+    "static_assets": "verified",
+    "blob_hashes": "verified",
+    "browser_playthrough": "not performed"
+  }
+}
