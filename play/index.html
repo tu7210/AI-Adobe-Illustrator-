@@ -979,6 +979,57 @@ body #overlay #modal{flex:0 1 auto!important;min-height:0!important;max-height:1
 body.dialog-open{overflow:hidden!important}
 body.ending-view #overlay{align-items:flex-start!important}
 @media(max-width:600px),(max-height:760px){#modal .vn-top .vn-portrait,#modal .vn-top .vn-inset{max-height:min(32dvh,220px)!important}#modal .vn-copy118{overflow-wrap:anywhere}#modal .vn-choices button{min-height:44px}#modal .vn-top{gap:6px!important}}
+</style><style id="repair314">
+html:has(body.dialog-open){overflow:hidden!important;overscroll-behavior:none}
+body.dialog-open{overscroll-behavior:none!important}
+body #overlay{position:fixed!important;inset:var(--visualTop313,0px) 0 auto 0!important;width:100%!important;height:var(--viewport307,100dvh)!important;max-height:var(--viewport307,100dvh)!important;box-sizing:border-box!important;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important;overflow:hidden!important;align-items:center!important;justify-content:center!important}
+body #overlay #modal{max-height:calc(var(--viewport307,100dvh) - max(12px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)))!important;max-width:min(100%,770px);min-width:0!important;min-height:0!important;box-sizing:border-box!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;touch-action:pan-y}
+body.dialog-open:has(.studioEditor215) #overlay #modal,body.dialog-open:has(.paint119) #overlay #modal{touch-action:auto}
+body.ending-view #overlay{padding:0!important;align-items:flex-start!important}
+body.ending-view #modal{height:100%!important;max-width:none!important}
+body[class*="vn-mode-"] #overlay #modal:has(> .vn-scene){display:flex!important;flex-direction:column!important;overflow:hidden!important;padding:0!important;scrollbar-gutter:auto}
+#modal>.vn-scene{display:flex!important;flex-direction:column!important;min-height:0!important;flex:0 1 auto!important;max-height:calc(var(--viewport307,100dvh) - max(12px,env(safe-area-inset-top)) - max(14px,env(safe-area-inset-bottom)) - 8px)!important;overflow:hidden!important;box-sizing:border-box!important;padding:10px!important;gap:0!important}
+#modal>.vn-scene>.vn-top{flex:0 0 auto;min-height:0!important;max-height:min(29dvh,205px)!important;overflow:hidden!important;box-sizing:border-box!important;padding:4px!important}
+#modal>.vn-scene .vn-portrait,#modal>.vn-scene .vn-inset{min-height:0!important;height:auto!important;max-height:min(25dvh,175px)!important;aspect-ratio:auto!important;overflow:hidden!important;margin:0!important}
+#modal>.vn-scene .vn-portrait .pixel-portrait-wrap{height:100%!important;max-height:min(25dvh,175px)!important}
+#modal>.vn-scene .vn-portrait img,#modal>.vn-scene .vn-inset img{max-height:min(25dvh,175px)!important;object-fit:contain!important;width:auto;max-width:100%}
+#modal>.vn-scene>.vn-box{position:relative!important;inset:auto!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;min-height:0!important;margin-top:12px!important;padding:17px 9px 8px!important;overflow:visible!important}
+#modal>.vn-scene .vn-copy118{min-height:0!important;flex:1 1 auto!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;line-height:1.55;overflow-wrap:break-word;scrollbar-width:thin}
+#modal>.vn-scene .vn-copy118 p{margin:.45em 0}
+#modal>.vn-scene .vn-choices{flex:0 0 auto;max-height:min(36dvh,230px);overflow-y:auto!important;overscroll-behavior:contain;gap:6px!important;margin-top:6px!important;padding:2px 3px 4px 1px!important}
+#modal>.vn-scene .vn-choices button,#modal>.vn-scene .readContinue182{min-height:44px!important;padding:5px 9px!important;overflow-wrap:anywhere;line-height:1.35!important}
+#modal>.vn-scene .skipLine180,#modal>.vn-scene .readContinue182,#modal>.vn-scene .historyBtn220{flex:0 0 auto}
+#modal>.vn-scene .historyPane220{min-height:0;max-height:26dvh!important;overflow:auto;flex:0 1 auto}
+#modal .social-status121,#modal .compose-grid121>p,#modal .social-profile121,#modal .social-banner121 small{word-break:normal;overflow-wrap:break-word;white-space:normal;min-width:0}
+#modal .compose-grid121>p{grid-column:1/-1;width:100%;line-height:1.55}
+.readCue182{top:calc(var(--visualTop313,0px) + var(--viewport307,100dvh) - max(18px,env(safe-area-inset-bottom)))!important;bottom:auto!important;transform:translate(-50%,-100%)!important;max-height:calc(var(--viewport307,100dvh) - 36px)!important;overflow:auto!important}
+@media(max-width:600px),(max-height:760px){
+ body #overlay #modal{width:100%!important}
+ #modal>.vn-scene{padding:7px!important}
+ #modal>.vn-scene>.vn-top{max-height:min(24dvh,154px)!important}
+ #modal>.vn-scene .vn-portrait,#modal>.vn-scene .vn-inset,#modal>.vn-scene .vn-portrait .pixel-portrait-wrap,#modal>.vn-scene .vn-portrait img,#modal>.vn-scene .vn-inset img{max-height:min(21dvh,130px)!important}
+ #modal>.vn-scene .vn-copy118{font-size:15px!important;line-height:1.5}
+ #modal>.vn-scene .vn-choices{grid-template-columns:minmax(0,1fr)!important;max-height:36dvh!important}
+ #modal>.vn-scene .vn-name{font-size:13px!important}
+ #modal .vn-compact118{grid-template-columns:1fr 1fr!important;gap:5px!important;padding:8px!important;overflow:auto!important;max-height:100%!important}
+ #modal .vn-compact118 .vn-miniart118,#modal .vn-compact118 .vn-miniportrait118{height:min(18dvh,90px)!important;width:100%!important;aspect-ratio:auto!important;grid-row:1}
+ #modal .vn-compact118 .vn-compacttext118{grid-column:1/-1;grid-row:2;min-width:0}
+ #modal .vn-compact118 .vn-miniportrait118{grid-column:2}
+ #modal .social-banner121{flex-wrap:wrap;gap:4px}
+ #modal .social-profile121{text-align:left}
+}
+@media(max-height:450px){#modal>.vn-scene>.vn-top{max-height:18dvh!important}#modal>.vn-scene .vn-portrait,#modal>.vn-scene .vn-inset,#modal>.vn-scene .vn-portrait img,#modal>.vn-scene .vn-inset img{max-height:15dvh!important}#modal>.vn-scene .vn-choices{max-height:43dvh!important}}
+@media(max-height:450px){
+ #modal>.vn-scene>.vn-top{max-height:16dvh!important}
+ #modal>.vn-scene .vn-portrait,#modal>.vn-scene .vn-inset,#modal>.vn-scene .vn-portrait .pixel-portrait-wrap,#modal>.vn-scene .vn-portrait img,#modal>.vn-scene .vn-inset img{max-height:12dvh!important}
+ #modal>.vn-scene{overflow-y:auto!important}
+ #modal>.vn-scene>.vn-box{flex:1 0 auto!important;margin-top:6px!important;padding:12px 6px 5px!important}
+ #modal>.vn-scene .vn-copy118{min-height:64px!important;max-height:32dvh!important}
+ #modal>.vn-scene .vn-choices{max-height:36dvh!important}
+}
+@media(max-height:450px) and (min-width:540px){
+ #modal>.vn-scene .vn-choices{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
 </style></head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
@@ -2168,7 +2219,7 @@ function pixter121(tab='all',message=''){
  $('#modal').querySelectorAll('[data-comment121]').forEach(b=>b.onclick=()=>comment121(b.dataset.comment121,tab));
 }
 function comment121(id,tab){const old=S.social121.comments[id]||[];show('Pixter｜留言',`<p>留言只保存在遊戲中。</p><textarea id="commentText121" class="social-input121" maxlength="80" rows="3" placeholder="想說什麼？" ${old.length>=3?'disabled':''}></textarea><p>${old.length}/3 則自己的留言</p>`,'<button id="commentSend121" '+(old.length>=3?'disabled':'')+'>送出</button><button id="commentBack121">返回</button>');$('#commentBack121').onclick=()=>pixter121(tab);$('#commentSend121').onclick=()=>{const t=$('#commentText121').value.trim();if(!t||old.length>=3)return;S.social121.comments[id]=[...old,t];save();pixter121(tab,'留言已保存。')};}
-function compose121(){const already=ownPosts121().some(p=>p.day===S.day);const items=S.paintings119.map((p,i)=>publishable303(p)?`<label class="compose-card121"><input type="radio" name="art121" value="${i}" ${i===S.paintings119.findIndex(publishable303)?'checked':''} ${ownPosts121().some(x=>x.pixels===p.pixels)?'disabled':''}><canvas width="24" height="24" data-compose121="${i}"></canvas><span>作品 ${i+1}${ownPosts121().some(x=>x.pixels===p.pixels)?'・已發布':''}</span></label>`:'').join('');show('Pixter｜發布作品',`<p>選擇自己的作品。每幕一篇、每件作品僅能發布一次。投稿增加流量 1，熱門作品（至少 20 讚）增加 2。已交付客戶或出售的作品僅保留在作品集作紀錄，不可再次發布。</p>${already?'<p>本幕已發布一篇，下一幕再分享吧。</p>':''}<div class="compose-grid121">${items||'<p>沒有可發布的作品。空白收藏、已交付、已出售及已發布的作品不符合資格。</p>'}</div><textarea id="caption121" class="social-input121" rows="2" maxlength="100" placeholder="今天想說些什麼？"></textarea>`,'<button id="publish121" '+(already||!items?'disabled':'')+'>發布</button><button id="composeDraw121">去畫畫</button><button id="composeBack121">返回</button>');$('#modal').querySelectorAll('[data-compose121]').forEach(c=>paintDraw119(c,S.paintings119[+c.dataset.compose121].pixels));$('#composeBack121').onclick=()=>pixter121();$('#composeDraw121').onclick=paintEditor119;$('#publish121').onclick=()=>{const r=$('#modal').querySelector('input[name="art121"]:checked:not(:disabled)');if(r&&publish121(+r.value,$('#caption121').value))pixter121('mine','發布成功！本篇流量獎勵 '+ownPosts121().at(-1).viralCredit300+'，目前流量 '+S.viral+'。');else $('#caption121').placeholder='請選擇尚未交付、出售或發布的非空白作品。'};}
+function compose121(){const already=ownPosts121().some(p=>p.day===S.day);const items=S.paintings119.map((p,i)=>publishable303(p)?`<label class="compose-card121"><input type="radio" name="art121" value="${i}" ${i===S.paintings119.findIndex(publishable303)?'checked':''} ${ownPosts121().some(x=>x.pixels===p.pixels)?'disabled':''}><canvas width="24" height="24" data-compose121="${i}"></canvas><span>作品 ${i+1}${ownPosts121().some(x=>x.pixels===p.pixels)?'・已發布':''}</span></label>`:'').join('');show('Pixter｜發布作品',`<p>選擇自己的作品。每幕一篇、每件作品僅能發布一次。投稿增加流量 1，熱門作品（至少 20 讚）增加 2。<br>已交付客戶或已出售的作品會保留在作品集，但不能再次發布。</p>${already?'<p>本幕已發布一篇，下一幕再分享吧。</p>':''}<div class="compose-grid121">${items||'<p>沒有可發布的作品。空白收藏、已交付、已出售及已發布的作品不符合資格。</p>'}</div><textarea id="caption121" class="social-input121" rows="2" maxlength="100" placeholder="今天想說些什麼？"></textarea>`,'<button id="publish121" '+(already||!items?'disabled':'')+'>發布</button><button id="composeDraw121">去畫畫</button><button id="composeBack121">返回</button>');$('#modal').querySelectorAll('[data-compose121]').forEach(c=>paintDraw119(c,S.paintings119[+c.dataset.compose121].pixels));$('#composeBack121').onclick=()=>pixter121();$('#composeDraw121').onclick=paintEditor119;$('#publish121').onclick=()=>{const r=$('#modal').querySelector('input[name="art121"]:checked:not(:disabled)');if(r&&publish121(+r.value,$('#caption121').value))pixter121('mine','發布成功！本篇流量獎勵 '+ownPosts121().at(-1).viralCredit300+'，目前流量 '+S.viral+'。');else $('#caption121').placeholder='請選擇尚未交付、出售或發布的非空白作品。'};}
 function chatUnread121(k){return CHATS121.filter(c=>c[1]<=S.day&&(!k||c[2]===k)&&!S.social121.replies[c[0]]).length;}
 function chatList121(){show('電腦｜好友訊息',`<div class="social-banner121"><div><b>紙飛機</b><small>不只工作，也有日常。</small></div><b>${chatUnread121()} 則待回覆</b></div><div class="chat-list121">${['friend','mom','studio'].map(k=>{const msgs=CHATS121.filter(c=>c[1]<=S.day&&c[2]===k),n=chatUnread121(k);return `<button data-chat121="${k}">${avatar121(k)}<span><b>${PEOPLE121[k].name}</b><small>${esc121(msgs.length?msgs.at(-1)[3]:'尚無訊息')}</small></span>${n?`<strong>${n}</strong>`:''}</button>`}).join('')}</div>`,socialBack121());bindBack121();$('#modal').querySelectorAll('[data-chat121]').forEach(b=>b.onclick=()=>chatThread121(b.dataset.chat121));}
 function reply121(id,i){const c=CHATS121.find(x=>x[0]===id),o=c?.[4][i];if(!c||!o||c[1]>S.day||S.social121.replies[id]||S.finished)return false;S.social121.replies[id]={i,day:S.day};Object.entries(o[2]).forEach(([k,n])=>addDelta121(k,n));if(o[3])mark110(o[3]);recordChoice('好友訊息｜'+PEOPLE121[c[2]].name,o[0]);render();return true;}
@@ -3950,7 +4001,7 @@ function scale215(p,n){const m=paintSize195(p);return Array.from({length:n*n},(_
 function difference215(a,b){if(!a||!b)return 0;const n=paintSize195(b),x=scale215(a,n);return [...b].reduce((acc,c,i)=>acc+(c!==x[i]),0)/(n*n);}
 const MOTIF_GRID294=22;
 let motifLibrary294=null,motifMemo294=new Map();
-function motifSignature294(p){
+function motifSignature294(p,structural=false){
  const n=Math.sqrt(p.length),M=MOTIF_GRID294;
  if(!Number.isInteger(n)||n<8)return null;
  const a=[...p].map(x=>parseInt(x,36)||0);
@@ -3978,7 +4029,20 @@ function motifSignature294(p){
   edge[k]=[i>0?ink[k-1]:0,i<M-1?ink[k+1]:0,j>0?ink[k-M]:0,j<M-1?ink[k+M]:0].some(x=>x!==v)?1:0;
  }
  function dilate(v){return Uint8Array.from(v,(value,k)=>{if(value)return 1;const x=k%M,y=Math.floor(k/M);return (x>0&&v[k-1])||(x<M-1&&v[k+1])||(y>0&&v[k-M])||(y<M-1&&v[k+M])?1:0;});}
- return {grid,edge,near:dilate(grid),nearEdge:dilate(edge),aspect:w/h,density:count/(w*h)};
+ const result={grid,edge,near:dilate(grid),nearEdge:dilate(edge),aspect:w/h,density:count/(w*h)};
+ if(structural){
+  // Max-pool only for topology checks. A one-pixel stem can vanish in nearest-neighbor sampling.
+  const plantGrid=new Uint8Array(M*M),plantEdge=new Uint8Array(M*M);
+  for(let y=0;y<M;y++)for(let x=0;x<M;x++){
+   const i=y*M+x,xa=l+Math.floor(x*w/M),xb=l+Math.min(w,Math.ceil((x+1)*w/M)),ya=t+Math.floor(y*h/M),yb=t+Math.min(h,Math.ceil((y+1)*h/M));
+   for(let Y=ya;Y<yb;Y++)for(let X=xa;X<xb;X++){
+    const k=Y*n+X,v=a[k];if(!v)continue;plantGrid[i]=1;
+    if((X===0||a[k-1]!==v)||(X===n-1||a[k+1]!==v)||(Y===0||a[k-n]!==v)||(Y===n-1||a[k+n]!==v))plantEdge[i]=1;
+   }
+  }
+  result.plantGrid=plantGrid;result.plantEdge=plantEdge;
+ }
+ return result;
 }
 function overlap294(a,b,an,bn){let x=0,y=0,px=0,py=0;for(let i=0;i<a.length;i++){if(a[i]){x++;if(bn[i])px++;}if(b[i]){y++;if(an[i])py++;}}return x&&y?(px/x+py/y)/2:0;}
 function compareMotif294(a,b){
@@ -4111,9 +4175,80 @@ function catEarProfile312(sig){
  // Two raised ears, with a deep gap across the crown, unlike shallow page folds.
  return left<=7&&right<=7&&crown<13&&crown-Math.max(left,right)>=5;
 }
+function plantEvidence314(sig){
+ if(!sig||!Number.isFinite(sig.aspect)||sig.aspect<.25||sig.aspect>1.8)return false;
+ const M=MOTIF_GRID294;
+ function inspect(g,e){
+  const rows=[];
+  for(let y=0;y<M;y++){
+   const xs=[],edges=new Set();for(let x=0;x<M;x++){if(g[y*M+x])xs.push(x);if(e[y*M+x])edges.add(x);}
+   rows.push({l:xs.length?xs[0]:M,r:xs.length?xs.at(-1):-1,n:xs.length,xs,edges});
+  }
+  function horizontal(y,l,r){
+   const edges=rows[y].edges;let total=0,run=0,best=0;
+   for(let x=l;x<=r;x++){if(edges.has(x))total++;if(edges.has(x)||(edges.has(x-1)&&edges.has(x+1))){run++;best=Math.max(best,run);}else run=0;}
+   return [total/(r-l+1),best/(r-l+1)];
+  }
+  // A plant needs a lower vessel: a substantial rim, both sides, and a closed base.
+  for(let y=9;y<=17;y++){
+   const {l,r,n}=rows[y],w=r-l+1,cx=(l+r)/2;
+   if(w<10||n<w*.65)continue;
+   const [coverage,run]=horizontal(y,l,r);if(coverage<.65||run<.50)continue;
+   // Immediately above the rim there must be a narrower, connected stem/leaf junction,
+   // rather than a broad roof or the continuous cheek/forehead of an animal.
+   let stem=false;
+   for(let sy=Math.max(0,y-2);sy<y;sy++){
+    const row=rows[sy],sw=row.r-row.l+1;
+    if(row.n&&sw<=w*.76&&Math.abs((row.l+row.r)/2-cx)<=w*.30&&row.xs.some(x=>Math.abs(x-cx)<=w*.23)){stem=true;break;}
+   }
+   if(!stem)continue;
+   // Leaves or flowers must spread away from the stem in the upper part; a stick in a box is not enough.
+   if(!rows.slice(0,y-1).some(q=>q.n&&q.r-q.l+1>=w*.58))continue;
+   for(let b=y+4;b<Math.min(M,y+11);b++){
+    const base=rows[b],bw=base.r-base.l+1;
+    if(b<15||bw<w*.44||bw>w*1.08||Math.abs((base.l+base.r)/2-cx)>2.5)continue;
+    const [bc,br]=horizontal(b,base.l,base.r);if(bc<.60||br<.47)continue;
+    // A small ground shadow can extend below the base. A stem extending below it cannot.
+    if(b<17&&(b>=M-1||rows[b+1].n>=w*.44))continue;
+    if(b<=M-4&&rows.slice(-3).every(q=>q.n>0&&(q.r-q.l+1)<=w*.40))continue;
+    let side=0;
+    for(let j=y+1;j<b;j++){const q=rows[j],f=(j-y)/(b-y);
+     if(q.n&&Math.abs(q.l-(l+(base.l-l)*f))<=2.8&&Math.abs(q.r-(r+(base.r-r)*f))<=2.8&&q.r-q.l+1>=w*.43)side++;
+    }
+    if(side>=Math.max(3,(b-y-1)*.66))return true;
+   }
+  }
+  return false;
+ }
+ return inspect(sig.grid,sig.edge)||!!(sig.plantGrid&&inspect(sig.plantGrid,sig.plantEdge));
+}
+function mugConflict314(sig){
+ if(!sig)return false;
+ const M=MOTIF_GRID294,g=sig.grid,edge=sig.edge;
+ const rows=Array.from({length:M},(_,y)=>{const xs=[];for(let x=0;x<M;x++)if(g[y*M+x])xs.push(x);return xs.length?[xs[0],xs.at(-1)]:[M,-1];});
+ // A mug handle projects sideways from a stable body, and stops well above its bottom.
+ // The one-sided projection must be sustained, not simply a corner or a book's tilted edge.
+ const range=(a,b,k)=>rows.slice(a,b).map(q=>q[k]).sort((x,y)=>x-y);
+ const med=a=>a[Math.floor(a.length/2)];
+ const lo=med(range(16,21,0)),hi=med(range(16,21,1)),w=hi-lo+1;
+ if(w<10||w>M-3)return false;
+ for(const sign of [-1,1]){
+  const side=sign===1?hi:lo,opposite=sign===1?lo:hi;
+  let extent=0,stable=0;
+  for(let y=5;y<=14;y++){const q=rows[y],outer=sign===1?q[1]:q[0],inner=sign===1?q[0]:q[1];
+   if(q[1]>=q[0]&&sign*(outer-side)>=4){extent++;if(Math.abs(inner-opposite)<=2)stable++;}
+  }
+  if(extent>=5&&stable>=5){
+   // The handle attachment produces a vertical side boundary inside the overall silhouette.
+   let innerWall=0;for(let y=6;y<=14;y++)if([side-3*sign,side-2*sign,side-sign,side,side+sign].some(x=>x>=0&&x<M&&edge[y*M+x]))innerWall++;
+   if(innerWall>=5)return true;
+  }
+ }
+ return false;
+}
 function recognise311(p){
  if(motifMemo311.has(p))return motifMemo311.get(p);
- const sig=motifSignature294(p),core=motifCore311(p),coreSig=core!==p?motifSignature294(core):null;
+ const sig=motifSignature294(p,true),core=motifCore311(p),coreSig=core!==p?motifSignature294(core,true):null;
  let result={name:null,confidence:0,margin:0,guess:null};
  if(sig){
   const scores=Object.entries(motifBankBuild311()).map(([k,list])=>{
@@ -4122,15 +4257,23 @@ function recognise311(p){
   }).sort((a,b)=>b[1]-a[1]);
   const [best,runner]=scores,margin=best[1]-runner[1];
   const hasEars=catEarProfile312(coreSig||sig);
-  const bookOK=best[0]!=='book'||(!hasEars&&(bookEvidence298(coreSig||sig)||best[1]>=.90));
+  const plantShape=plantEvidence314(coreSig||sig)||!!(coreSig&&plantEvidence314(sig));
+  const mug=mugConflict314(coreSig||sig);
+  const bookOK=best[0]!=='book'||(!hasEars&&!mug&&(bookEvidence298(coreSig||sig)||best[1]>=.90));
   // A plain rectangle/frame with no inner contour is not a book.
   const M=MOTIF_GRID294,g=(coreSig||sig).grid,e=(coreSig||sig).edge;
   let interior=0;for(let y=5;y<M-5;y++)for(let x=5;x<M-5;x++)interior+=e[y*M+x];
   const boundary=[...Array(M).keys()].map(i=>[g[i],g[(M-1)*M+i],g[i*M],g[i*M+M-1]].reduce((a,b)=>a+b,0)).reduce((a,b)=>a+b,0)/(4*M);
   const plainRect=boundary>.88&&interior<7;
   const otherOK=best[0]!=='other'||best[1]>=.965||margin>=.028;
-  const name=plainRect?'other':best[1]>=.76&&margin>=(best[0]==='other'?.001:.016)&&bookOK&&otherOK?best[0]:null;
-  result={name,confidence:best[1],margin,guess:best[0],scores:Object.fromEntries(scores),bookConflict:hasEars||best[0]!=='book'};
+  const score=Object.fromEntries(scores);
+  // Structure outweighs an ambiguous template match, but never accepts a drawn pot with no leaves.
+  const plantCertain=plantShape&&score.plant>=.82&&score.plant>=best[1]-.040&&!(hasEars&&score.cat>score.plant+.015);
+  let name=plainRect?'other':best[1]>=.76&&margin>=(best[0]==='other'?.001:.016)&&bookOK&&otherOK?best[0]:null;
+  if(name==='plant'&&!plantCertain)name=null;
+  if(plantCertain&&!plainRect)name='plant';
+  if(mug&&name==='book')name='other';
+  result={name,confidence:best[1],margin,guess:best[0],scores:score,plantShape,plantConflict:!plantShape||(hasEars&&score.cat>score.plant+.015),bookConflict:hasEars||mug||plantCertain||best[0]!=='book'};
  }
  if(motifMemo311.size>=64)motifMemo311.clear();motifMemo311.set(p,result);return result;
 }
@@ -4138,7 +4281,7 @@ function recognise311(p){
 function recogniseMotif294(p){return recognise311(p);}
 function assess215(v,t){
  const a=artAudit215(v.pixels),vision=recogniseMotif294(v.pixels);
- const plausible=vision.name===t.motif||(!vision.name&&!(t.motif==='book'&&vision.bookConflict)&&vision.scores?.[t.motif]>=.84&&vision.confidence-vision.scores[t.motif]<=.06);
+ const plausible=vision.name===t.motif||(!vision.name&&!(t.motif==='book'&&vision.bookConflict)&&!(t.motif==='plant'&&vision.plantConflict)&&vision.scores?.[t.motif]>=.84&&vision.confidence-vision.scores[t.motif]<=.06);
  const layout=a.layout===t.layout&&(t.layout==='left'?a.high<=a.count*.22:t.layout==='right'?a.low<=a.count*.22:true);
  return {a,vision,plausible,checks:{motif:vision.name===t.motif,palette:paletteMatch300(a,t.palette),layout:a.count>0&&layout,legible:a.coverage>=.025&&a.coverage<=.88&&a.colors>=2}};
 }
@@ -4180,7 +4323,7 @@ function studioCanvas215(canvas,pixels,setPixels,changed,getMeta=()=>null,applyM
 function studioPalette215(ids=STUDIO_ALL){return '<div class="studioPalette215" aria-label="調色盤">'+ids.map(i=>'<button type="button" data-studio-ink="'+i+'" title="色票 '+i+'" aria-label="色票 '+i+'" aria-pressed="'+(i===ids[0])+'" style="--ink:'+PAINT_COLORS119[i]+'"></button>').join('')+'</div>';}
 function studioBind215(ed,firstInk=1){const root=by('modal');ed.ink(firstInk);root.querySelectorAll('[data-studio-ink]').forEach(b=>b.onclick=()=>{ed.ink(+b.dataset.studioInk);root.querySelectorAll('[data-studio-ink]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));root.querySelectorAll('[data-studio-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.studioMode==='pen')))});root.querySelectorAll('[data-studio-mode]').forEach(b=>b.onclick=()=>{ed.mode(b.dataset.studioMode);root.querySelectorAll('[data-studio-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)))});if(by('studioUndo215'))by('studioUndo215').onclick=ed.undo;if(by('studioRedo215'))by('studioRedo215').onclick=ed.redo;if(by('studioBrush215'))by('studioBrush215').onchange=e=>ed.brush(+e.target.value);}
 const controls215='<div class="studioTools215"><button data-studio-mode="pen" aria-pressed="true">畫筆</button><button data-studio-mode="erase" aria-pressed="false">橡皮擦</button><button data-studio-mode="fill" aria-pressed="false">填色</button><button id="studioUndo215">復原</button><button id="studioRedo215">重做</button><label>筆寬 <select id="studioBrush215"><option>1</option><option>2</option><option>3</option></select></label></div>';
-function auditRows215(v,target){const q=assess215(v,target),a=q.a;const labels={motif:'題材（依實際像素輪廓）',palette:'主色調（目標色占彩色像素至少 35%，且達最主要色系的 80%）',layout:'主體位置',legible:'非空白・色彩與面積'};return Object.keys(q.checks).map(k=>'<span class="'+(q.checks[k]?'studioOK215':'studioWait215')+'">'+(q.checks[k]?'✓':'○')+' '+labels[k]+'</span>').join('')+'<small>目前：'+({warm:'暖色',cool:'冷色',earth:'大地色',neutral:'中性色或未著色'}[a.palette])+'・'+({left:'靠左',center:'置中',right:'靠右'}[a.layout])+'・已畫 '+Math.round(a.coverage*100)+'%<br>目標主色占彩色像素（不含黑、白、灰等中性色） '+Math.round(100*(a.col[target.palette]||0)/Math.max(1,Object.values(a.col).reduce((u,v)=>u+v,0)))+'%<br>題材辨識：'+(q.vision.name?(q.vision.name==='other'?'其他題材':OPT190.motif[q.vision.name]):(q.plausible?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':'尚無法確認，請加強代表性的輪廓'))+'（依實際像素辨識，不依題材下拉選項）'+(target.motif==='book'?'<br>書本可畫成合起來（書脊＋頁邊）、翻開（中央折線＋左右書頁）或疊書（不同層書頁）。外框內加上書頁線條；只畫方框不算書本。':'')+'<br>需求：'+OPT190.motif[target.motif]+'・'+OPT190.palette[target.palette]+'・'+OPT190.layout[target.layout]+'；至少 2 種顏色，畫面覆蓋 2.5–88%。'+(!q.checks.layout&&target.layout!=='center'?'<br>請把主體移向'+(target.layout==='left'?'左':'右')+'側，另一側保留空間。':'')+'</small>';}
+function auditRows215(v,target){const q=assess215(v,target),a=q.a;const labels={motif:'題材（依實際像素輪廓）',palette:'主色調（目標色占彩色像素至少 35%，且達最主要色系的 80%）',layout:'主體位置',legible:'非空白・色彩與面積'};return Object.keys(q.checks).map(k=>'<span class="'+(q.checks[k]?'studioOK215':'studioWait215')+'">'+(q.checks[k]?'✓':'○')+' '+labels[k]+'</span>').join('')+'<small>目前：'+({warm:'暖色',cool:'冷色',earth:'大地色',neutral:'中性色或未著色'}[a.palette])+'・'+({left:'靠左',center:'置中',right:'靠右'}[a.layout])+'・已畫 '+Math.round(a.coverage*100)+'%<br>目標主色占彩色像素（不含黑、白、灰等中性色） '+Math.round(100*(a.col[target.palette]||0)/Math.max(1,Object.values(a.col).reduce((u,v)=>u+v,0)))+'%<br>題材辨識：'+(q.vision.name?(q.vision.name==='other'?'其他題材':OPT190.motif[q.vision.name]):(q.plausible?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':'尚無法確認，請加強代表性的輪廓'))+'（依實際像素辨識，不依題材下拉選項）'+(target.motif==='book'?'<br>書本可畫成合起來（書脊＋頁邊）、翻開（中央折線＋左右書頁）或疊書（不同層書頁）。外框內加上書頁線條；只畫方框不算書本。':target.motif==='plant'?'<br>盆栽辨識：'+(q.vision.plantShape?'看見下方花盆和上方莖葉輪廓。':'還沒確認完整盆栽。請畫出下方帶盆口、兩側與盆底的花盆，上方用較細的莖連接葉片或花朵。只有貓臉、杯子、屋頂或沒有花盆的花不算盆栽。'):'')+'<br>需求：'+OPT190.motif[target.motif]+'・'+OPT190.palette[target.palette]+'・'+OPT190.layout[target.layout]+'；至少 2 種顏色，畫面覆蓋 2.5–88%。'+(!q.checks.layout&&target.layout!=='center'?'<br>請把主體移向'+(target.layout==='left'?'左':'右')+'側，另一側保留空間。':'')+'</small>';}
 design190=function(revise){
  const j=job190();if(!j||(!revise&&j.first)||(revise&&(!j.first||j.revision))){projectBoard190();return;}
  const d=COMM190[j.id],target=details190(j),n=32,base=revise?scale215(pixels190(j.first),n):'0'.repeat(n*n);
@@ -5704,7 +5847,7 @@ render=function(){
 };
 const restart313=restart;restart=function(){appeared270='';return restart313();};
 const show313=show;show=function(...args){const out=show313(...args);by('modal').scrollTop=0;return out;};
-const dialogue313=showDialogue;showDialogue=function(...args){const out=dialogue313(...args);by('modal').scrollTop=0;return out;};
+const dialogue313=showDialogue;showDialogue=function(...args){const out=dialogue313(...args);const m=by('modal');m.scrollTop=0;m.querySelector('.vn-copy118')?.scrollTo(0,0);return out;};
 
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';

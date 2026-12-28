@@ -1,14 +1,14 @@
 {
-  "site_version": 28,
-  "source_commit": "500fbe2f269f43552d0b130700e70389bec326e7",
-  "source_published_at": "2026-12-28T14:04:55.445985+00:00",
+  "site_version": 29,
+  "source_commit": "ccd73219dd12ec4565855cf11f768180160e9aed",
+  "source_published_at": "2026-12-28T15:05:29.377320+00:00",
   "game_entry": "play/index.html",
   "files": 240,
   "validation": {
-    "javascript_syntax": "passed (147 scripts)",
+    "javascript_syntax": "82 nonempty inline scripts passed (both HTML entries identical)",
     "static_assets": "unchanged and verified",
-    "browser_playthrough": "checked sofa, desk and toilet pose; visitor conversation, +7 spirit and hint cleared; next day 08:00 with daylight art and full stamina; long desktop dialogue fits. No all-ending or physical iPhone test.",
-    "routing": "all four living room entrances route to visitor interaction anchor, collision center blocked",
-    "clock": "submission with 8 non-action records advances 10 minutes"
+    "plant_commission": "747 synthetic variants, 172/177 plant subject pass and 0/570 nonplants as plant; actual assess215 checks",
+    "dialogue_layout": "320x568, 390x700, 667x375, 1024x768; long/short dialogues, scroll and final choice, history, Pixter empty, morning cue in browser iframe; physical iPhone untested",
+    "book": "mug conflicts are no longer recognized as book in mug fixture set; real player drawings not available"
   }
 }
