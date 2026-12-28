@@ -875,7 +875,7 @@ body.dialog-open #room.flat-room250 .object-outline280{visibility:hidden}
 #room.switching297 .fade-room{opacity:1!important;z-index:9999!important}
 /* Sofa seating: room-relative foreground occlusion uses the same geometry as the painted backrest. */
 #room .use-pose132.sofa-seat133{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;overflow:visible!important;aspect-ratio:auto!important;clip-path:polygon(0 0,100% 0,100% 66.15%,62% 66.15%,59% 66.15%,58% 66.15%,57.4% 66.35%,56.8% 66.15%,56% 65.8%,55% 65.55%,53% 65.4%,0 65.4%)}
-#room .sofa-seat133 img{position:absolute!important;left:53.9%!important;top:53.2%!important;animation:none!important;width:7.4%!important;height:auto!important;transform:none!important}
+#room .sofa-seat133 img{position:absolute!important;left:53.9%!important;top:49.5%!important;animation:none!important;width:7.4%!important;height:auto!important;transform:none!important}
 #room.sofa-sitting302 .object-outline280{visibility:hidden!important}
 #room.sofa-sitting302 .flat-item250[data-home="living"] .flat-label250{visibility:hidden!important}
 body #overlay{box-sizing:border-box!important;max-height:100dvh!important;overflow-y:auto!important;align-items:safe center!important;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}
@@ -970,7 +970,16 @@ body #overlay{max-height:var(--viewport307,100dvh)!important}
 </style>
 
 <style>#modal .contextHallOff311{position:relative}#modal .contextHallOff311:after{content:"";position:absolute;inset:0;background:#27233c;opacity:.72;mix-blend-mode:multiply;pointer-events:none}</style>
-</head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
+<style id="repair313">
+#room .use-pose132.desk-seat313{clip-path:polygon(0 0,100% 0,100% 48.8%,0 48.8%)}
+#room .use-pose132.desk-seat313 img{position:absolute;left:66%;top:35.5%;width:7.7%;height:auto;transform:translateX(-50%);animation:none;image-rendering:pixelated}
+#room.flat-room250 .shadow305,#room.flat-room250 .ghost-rush305{pointer-events:auto!important}
+body #overlay{top:var(--visualTop313,0px)!important;left:0!important;right:0!important;bottom:auto!important;height:var(--viewport307,100dvh)!important;max-height:var(--viewport307,100dvh)!important;overflow:hidden!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;padding: max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important}
+body #overlay #modal{flex:0 1 auto!important;min-height:0!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;margin:0!important;box-sizing:border-box!important}
+body.dialog-open{overflow:hidden!important}
+body.ending-view #overlay{align-items:flex-start!important}
+@media(max-width:600px),(max-height:760px){#modal .vn-top .vn-portrait,#modal .vn-top .vn-inset{max-height:min(32dvh,220px)!important}#modal .vn-copy118{overflow-wrap:anywhere}#modal .vn-choices button{min-height:44px}#modal .vn-top{gap:6px!important}}
+</style></head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
  const lines=[
@@ -1523,12 +1532,15 @@ function nextDay(){
  if(S.day===12&&!has110('chapter12')&&!S.finished&&$('#overlay').style.display!=='flex'&&!transitioning){dailyEvent();return;}
  if(S.finished||transitioning||$('#overlay').style.display==='flex')return;
  transitioning=true;heldKeys.clear();stopPad();S.path=[];S.target=null;S.interactTarget=null;
- const curtain=document.createElement('div');curtain.id='dayCurtain107';curtain.setAttribute('aria-hidden','true');if(S.day<12)curtain.textContent='時間快轉・下一段繪師生涯';document.body.append(curtain);
+ const curtain=document.createElement('div');curtain.id='dayCurtain107';curtain.setAttribute('aria-hidden','true');if(S.day<12)curtain.textContent='時間快轉・'+(window.date313?.(S.day+1)||'下一段繪師生涯');document.body.append(curtain);
  artistFrame270(()=>artistFrame270(()=>curtain.classList.add('on')));
- setTimeout(()=>{
-  // A new day always begins beside the bed, regardless of the previous room.
+ setTimeout(async()=>{
+  // Advance the model before drawing or preloading the next morning.
+  S.day++;S.acts=0;ch('energy',22);
+  S.seen=S.seen.filter(k=>k!=='lightOff150:bedroom');
+  await Promise.resolve(window.preloadBedroom313?.()).catch(()=>{});
   drawRoom('bedroom');[S.x,S.y]=HOME10.bedroom.spawn.slice();recoverPosition();
-  S.day++;S.acts=0;ch('energy',22);render();updatePosition();if(S.day<13)window.prepareWake181?.();
+  render();updatePosition();if(S.day<13)window.prepareWake181?.();
   setTimeout(()=>{curtain.classList.remove('on');setTimeout(()=>{
    curtain.remove();transitioning=false;
    const proceed=()=>{deliverRipples(()=>{if(S.day>=13){finish();return}dailyEvent();render()});render();};if(S.day<13&&window.morning181)window.morning181(proceed);else proceed();
@@ -1631,7 +1643,7 @@ function doorProximity305(e,x,y,range){
 function doorNear298(e,x,y){return !isExit305(e)||doorProximity305(e,x,y,5.8);}
 function nearest114(items=[...document.querySelectorAll('#room [data-object],#room [data-home],#room [data-door]')]){
  let best=null,dist=Infinity;
- for(const e of items){if(e.hidden||!doorNear298(e,S.x,S.y))continue;const d=objectDistance(e,S.x,S.y),range=isExit305(e)?5.8:currentRoom==='balcony'?6.5:HINT_RANGE114;if(d<=range&&d<dist){best=e;dist=d;}}
+ for(const e of items){if(e.hidden||!e.isConnected||!document.getElementById('room')?.contains(e)||!doorNear298(e,S.x,S.y))continue;const d=objectDistance(e,S.x,S.y),range=isExit305(e)?5.8:currentRoom==='balcony'?6.5:HINT_RANGE114;if(d<=range&&d<dist){best=e;dist=d;}}
  return best;
 }
 function updateObjectHints114(busy=false){const items=[...document.querySelectorAll('#room [data-object],#room [data-home],#room [data-door]')],best=busy?null:nearest114(items);
@@ -1933,12 +1945,18 @@ function install110(){
 
 // v11.1 — game time is derived from saved actions and the decisions made in the current act.
 function clockMinutes111(){
- const extra=S.history.filter(h=>h.day===S.day).reduce((n,h)=>{
-  const l=h.label||'';
-  // Reading messages is short; creating or going out takes longer.
-  return n+(/畫|研究|練習|重做|整理|赴約|合作|出門|散步|備份/.test(l)?45:20);
- },0);
- return Math.min(22*60+30,8*60+S.acts*235+Math.min(extra,165));
+ const today=S.history.filter(h=>h.day===S.day),seen=new Set();let extra=0;
+ for(const h of today){
+  const t=String(h.title||''),l=String(h.label||'');
+  // A draft/revision already spends an action. Only acceptance and actual final submission add a small administrative interval.
+  if(t.startsWith('委託工作台｜')){
+   if(!/準時交件|未通過驗收|取消委託|接受委託|接受合作|確認接案/.test(l))continue;
+   const k=t+':'+(/交件|驗收/.test(l)?'submit':'admin');if(seen.has(k))continue;seen.add(k);extra+=10;continue;
+  }
+  if(/作品來源|數值變動|工作紀錄|自動紀錄/.test(t))continue;
+  const k=t+':'+l;if(seen.has(k))continue;seen.add(k);extra+=/休息|散步|出門|赴約/.test(l)?15:10;
+ }
+ return Math.min(22*60+30,8*60+S.acts*235+Math.min(extra,90));
 }
 function clockText111(){const n=clockMinutes111();return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')}
 function phase111(){const n=clockMinutes111();return n<12*60?'morning':n<17*60?'afternoon':n<19*60?'evening':'night'}
@@ -2445,7 +2463,7 @@ document.getElementById('interactPad').onclick=()=>roomInteract();
    }
    if(key==='home:bathToilet301'&&kind==='sit'&&currentRoom==='bathroom'){
     const n=document.createElement('div');n.className='use-pose132 sit toilet-seat301';n.setAttribute('aria-hidden','true');
-    n.style.cssText='left:45.85%;top:35.5%;width:8.2%;aspect-ratio:88/134;transform:translateX(-50%);z-index:251;overflow:visible;pointer-events:none';
+    n.style.cssText='left:45.1%;top:38%;width:7.8%;aspect-ratio:88/134;transform:translateX(-50%);z-index:251;overflow:visible;pointer-events:none';
     const im=document.createElement('img');im.src=balconySeat291(false)||poseSrc[0];im.alt='江予白坐在馬桶上';n.append(im);
     room().append(n);room().classList.add('using132');pose={node:n,key,kind,scene:currentRoom};return true;
    }
@@ -2490,6 +2508,9 @@ document.getElementById('interactPad').onclick=()=>roomInteract();
    n.classList.add('sofa-seat133');
    room().classList.add('sofa-sitting302');
    n.style.cssText='position:absolute;inset:0;z-index:190;pointer-events:none';
+  }else if(key==='chairRear'&&currentRoom==='studio'){
+   n.classList.add('desk-seat313');
+   n.style.cssText='position:absolute;inset:0;width:100%;height:100%;transform:none;aspect-ratio:auto;z-index:190;overflow:visible;pointer-events:none';
   }else{
    n.style.cssText='left:'+(R.x+R.w*.50)+'%;top:'+(R.y+R.h*.03)+'%;width:7%;z-index:190;overflow:visible';
   }
@@ -4614,7 +4635,7 @@ const oldInteraction220=interact;interact=function(obj){if(arrivalDispatch&&ui()
 // Explicitly close battle on game dialogue dismissal; escape is handled by battle controller.
 // Fixed illustrated rooms. The screen coordinates below are the sole movement coordinate system.
 // No world-to-camera conversion, 3D render, perspective/camera rotation, depth map or model mesh.
-const FLAT250={"rooms":{"studio":{"floor":[3.5,60,96.5,96],"spawn":[44,86],"blocks":[[4,56,16,61],[15,55,45,62],[47,55,80,64],[60,63,72,68],[79,55,86,62]],"items":[["green",10,61,12,24,"plant","盆栽",11,66,80,true],["bookcase",30,61,28,23,"shelf","書櫃",30,67,80,true],["desk",57,45,11,10,"desk","速寫本・練習",56,69,99,true],["pc",65.8,39.6,13,15,"pc","電腦・創作",62,73,99,true],["phone",76.6,45,7,9,"phone","手機",77,69,112,true],["lamp",52.7,39,10,13,"home:clock","桌燈與桌面時鐘",51,69,90,true],["trash",82.1,62,7,14,"trash","垃圾桶",84,67,80,true],["chairRear",66,68,13,24,null,null,66,73,82,true]],"walls":[["studioWindow",26,35,39,33,"window","窗戶",43,67,30,true],["wallShelf",76,34,17,23,"home:life153_supplies","畫具、資料板",75,70,90,true]],"doors":[["hall","woodDoor",93,58,12,52,92,64,false]]},"bedroom":{"floor":[3.5,60,96.5,96],"spawn":[47,83],"blocks":[[1,55,9,62],[9,55,47,65],[46,54,56,62],[56,54,84,62]],"items":[["bed",28,64,38,28,"bed","床鋪・休息",30,70,84,true],["plush113",22.3,46,10,13,"home:plush","床上的娃娃",22,70,113,true],["bookcase",70,62,27,53,"home:wardrobe230","衣櫃",69,69,80,true],["clock",49,47,8,11,"home:clock","床頭時鐘",50,68,112,true]],"walls":[["studioWindow",26,34,34,33,"window","窗戶",42,70,30,true]],"doors":[["hall","woodDoor",92.5,58,13,52,92,65,false]]},"hall":{"floor":[3.5,63,96.5,96],"spawn":[48,84],"blocks":[[37,54,59,66],[92,63,96.5,70.5]],"items":[["console",47.5,65.7,21,22.5,"home:life153_console","小置物桌",48,70,55,true],["keys113",47.3,45,5,5,"home:keys","鑰匙盤",47,70,115,true]],"walls":[["group",46.7,31,14.5,19,"home:familyPhoto","全家福",49,71,80,true],["prop170_calendar",60.7,29.5,5.6,11.5,"home:life153_calendar","月曆",63,68,85,true]],"doors":[["studio","woodDoor",20.7,63.3,15,56.5,20.7,68,false],["bedroom","woodDoor",77.2,63.3,15,56.5,77.2,68,false],["living","woodDoor",50,97,22,9,50,90,false],["bathroom","woodDoor",95.7,70.5,8.4,65.5,92,74,false]]},"living":{"floor":[3.5,54,96.5,96],"spawn":[84,88],"blocks":[[41.5,62.9,73.5,85.3],[51.4,54.5,64.8,64.5],[46.7,48,73.3,55.8],[73.3,49,76.1,55.1],[94.0,54,96.5,67.2]],"items":[["tvstand",60,55.8,26.5,32.6,"home:tv","電視",44.5,58.2,85,true],["remote113",71,40.8,4,4.5,"home:remote","遙控器",77.9,58.5,100,true],["sofaRear",57.6,85.4,31.8,23.5,"home:living","沙發",57.6,90,90,true],["sideTable",58.2,65.5,13.5,11.6,"home:life153_magazine","茶几",48.8,60,85,true],["prop170_console",67.6,40.4,5,5.5,"home:console170","遊戲機",77.9,59,115,true]],"walls":[["childhood",58.4,20.7,11.8,10.2,"home:masterpieces260","畫作",44.5,58.2,80,true],["prop170_album",38.5,30.9,9.0,11.0,"home:album","合照",38.5,57.5,115,true]],"doors":[["hall","woodDoor",7.3,53.2,11,46.3,7.3,57,false],["entrance","woodDoor",24.8,53.2,11,46.3,25,57,false],["kitchen","woodDoor",96.2,67,7.5,61,91.8,73,false],["balcony","glassDoor",83.8,53.1,17.4,49,85,58.5,false]]},"kitchen":{"floor":[3.5,61,96.5,96],"spawn":[50,83],"blocks":[[17,59,85,64],[85,56,98,64]],"items":[["wideCounter",67,62,19,26,"home:kitchen","料理台",67,69,80,true],["recipe113",54.5,42,8,9,"home:recipe","食譜紙條",54.5,69,112,true],["cold",90.6,62,14,47,"home:fridge2","冰箱",90,69,80,true],["prop170_mug",48.2,42,7,9,"home:cup170","馬克杯",48,69,111,true],["prop170_soap",33.5,42,8,9,"home:cleaning303","清潔用具",34,69,109,true],["prop170_board",57.2,34,15,15,"home:life153_utensils","廚具",58,69,110,true]],"walls":[["studioWindow",34,32,25,30,"window","窗戶",40,69,30,true]],"doors":[["living","woodDoor",8.5,58,13,52,8.5,65,false]]},"entrance":{"floor":[3.5,67,96.5,96],"spawn":[50,85],"blocks":[[28,61,64,68],[64,59,73,66],[73,59,82,66]],"items":[["shoeCabinet",46,65,35,33,"home:shoes","鞋櫃",46,74,80,true],["parcel",77,65,9,14,"home:parcel","包裹",76,74,95,true],["umbrella112",69,65,10,25,"home:life153_umbrellas","傘桶",68,73,90,true],["mail153",42,37,11,10,"home:life153_mail","門邊的信件",41,74,112,true],["metalDoor",9.5,90,15,75,"home:entrance","大門・外出",19,82,85,true]],"walls":[],"doors":[["living","woodDoor",92,88,15,63,88,86,false]],"walk":[[17.5,67],[83.7,67],[96.5,96],[7.3,96]]},"balcony":{"floor":[3.5,64,96.5,90.5],"spawn":[39,86],"blocks":[[3,53,15,62],[15,54,35,64],[75,51,96,64],[3.5,83,8.5,90.5],[91.8,83,96.5,90.5]],"items":[["green",24,60,10,30,"home:balcony","盆栽",24,71,80,true],["green",31,60,9,22,"home:life153_balcony2","另一盆植物",34,71,80,true],["rack",86,60,23,31,"home:laundry","曬衣架",84,70,80,true],["chairBack",8.8,62,13,28,"home:sky","觀景椅",11,70,80,true]],"walls":[],"doors":[["living","glassDoor",52.4,58,44,52,52,67,false]]},"bathroom":{"floor":[3.5,65,96.5,96],"spawn":[89,85],"blocks":[[4,57,35,66.5],[41,55,50,66.5],[60,55,84,66.5]],"items":[["wideCounter",22.4,66,25,27,"home:bathSink260","洗手台",22.4,71,75,true],["cold",45.5,66,10.5,25,"home:bathToilet301","馬桶",45.5,71,70,true],["glassDoor",72,66,24,61,"home:bathShower260","淋浴間",72,72,75,true]],"walls":[["group",22.3,36,15,22,"home:bathMirror260","鏡子",22.4,71,75,true]],"doors":[["hall","woodDoor",92.1,65.0,13.7,58.5,92,71,false]]}},"dynamic":{"light":[18.2,36,8,13,23,75],"cat":[50,85.5,11,15.5,43.8,83.2],"visitor":[82.5,77,8.2,24,82.5,82.5],"gift":[55.7,58.4,4.5,4.5],"mag":[55.8,58.4,4,4.5],"doorBell":[19,48],"ghost":[91,69],"shop":{"book":["studio",[29.5,39,6,7],[31,67]],"pencils":["studio",[74.9,40,6,8],[77,69]],"tablet":["studio",[56,44,8,8],[56,69]],"display":["studio",[70,39,8,13],[62,73]],"drive":["studio",[71,44,5,5],[77,69]],"plush":["bedroom",[32,47,8,12],[30,70]],"camera":["balcony",[83,57,6,8],[84,70]]},"windows":{}}};
+const FLAT250={"rooms":{"studio":{"floor":[3.5,60,96.5,96],"spawn":[44,86],"blocks":[[4,56,16,61],[15,55,45,62],[47,55,80,64],[60,63,72,68],[79,55,86,62]],"items":[["green",10,61,12,24,"plant","盆栽",11,66,80,true],["bookcase",30,61,28,23,"shelf","書櫃",30,67,80,true],["desk",57,45,11,10,"desk","速寫本・練習",56,69,99,true],["pc",65.8,39.6,13,15,"pc","電腦・創作",62,73,99,true],["phone",76.6,45,7,9,"phone","手機",77,69,112,true],["lamp",52.7,39,10,13,"home:clock","桌燈與桌面時鐘",51,69,90,true],["trash",82.1,62,7,14,"trash","垃圾桶",84,67,80,true],["chairRear",66,68,13,24,null,null,66,73,82,true]],"walls":[["studioWindow",26,35,39,33,"window","窗戶",43,67,30,true],["wallShelf",76,34,17,23,"home:life153_supplies","畫具、資料板",75,70,90,true]],"doors":[["hall","woodDoor",93,58,12,52,92,64,false]]},"bedroom":{"floor":[3.5,60,96.5,96],"spawn":[47,83],"blocks":[[1,55,9,62],[9,55,47,65],[46,54,56,62],[56,54,84,62]],"items":[["bed",28,64,38,28,"bed","床鋪・休息",30,70,84,true],["plush113",22.3,46,10,13,"home:plush","床上的娃娃",22,70,113,true],["bookcase",70,62,27,53,"home:wardrobe230","衣櫃",69,69,80,true],["clock",49,47,8,11,"home:clock","床頭時鐘",50,68,112,true]],"walls":[["studioWindow",26,34,34,33,"window","窗戶",42,70,30,true]],"doors":[["hall","woodDoor",92.5,58,13,52,92,65,false]]},"hall":{"floor":[3.5,63,96.5,96],"spawn":[48,84],"blocks":[[37,54,59,66],[92,63,96.5,70.5]],"items":[["console",47.5,65.7,21,22.5,"home:life153_console","小置物桌",48,70,55,true],["keys113",47.3,45,5,5,"home:keys","鑰匙盤",47,70,115,true]],"walls":[["group",46.7,31,14.5,19,"home:familyPhoto","全家福",49,71,80,true],["prop170_calendar",60.7,29.5,5.6,11.5,"home:life153_calendar","月曆",63,68,85,true]],"doors":[["studio","woodDoor",20.7,63.3,15,56.5,20.7,68,false],["bedroom","woodDoor",77.2,63.3,15,56.5,77.2,68,false],["living","woodDoor",50,97,22,9,50,90,false],["bathroom","woodDoor",95.7,70.5,8.4,65.5,92,74,false]]},"living":{"floor":[3.5,54,96.5,96],"spawn":[84,88],"blocks":[[41.5,62.9,73.5,85.3],[51.4,54.5,64.8,64.5],[46.7,48,73.3,55.8],[73.3,49,76.1,55.1],[94.0,54,96.5,67.2]],"items":[["tvstand",60,55.8,26.5,32.6,"home:tv","電視",44.5,58.2,85,true],["remote113",71,40.8,4,4.5,"home:remote","遙控器",77.9,58.5,100,true],["sofaRear",57.6,85.4,31.8,23.5,"home:living","沙發",57.6,90,90,true],["sideTable",58.2,65.5,13.5,11.6,"home:life153_magazine","茶几",48.8,60,85,true],["prop170_console",67.6,40.4,5,5.5,"home:console170","遊戲機",77.9,59,115,true]],"walls":[["childhood",58.4,20.7,11.8,10.2,"home:masterpieces260","畫作",44.5,58.2,80,true],["prop170_album",38.5,30.9,9.0,11.0,"home:album","合照",38.5,57.5,115,true]],"doors":[["hall","woodDoor",7.3,53.2,11,46.3,7.3,57,false],["entrance","woodDoor",24.8,53.2,11,46.3,25,57,false],["kitchen","woodDoor",96.2,67,7.5,61,91.8,73,false],["balcony","glassDoor",83.8,53.1,17.4,49,85,58.5,false]]},"kitchen":{"floor":[3.5,61,96.5,96],"spawn":[50,83],"blocks":[[17,59,85,64],[85,56,98,64]],"items":[["wideCounter",67,62,19,26,"home:kitchen","料理台",67,69,80,true],["recipe113",54.5,42,8,9,"home:recipe","食譜紙條",54.5,69,112,true],["cold",90.6,62,14,47,"home:fridge2","冰箱",90,69,80,true],["prop170_mug",48.2,42,7,9,"home:cup170","馬克杯",48,69,111,true],["prop170_soap",33.5,42,8,9,"home:cleaning303","清潔用具",34,69,109,true],["prop170_board",57.2,34,15,15,"home:life153_utensils","廚具",58,69,110,true]],"walls":[["studioWindow",34,32,25,30,"window","窗戶",40,69,30,true]],"doors":[["living","woodDoor",8.5,58,13,52,8.5,65,false]]},"entrance":{"floor":[3.5,67,96.5,96],"spawn":[50,85],"blocks":[[28,61,64,68],[64,59,73,66],[73,59,82,66]],"items":[["shoeCabinet",46,65,35,33,"home:shoes","鞋櫃",46,74,80,true],["parcel",77,65,9,14,"home:parcel","包裹",76,74,95,true],["umbrella112",69,65,10,25,"home:life153_umbrellas","傘桶",68,73,90,true],["mail153",42,37,11,10,"home:life153_mail","門邊的信件",41,74,112,true],["metalDoor",9.5,90,15,75,"home:entrance","大門・外出",19,82,85,true]],"walls":[],"doors":[["living","woodDoor",92,88,15,63,88,86,false]],"walk":[[17.5,67],[83.7,67],[96.5,96],[7.3,96]]},"balcony":{"floor":[3.5,64,96.5,90.5],"spawn":[39,86],"blocks":[[3,53,15,62],[15,54,35,64],[75,51,96,64],[3.5,83,8.5,90.5],[91.8,83,96.5,90.5]],"items":[["green",24,60,10,30,"home:balcony","盆栽",24,71,80,true],["green",31,60,9,22,"home:life153_balcony2","另一盆植物",34,71,80,true],["rack",86,60,23,31,"home:laundry","曬衣架",84,70,80,true],["chairBack",8.8,62,13,28,"home:sky","觀景椅",11,70,80,true]],"walls":[],"doors":[["living","glassDoor",52.4,58,44,52,52,67,false]]},"bathroom":{"floor":[3.5,65,96.5,96],"spawn":[89,85],"blocks":[[4,57,35,66.5],[41,55,50,66.5],[60,55,84,66.5]],"items":[["wideCounter",22.4,66,25,27,"home:bathSink260","洗手台",22.4,71,75,true],["cold",45.5,66,10.5,25,"home:bathToilet301","馬桶",45.5,71,70,true],["glassDoor",72,66,24,61,"home:bathShower260","淋浴間",72,72,75,true]],"walls":[["group",22.3,36,15,22,"home:bathMirror260","鏡子",22.4,71,75,true]],"doors":[["hall","woodDoor",92.1,65.0,13.7,58.5,92,71,false]]}},"dynamic":{"light":[18.2,36,8,13,23,75],"cat":[50,85.5,11,15.5,43.8,83.2],"visitor":[82.5,77,8.2,24,82.5,84.5],"gift":[55.7,58.4,4.5,4.5],"mag":[55.8,58.4,4,4.5],"doorBell":[19,48],"ghost":[91,69],"shop":{"book":["studio",[29.5,39,6,7],[31,67]],"pencils":["studio",[74.9,40,6,8],[77,69]],"tablet":["studio",[56,44,8,8],[56,69]],"display":["studio",[70,39,8,13],[62,73]],"drive":["studio",[71,44,5,5],[77,69]],"plush":["bedroom",[32,47,8,12],[30,70]],"camera":["balcony",[83,57,6,8],[84,70]]},"windows":{}}};
 const rooms250=FLAT250.rooms,D250=FLAT250.dynamic;
 const file250=r=>r==='entrance'?'entry.png':r+'.png';
 const pic250=r=>'assets/flat270/'+file250(r);
@@ -4624,13 +4645,13 @@ function block250(room,x,y,visitor=false,avoid=null){
  const [a,b,c,d]=r.floor;if(x<a||x>c||y<b||y>d)return true;
  if(r.walk){let inside=false;for(let i=0,j=r.walk.length-1;i<r.walk.length;j=i++){const [xi,yi]=r.walk[i],[xj,yj]=r.walk[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;}if(!inside)return true;}
  return (room==='balcony'&&catVisits306()&&x>=46.8&&x<=53.7&&y>=80.4&&y<=86.5)||(avoid&&Math.abs(x-avoid[0])<4.2&&Math.abs(y-avoid[1])<3.5)||r.blocks.some(([l,t,rr,bb])=>x>=l-1.35&&x<=rr+1.35&&y>=t-.65&&y<=bb+1.1)
-   ||(visitor&&room==='living'&&x>=80.1&&x<=84.9&&y>=73.9&&y<=78.2);
+   ||(visitor&&room==='living'&&x>=78.2&&x<=86.8&&y>=72.5&&y<=81.4);
 }
 function clear250(room,x,y,tx,ty,visitor=false,avoid=null){
  if(block250(room,x,y,visitor,avoid)||block250(room,tx,ty,visitor,avoid))return false;
  // Exact segment-rectangle intersection avoids corner grazing missed by sampled checks.
  const rects=rooms250[room].blocks.map(([l,t,r,b])=>[l-1.35,t-.65,r+1.35,b+1.1]);
- if(visitor&&room==='living')rects.push([80.1,73.9,84.9,78.2]);
+ if(visitor&&room==='living')rects.push([78.2,72.5,86.8,81.4]);
  if(room==='balcony'&&catVisits306())rects.push([46.8,80.4,53.7,86.5]);
  if(avoid)rects.push([avoid[0]-4.2,avoid[1]-3.5,avoid[0]+4.2,avoid[1]+3.5]);
  for(const [l,t,r,b] of rects){let lo=0,hi=1,hit=true;for(const [v,d,min,max] of [[x,tx-x,l,r],[y,ty-y,t,b]]){if(Math.abs(d)<1e-9){if(v<min||v>max){hit=false;break}}else{const a=(min-v)/d,c=(max-v)/d;lo=Math.max(lo,Math.min(a,c));hi=Math.min(hi,Math.max(a,c));if(lo>hi){hit=false;break}}}if(hit&&lo<=hi)return false;}
@@ -4907,7 +4928,7 @@ function visitConversation250(title,desc,opts){
  mood250='happy';showDialogue(title,opener+'<p>'+extra[0]+'</p>','<button id="visitNext250">繼續聊</button><button id="visitStop250">先不聊</button>');
  by('visitStop250').onclick=close;by('visitNext250').onclick=()=>{
   mood250='thoughtful';showDialogue(title,extra[1]+'<p>'+topic+'</p>',opts.map((o,i)=>'<button data-visit250="'+i+'">'+o.label+'</button>').join('')+'<button id="visitStop250">等會兒再聊</button>');
-  by('visitStop250').onclick=close;by('modal').querySelectorAll('[data-visit250]').forEach((b,i)=>b.onclick=()=>{const o=opts[i];if(flag160('done:'+S.day))return;const exhausted=S.acts>=3,before=resultSnapshot121();if(exhausted)withNoReward250(o.run);else o.run();recordChoice(title,o.label);render();mood250=i===opts.length-1?'concerned':i===1?'surprised':'happy';showDialogue(title+'｜道別',by('log').textContent+(exhausted?'<p>今天的主要行動已用完，這次相處不增加數值。</p>':resultDelta121(before)),'<button id="visitFinish250">送到門口</button>');by('visitFinish250').onclick=close;});
+  by('visitStop250').onclick=close;by('modal').querySelectorAll('[data-visit250]').forEach((b,i)=>b.onclick=()=>{const o=opts[i];if(flag160('done:'+S.day))return;const exhausted=S.acts>=3,before=resultSnapshot121();if(exhausted)withNoReward250(o.run);else o.run();recordChoice(title,o.label);render();mood250=i===opts.length-1?'concerned':i===1?'surprised':'happy';showDialogue(title+'｜道別',by('log').textContent+(exhausted?'<p>今天的主要行動已用完，本次不額外增加數值。</p>':'')+(resultDelta121(before)||'<p>本次相處沒有數值變動。</p>'),'<button id="visitFinish250">送到門口</button>');by('visitFinish250').onclick=close;});
  };
 }
 const npcFrames293=new Map();
@@ -4964,8 +4985,8 @@ const beforeDaily250=dailyEvent;dailyEvent=function(){
 const topRender250=render;render=function(){if(has('process')&&postCount()&&S.identity>=28)S.style=true;topRender250();const goal=by('goal220'),area=by('room')?.parentElement;if(!area)return;let e=by('todayGoal250');if(!e){e=document.createElement('p');e.id='todayGoal250';area.insertBefore(e,by('room'));}e.textContent=goal?.textContent||taskList[Math.max(0,Math.min(11,S.day-1))];if(!S.finished){const j=job190();if(j)e.textContent='委託進行中：'+COMM190[j.id].name+'・請至工作台查看。';else if(S.day===1&&S.paintings119.some(p=>!/^0+$/.test(p.pixels)))e.textContent='第一幅作品已保存，可以探索、接案或休息。';else if(S.day===1&&completed(1))e.textContent='使用電腦畫第一幅作品，也可以練習或探索房間。';else if(S.day===2&&archive190().some(x=>x.id==='first'))e.textContent='第一份委託已結案，可繼續今天的活動。';}};
 let audioResume290=false;
  function retryAudio290(){if(document.hidden||audioResume290||window.audioMuted170?.()||window.audioIsReady170?.()||!window.audioReady170)return;audioResume290=true;Promise.resolve(window.audioReady170()).catch(()=>{}).finally(()=>audioResume290=false);}
- function resizeViewport307(){document.documentElement.style.setProperty('--viewport307',Math.round(window.visualViewport?.height||window.innerHeight)+'px');}
- resizeViewport307();window.visualViewport?.addEventListener('resize',resizeViewport307);window.addEventListener('resize',resizeViewport307);
+ function resizeViewport307(){document.documentElement.style.setProperty('--viewport307',Math.round(window.visualViewport?.height||window.innerHeight)+'px');document.documentElement.style.setProperty('--visualTop313',Math.round(window.visualViewport?.offsetTop||0)+'px');}
+ resizeViewport307();window.visualViewport?.addEventListener('resize',resizeViewport307);window.visualViewport?.addEventListener('scroll',resizeViewport307);window.addEventListener('resize',resizeViewport307);
  document.addEventListener('pointerdown',retryAudio290,{passive:true,capture:true});
  document.addEventListener('touchend',retryAudio290,{passive:true});
  document.addEventListener('keydown',retryAudio290);
@@ -5040,14 +5061,14 @@ function shadow270(){
  const veil=document.createElement('div');veil.className='ghost-vignette306';veil.setAttribute('aria-hidden','true');r.append(veil);
  const sh=document.createElement('div');sh.className='shadow220 shadow305';sh.dataset.stage=String(k+1);sh.setAttribute('aria-hidden','true');
  sh.style.left=[80,54,36][k]+'%';sh.style.top=[74,81,86][k]+'%';sh.style.height=[34,44,51][k]+'%';
- const sprite=document.createElement('img');sprite.src=ghostSprite306.src;sprite.alt='';sh.append(sprite);r.append(sh);
+ const sprite=document.createElement('img');sprite.src=ghostSprite306.src;sprite.alt='';sh.append(sprite);sh.onclick=e=>{e.preventDefault();e.stopPropagation();if(k<2&&ui())say('……剛剛那是什麼？');};r.append(sh);
  if(k<2){S.seen.push('ghostStep220');save();return;}
  const run=S,room=r,canShow=()=>S===run&&currentRoom==='entrance'&&sh.isConnected&&S.seen.includes('lightOff150:entrance');
  ghostTimer270=setTimeout(()=>{
   if(!canShow())return;
   sh.remove();veil.remove();
   const rush=document.createElement('div');rush.className='ghost-rush305';rush.setAttribute('aria-hidden','true');
-  const portrait=document.createElement('img');portrait.src=ghostSprite306.src;portrait.alt='';rush.append(portrait);room.append(rush);
+  const portrait=document.createElement('img');portrait.src=ghostSprite306.src;portrait.alt='';rush.append(portrait);rush.onclick=e=>{e.preventDefault();e.stopPropagation();};room.append(rush);
   mark('ghostDone220');save();
   ghostTimer270=setTimeout(()=>{
    rush.remove();if(S!==run)return;
@@ -5103,8 +5124,9 @@ function walkVisitor270(person,room,start,end,finish){
  const r=by('room');if(!r||currentRoom!==room||crossing270){finish();return;}
  const player=[S.x,S.y],near=(p)=>Math.abs(p[0]-player[0])<4.5&&Math.abs(p[1]-player[1])<4;
  if(near(start)){const candidates=[[start[0]+5,start[1]],[start[0]-5,start[1]],[start[0],start[1]+5],[start[0],start[1]-5]];const valid=candidates.find(p=>!near(p)&&!block250(room,p[0],p[1]));if(valid)start=valid;}
- const avoid=near(start)||near(end)?null:player;
- const result=route250(room,start[0],start[1],end[0],end[1],false,avoid);
+ // Do not let the walking sprite cross the player's standing footprint.
+ if(near(start)||near(end)){finish();return;}
+ const result=route250(room,start[0],start[1],end[0],end[1],false,player);
  if(!result.point||Math.hypot(result.point[0]-end[0],result.point[1]-end[1])>4){finish();return;}
  crossing270=true;transitioning=true;stopMotion108();
  const npc=document.createElement('div');npc.className='walking-visitor270';npc.innerHTML='<img alt="" src="'+peopleArt160[person].sprite+'">';r.append(npc);const sprite=npc.querySelector('img'),stride=visitorFrames293(person);
@@ -5159,10 +5181,18 @@ refreshVisit160=function(){
  if(currentRoom==='living'&&p&&npc){
   npc.style.width='8.2%';npc.style.height='24%';npc.style.left='82.5%';npc.style.top='77%';
   if(npc.querySelector('img'))npc.querySelector('img').src=peopleArt160[p[0]].sprite;
-  const key=S.day+':'+p[0];
-  if(appeared270!==key&&!crossing270){appeared270=key;const start=[25,57],end=D250.visitor.slice(0,2);
-   // Deferred until the room transition has finished. If the player leaves, do not seize controls.
-   setTimeout(()=>{if(currentRoom!=='living'||!ui()||!r.contains(npc))return;npc.hidden=true;walkVisitor270(p[0],'living',start,end,()=>{npc.hidden=false;});},300);
+  const key=runNumber220()+':'+S.day+':'+p[0];
+  if(appeared270!==key&&!npc.dataset.walkScheduled313){
+   npc.dataset.walkScheduled313=key;npc.hidden=true;
+   let tries=0;const enter=()=>{
+    if(currentRoom!=='living'||!r.contains(npc)||visitStatus160()!=='inside'||key!==runNumber220()+':'+S.day+':'+currentVisit160()?.[0])return;
+    if(!ui()||crossing270||S.path.length||heldKeys.size||heldPad){
+     if(++tries<65){setTimeout(enter,100);return;}
+     npc.hidden=false;delete npc.dataset.walkScheduled313;return;
+    }
+    recoverPosition();updatePosition();appeared270=key;
+    walkVisitor270(p[0],'living',[25,57],D250.visitor.slice(0,2),()=>{if(r.contains(npc)){npc.hidden=false;delete npc.dataset.walkScheduled313;}});
+   };setTimeout(enter,100);
   }
  }return out;
 };
@@ -5283,8 +5313,8 @@ function updateDoorLabel305(r){
  let label=r.querySelector('.door-label305');
  if(!label){label=document.createElement('span');label.className='door-label305';label.setAttribute('aria-hidden','true');label.hidden=true;r.append(label);}
  if(transitioning||S.finished||document.body.classList.contains('dialog-open')||r.querySelector('.ghost-rush305')){label.hidden=true;return;}
- const doors=[...r.querySelectorAll('[data-door],[data-home="entrance"],[data-home="bath230"]')].filter(e=>!e.hidden&&isExit305(e)&&doorProximity305(e,S.x,S.y,10.5));
- const e=doors.sort((a,b)=>objectDistance(a,S.x,S.y)-objectDistance(b,S.x,S.y))[0];
+ const e=r.querySelector('[data-active-hint="yes"]');
+ if(e&&!isExit305(e)){label.hidden=true;return;}
  if(!e){label.hidden=true;return;}
  const name=e.dataset.label||e.getAttribute('aria-label')||'出入口';
  // Button labels were clipped by the room edge or covered by the player. Clamp in room coordinates.
@@ -5297,7 +5327,8 @@ function updateDoorLabel305(r){
 }
 const baseHints280=updateObjectHints114;
 updateObjectHints114=function(busy=false){
- baseHints280(busy);
+ const moving=busy||transitioning||S.path.length>0||heldKeys.size>0||!!heldPad;
+ baseHints280(moving);
  const r=by('room');if(!r||!r.classList.contains('flat-room250'))return;
  updateDoorLabel305(r);
  const active=r.querySelector('[data-active-hint="yes"]'),key=active?objectKey(active):'',kind=active?.dataset.flatKind||'';
@@ -5651,13 +5682,29 @@ by('chapterOpen150').onclick=()=>{
  const hist=S.history.filter(x=>x.day===S.day&&typeof x.title==='string'&&typeof x.label==='string').slice(-3);
  let html='<div class="planner310"><p><b>今日主線已完成</b>・剩餘 '+remaining+' 體力・精神 '+S.energy+'</p>';
  if(j)html+='<section><b>進行中｜'+esc195(COMM190[j.id].name)+'</b><p>'+({draft:'製作草稿',review:'查看客戶回饋，決定修改或交件',ready:'確認交件'}[j.stage]||'至委託工作台查看')+'；'+(j.due===S.day?'今天截稿。':'第 '+j.due+' 幕前交件。')+'</p><button id="journalWork310">前往委託工作台</button></section>';
- else if(remaining&&S.energy>=10)html+='<section><b>接下來可以做的事</b><p>工作室：創作作品或練習。若想累積收入，查看委託；想建立個人畫風，可記錄創作過程並發表作品。</p></section>';
+ else if(remaining&&S.energy>=10)html+='<section><b>接下來可以做的事</b><p>工作室：創作作品或練習。若想累積收入，查看委託；想建立個人畫風，'+(ownPosts121().some(p=>p.day===S.day)?'今天的作品已發布，可以保留繪製過程或整理作品。':'可記錄創作過程並發表作品。')+'</p></section>';
  else html+='<section><b>今天先放慢腳步</b><p>仍可移動、探索家具、查看收藏。若不想繼續，就回床休息。</p></section>';
  if(hist.length)html+='<section><b>今天留下的紀錄</b><ul>'+hist.map(h=>'<li>'+esc195(h.title)+'：'+esc195(h.label)+'</li>').join('')+'</ul></section>';
  if(afternoon||night)html+='<section><b>可選故事</b><p>現在有一段'+(afternoon?'下午':'夜間')+'故事，想看再開啟。</p><button id="journalSide310">查看'+(afternoon?'下午':'夜間')+'故事</button></section>';
  html+='</div>';show('今日記事',html,'<button id="journalClose310">返回遊戲</button>');
  by('journalClose310').onclick=close;if(j)by('journalWork310').onclick=()=>projectBoard190();if(afternoon||night)by('journalSide310').onclick=()=>{close();(afternoon?afternoon180:night180)();};
 };
+
+window.date313=date170;window.preloadBedroom313=()=>preloadRoom297('bedroom');
+const render313=render;
+render=function(){
+ const out=render313(),hint=by('chapterExtra150'),status=visitStatus160(),visit=currentVisit160();
+ if(hint){const pieces=hint.textContent.split('　・　').filter(x=>x&&!x.includes('正在客廳等你')&&!x.includes('有人按門鈴'));
+  if(status!=='none'&&visit){if(pieces.length===1&&pieces[0]==='可自由探索家中物品')pieces.pop();pieces.push(status==='door'?'有人按門鈴・到玄關應門':people160[visit[0]][0]+' 正在客廳等你');}
+  hint.textContent=pieces.join('　・　')||'可自由探索家中物品';
+ }
+ const time=by('time111');if(time){time.title=date170();time.setAttribute('aria-label',date170()+' '+time.textContent);}
+ const goal=by('todayGoal250');if(goal&&!S.finished&&completed(S.day)&&!job190()&&ownPosts121().some(p=>p.day===S.day))goal.textContent='今天的作品已發布。可以繼續創作、探索，或回床休息。';
+ return out;
+};
+const restart313=restart;restart=function(){appeared270='';return restart313();};
+const show313=show;show=function(...args){const out=show313(...args);by('modal').scrollTop=0;return out;};
+const dialogue313=showDialogue;showDialogue=function(...args){const out=dialogue313(...args);by('modal').scrollTop=0;return out;};
 
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
