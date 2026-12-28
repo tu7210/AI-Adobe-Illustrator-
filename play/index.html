@@ -4040,7 +4040,7 @@ function motifSignature294(p,structural=false){
     if((X===0||a[k-1]!==v)||(X===n-1||a[k+1]!==v)||(Y===0||a[k-n]!==v)||(Y===n-1||a[k+n]!==v))plantEdge[i]=1;
    }
   }
-  result.plantGrid=plantGrid;result.plantEdge=plantEdge;
+  result.plantGrid=plantGrid;result.plantEdge=plantEdge;result.bookRaw={w,h,a:Array.from({length:w*h},(_,i)=>a[(t+Math.floor(i/w))*n+l+i%w])};
  }
  return result;
 }
@@ -4246,6 +4246,128 @@ function mugConflict314(sig){
  }
  return false;
 }
+function bookStructure30(sig){
+ const q={kind:null,near:false,fold:false,leftPage:false,rightPage:false,spine:false,pageEdge:false,layers:0,roof:false,outline:false,mug:false,ears:false};
+ if(!sig?.bookRaw||sig.aspect<.40||sig.aspect>4.5)return q;
+ const {w,h,a}=sig.bookRaw,at=(x,y)=>x<0||y<0||x>=w||y>=h?0:a[y*w+x];
+ const rows=Array.from({length:h},(_,y)=>{let l=w,r=-1;for(let x=0;x<w;x++)if(at(x,y)){l=Math.min(l,x);r=x}return {l,r,w:r-l+1};});
+ const top=Array.from({length:w},(_,x)=>{for(let y=0;y<h;y++)if(at(x,y))return y;return h;});
+ const med=a=>a.slice().sort((u,v)=>u-v)[Math.floor(a.length/2)]??0;
+ const L=med(top.slice(Math.floor(w*.1),Math.max(1,Math.ceil(w*.34)))),R=med(top.slice(Math.floor(w*.66),Math.ceil(w*.90))),C=med(top.slice(Math.floor(w*.40),Math.ceil(w*.60)));
+ q.roof=C+Math.max(2,h*.12)<=Math.min(L,R)&&rows.slice(0,Math.max(3,Math.ceil(h*.34))).filter(r=>r.w<w*.69).length>=Math.max(2,h*.12);
+ const shoulder=rows[Math.min(h-1,Math.round(h*.36))].w,early=rows.slice(0,Math.max(2,Math.ceil(h*.22)));
+ q.roof ||= shoulder>=w*.58&&early.filter(r=>r.w<=w*.47).length>=Math.max(2,early.length*.60)&&rows[0].w<=w*.34;
+ q.ears=C-Math.max(L,R)>=Math.max(2,h*.20);
+ // Measure actual directional boundaries. A long horizontal line must have neighboring
+ // pixels along the horizontal direction and a vertical color change, not just scattered edges.
+ const hv=(x,y,axis)=>{const v=at(x,y);if(!v)return false;return axis==='h'?(at(x-1,y)===v||at(x+1,y)===v)&&(at(x,y-1)!==v||at(x,y+1)!==v):(at(x,y-1)===v||at(x,y+1)===v)&&(at(x-1,y)!==v||at(x+1,y)!==v);};
+ const line=(axis,k,a,b)=>{
+  if(b<a||b-a+1<2)return 0;
+  let n=0,run=0,best=0;
+  for(let i=a;i<=b;i++){const yes=axis==='h'?hv(i,k,'h'):hv(k,i,'v');if(yes){n++;best=Math.max(best,++run);}else run=0;}
+  return Math.max(n/(b-a+1)*.82,best/(b-a+1));
+ };
+ const X=f=>Math.max(0,Math.min(w-1,Math.round((w-1)*f))),Y=f=>Math.max(0,Math.min(h-1,Math.round((h-1)*f)));
+ const H=(y,x1,x2)=>line('h',y,x1,x2);
+ const Hsl=(y,l,r)=>{if(r<=l)return 0;let count=0,run=0,best=0;for(let x=l;x<=r;x++){if([y-1,y,y+1].some(z=>hv(x,z,'h'))){count++;best=Math.max(best,++run)}else run=0}return Math.max(count/(r-l+1)*.82,best/(r-l+1));};
+ const V=(x,y1,y2)=>line('v',x,y1,y2);
+ function findV(a,b){let best={x:X(a),v:0};for(let x=X(a);x<=X(b);x++){const v=V(x,Y(.14),Y(.86));if(v>best.v)best={x,v};}return best;}
+ const outerLeft=findV(0,.15),outerRight=findV(.85,1);
+ const wideRows=rows.slice(Y(.22),Y(.82)+1).filter(r=>r.w>=w*.72).length;
+ q.outline=outerLeft.v>=.42&&outerRight.v>=.42&&wideRows>=Math.max(2,(Y(.82)-Y(.22)+1)*.70);
+ const fold=findV(.35,.65);
+ q.fold=fold.v>=.64&&V(fold.x,Y(.12),Y(.43))>=.46&&V(fold.x,Y(.55),Y(.90))>=.46;
+ const lp=[],rp=[];
+ const gap=Math.max(1,Math.floor(w*.06)),marg=Math.max(1,Math.floor(w*.10));
+ for(let y=Y(.23);y<=Y(.76);y++){
+  if(Hsl(y,marg,fold.x-gap)>=.48)lp.push(y);
+  if(Hsl(y,fold.x+gap,w-1-marg)>=.48)rp.push(y);
+ }
+ q.leftPage=lp.length>0;q.rightPage=rp.length>0;
+ // Distinct page marks; a window cross is one uninterrupted horizontal stroke.
+ const pair=lp.some(y=>rp.some(z=>Math.abs(y-z)<=Math.max(1,h*.13)&&(
+   Hsl(y,marg,w-1-marg)<.73||Hsl(z,marg,w-1-marg)<.73)));
+ const dip=C>=Math.min(L,R)+Math.max(1,h*.045);
+ const baseDip=(()=>{const bottom=Array.from({length:w},(_,x)=>{for(let y=h-1;y>=0;y--)if(at(x,y))return y;return -1});return med(bottom.slice(X(.4),X(.6)+1))>=Math.max(med(bottom.slice(X(.10),X(.33)+1)),med(bottom.slice(X(.67),X(.9)+1)))+1;})();
+ // A strong central fold and independent page strokes can be drawn on a rectangular or curved book.
+ if(!q.roof&&q.outline&&sig.aspect>=.79&&q.fold&&q.leftPage&&q.rightPage&&pair)q.kind='open';
+ if(!q.kind&&!q.roof&&q.outline&&sig.aspect>=.85&&q.fold&&(dip||baseDip)&&(q.leftPage||q.rightPage))q.kind='open';
+ for(const side of [-1,1]){
+  const sp=side<0?findV(.13,.34):findV(.66,.87);
+  const spOk=sp.v>=.65&&V(sp.x,Y(.14),Y(.44))>=.46&&V(sp.x,Y(.55),Y(.88))>=.46;
+  q.spine ||= spOk;
+  const l=side<0?sp.x:X(.06),r=side<0?X(.94):sp.x;
+  let page=false;
+  for(let y=Y(.58);y<=Math.min(h-2,Y(.95));y++)if(H(y,l,r)>=.56){page=true;break;}
+  q.pageEdge ||= page;
+  if(!q.kind&&!q.roof&&!q.ears&&q.outline&&sig.aspect<=2.2&&spOk&&page)q.kind='closed';
+ }
+ // Repeated page bands within separate shallow, often slightly staggered volumes.
+ const bands=[];
+ for(let y=0;y<h;y++){
+  const r=rows[y];
+  if(r.w<w*.56||H(y,r.l,r.r)<.66)continue;
+  if(bands.length&&y-bands.at(-1).end<=1){bands.at(-1).end=y;continue;}
+  bands.push({start:y,end:y});
+ }
+ let layers=0,step=0,thin=0,prior=null;
+ for(let i=1;i<bands.length;i++){
+  const b=bands[i].start,t=bands[i-1].end,d=b-t;
+  if(d<2||d>Math.max(4,h*.46))continue;
+  const r=rows[Math.round((t+b)/2)];if(r.w<w*.56)continue;
+  const good=rows.slice(t+1,b).filter(k=>k.w>=w*.55&&Math.abs(k.l-r.l)<=Math.max(1,w*.13)&&Math.abs(k.r-r.r)<=Math.max(1,w*.13)).length;
+  if(good<Math.max(1,(b-t-1)*.55))continue;
+  layers++;if(d<=Math.max(3,h*.26))thin++;
+  if(prior&&(Math.abs(r.l-prior.l)>=Math.max(1.5,w*.075)||Math.abs(r.r-prior.r)>=Math.max(1.5,w*.075)))step++;
+  prior=r;
+ }
+ q.layers=layers;q.separateLayers=layers;
+ const mids=[];let midCount=0;
+ for(let y=1;y<h-1;y++){if(H(y,X(.18),X(.82))>=.70){mids.push(y);midCount++;}}
+ let sideSteps=0;
+ for(let y=2;y<h-2;y++){const up=rows[y-1],dn=rows[y+1];if(up.w>=w*.56&&dn.w>=w*.56&&(Math.abs(up.l-dn.l)>=Math.max(1.5,w*.075)||Math.abs(up.r-dn.r)>=Math.max(1.5,w*.075)))sideSteps++;}
+ // Thick pixel-art page bands can merge into one edge at small canvas sizes.
+ const thickStack=!q.fold&&!q.spine&&sig.aspect>=.72&&sideSteps>=1&&midCount>=3&&mids.at(-1)-mids[0]>=h*.28;
+ if(!q.kind&&!q.roof&&!q.ears&&thickStack){q.kind='stack';q.layers=Math.max(q.layers,2);}
+ if(!q.kind&&!q.roof&&!q.ears&&sig.aspect>=.72&&layers>=2&&(step>=1||(layers>=4&&thin>=2&&sig.aspect>=1.1)))q.kind='stack';
+ // A cup handle bulges on only one side of a tall stable body and has an interior hole.
+ const bodyL=med(rows.slice(Y(.73),Y(.90)+1).map(r=>r.l)),bodyR=med(rows.slice(Y(.73),Y(.90)+1).map(r=>r.r)),bodyW=bodyR-bodyL+1;
+ for(const dir of [-1,1]){
+  let count=0,hole=0;
+  for(let y=Y(.22);y<=Y(.60);y++){
+   const row=rows[y],edge=dir>0?bodyR:bodyL,outer=dir>0?row.r:row.l,opp=dir>0?row.l:row.r,base=dir>0?bodyL:bodyR;
+   if(dir*(outer-edge)>=Math.max(2,w*.12)&&Math.abs(opp-base)<=Math.max(1,w*.09)){
+    count++;
+    for(let x=edge+dir;x!==outer;x+=dir)if(!at(x,y)){hole++;break;}
+   }
+  }
+  if(count>=Math.max(2,h*.15)&&hole>=Math.max(1,h*.07)&&bodyW>=w*.42&&bodyW<w*.90)q.mug=true;
+ }
+ q.cross=q.fold&&q.leftPage&&q.rightPage&&!pair&&!dip&&!baseDip&&!q.spine;
+ q.near=!q.roof&&!q.mug&&!q.ears&&!q.cross&&((q.outline&&q.fold&&(q.leftPage||q.rightPage))||(q.outline&&q.spine&&q.pageEdge)||(layers>=2&&step>=1));
+ return q;
+}
+function bookFeedback30(vision){
+ const q=vision.bookStructure;
+ if(!q)return '尚未看見足夠的書本輪廓。可以畫翻開的書、合起來的書或疊書。';
+ if(vision.name==='book')return '已辨識：'+({open:'翻開的書・中央折線與左右書頁',closed:'合起來的書・書脊與頁邊',stack:'疊書・多層書頁'}[q.kind]||'書本輪廓與書頁結構')+'。';
+ if(q.cross)return '目前中央橫線與直線形成十字，較像窗戶。請在左右兩頁各畫獨立的頁線，中間留出書脊。';
+ if(q.roof)return '目前輪廓比較像屋頂。翻開的書中央通常向內折，左右兩側各有書頁。';
+ if(vision.bookConflict&&vision.bookBlocked)return '目前輪廓比較像貓臉、杯子或其他物件。請讓書脊與頁邊連成書本的外形。';
+ if(q.kind)return '已看見部分'+({open:'中央折線及左右書頁',closed:'書脊及頁邊',stack:'多層書頁'}[q.kind])+'，但外形或邊線仍不夠清楚；請補完整輪廓，讓書頁與背景容易區分。';
+ if(q.fold){
+  if(!q.leftPage&&!q.rightPage)return '已看見中央折線，請在左右兩頁各加一條橫向頁線。';
+  if(!q.leftPage)return '已看見中央折線和右頁，左頁再加上頁線。';
+  if(!q.rightPage)return '已看見中央折線和左頁，右頁再加上頁線。';
+  if(!q.outline)return '已看見折線與頁線，請把左右書頁的外框畫完整。';
+  return '已看見折線與頁線，但書頁未能分成左右兩側。請讓頁線在中央折線旁停下。';
+ }
+ if(q.layers>=2)return '已看見重疊的書頁層次，請讓每本書的左右端點和頁邊更清楚。';
+ if(q.spine&&!q.pageEdge)return '已看見書脊，請在封面下方畫一條較長、沿著書脊延伸到右側（或左側）的頁邊。';
+ if(q.pageEdge&&!q.spine)return '已看見橫向邊線，請在封面靠左或靠右補一條長書脊。';
+ return '尚未確認書脊及頁邊。閉書畫側邊書脊和下方頁邊；開書畫中央折線和分開的左右頁線；疊書畫出不同層。';
+}
+
 function recognise311(p){
  if(motifMemo311.has(p))return motifMemo311.get(p);
  const sig=motifSignature294(p,true),core=motifCore311(p),coreSig=core!==p?motifSignature294(core,true):null;
@@ -4267,13 +4389,21 @@ function recognise311(p){
   const plainRect=boundary>.88&&interior<7;
   const otherOK=best[0]!=='other'||best[1]>=.965||margin>=.028;
   const score=Object.fromEntries(scores);
+  const bookStructure=bookStructure30(sig);
   // Structure outweighs an ambiguous template match, but never accepts a drawn pot with no leaves.
   const plantCertain=plantShape&&score.plant>=.82&&score.plant>=best[1]-.040&&!(hasEars&&score.cat>score.plant+.015);
   let name=plainRect?'other':best[1]>=.76&&margin>=(best[0]==='other'?.001:.016)&&bookOK&&otherOK?best[0]:null;
   if(name==='plant'&&!plantCertain)name=null;
   if(plantCertain&&!plainRect)name='plant';
-  if(mug&&name==='book')name='other';
-  result={name,confidence:best[1],margin,guess:best[0],scores:score,plantShape,plantConflict:!plantShape||(hasEars&&score.cat>score.plant+.015),bookConflict:hasEars||mug||plantCertain||best[0]!=='book'};
+  // Keep the negative vetoes but give a clearly drawn book its own independent route.
+  const strongOpen=bookStructure.kind==='open'&&bookStructure.fold&&bookStructure.leftPage&&bookStructure.rightPage&&bookStructure.outline&&!bookStructure.cross;
+  const knownBook=best[0]==='book'&&score.book>=.975&&margin>=.009&&bookStructure.pageEdge&&(bookStructure.layers>=2||bookStructure.near||(bookStructure.fold&&bookStructure.leftPage&&bookStructure.rightPage))&&!bookStructure.cross&&!bookStructure.mug;
+  const bookBlocked=plantCertain||(bookStructure.roof&&!knownBook)||(bookStructure.mug&&!(bookStructure.kind==='stack'&&bookStructure.separateLayers>=2))||bookStructure.cross||score.cat>score.book+.017||score.plant>score.book+.018||(score.other>=.985&&score.other>score.book+.008&&!(strongOpen&&score.book>=score.other-.10))||(hasEars&&bookStructure.kind!=='open'&&!(knownBook&&bookStructure.fold&&bookStructure.leftPage&&bookStructure.rightPage))||(mug&&bookStructure.kind!=='stack'&&!knownBook);
+  const bookCertain=(!!bookStructure.kind||knownBook)&&!bookBlocked&&score.book>=.79&&score.book>=best[1]-(strongOpen?.10:.084);
+  if(name==='book'&&bookBlocked)name='other';
+  if(bookCertain)name='book';
+  const bookNear=!bookBlocked&&!plainRect&&bookStructure.near&&score.book>=.80&&score.book>=best[1]-.06;
+  result={name,confidence:best[1],margin,guess:best[0],scores:score,plantShape,plantConflict:!plantShape||(hasEars&&score.cat>score.plant+.015),bookStructure,bookBlocked,bookNear,bookConflict:bookBlocked||(!bookCertain&&!bookNear&&best[0]!=='book')};
  }
  if(motifMemo311.size>=64)motifMemo311.clear();motifMemo311.set(p,result);return result;
 }
@@ -4281,7 +4411,7 @@ function recognise311(p){
 function recogniseMotif294(p){return recognise311(p);}
 function assess215(v,t){
  const a=artAudit215(v.pixels),vision=recogniseMotif294(v.pixels);
- const plausible=vision.name===t.motif||(!vision.name&&!(t.motif==='book'&&vision.bookConflict)&&!(t.motif==='plant'&&vision.plantConflict)&&vision.scores?.[t.motif]>=.84&&vision.confidence-vision.scores[t.motif]<=.06);
+ const plausible=vision.name===t.motif||(t.motif==='book'&&vision.bookNear)||(!vision.name&&t.motif!=='book'&&!(t.motif==='plant'&&vision.plantConflict)&&vision.scores?.[t.motif]>=.84&&vision.confidence-vision.scores[t.motif]<=.06);
  const layout=a.layout===t.layout&&(t.layout==='left'?a.high<=a.count*.22:t.layout==='right'?a.low<=a.count*.22:true);
  return {a,vision,plausible,checks:{motif:vision.name===t.motif,palette:paletteMatch300(a,t.palette),layout:a.count>0&&layout,legible:a.coverage>=.025&&a.coverage<=.88&&a.colors>=2}};
 }
@@ -4323,7 +4453,7 @@ function studioCanvas215(canvas,pixels,setPixels,changed,getMeta=()=>null,applyM
 function studioPalette215(ids=STUDIO_ALL){return '<div class="studioPalette215" aria-label="調色盤">'+ids.map(i=>'<button type="button" data-studio-ink="'+i+'" title="色票 '+i+'" aria-label="色票 '+i+'" aria-pressed="'+(i===ids[0])+'" style="--ink:'+PAINT_COLORS119[i]+'"></button>').join('')+'</div>';}
 function studioBind215(ed,firstInk=1){const root=by('modal');ed.ink(firstInk);root.querySelectorAll('[data-studio-ink]').forEach(b=>b.onclick=()=>{ed.ink(+b.dataset.studioInk);root.querySelectorAll('[data-studio-ink]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));root.querySelectorAll('[data-studio-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.studioMode==='pen')))});root.querySelectorAll('[data-studio-mode]').forEach(b=>b.onclick=()=>{ed.mode(b.dataset.studioMode);root.querySelectorAll('[data-studio-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)))});if(by('studioUndo215'))by('studioUndo215').onclick=ed.undo;if(by('studioRedo215'))by('studioRedo215').onclick=ed.redo;if(by('studioBrush215'))by('studioBrush215').onchange=e=>ed.brush(+e.target.value);}
 const controls215='<div class="studioTools215"><button data-studio-mode="pen" aria-pressed="true">畫筆</button><button data-studio-mode="erase" aria-pressed="false">橡皮擦</button><button data-studio-mode="fill" aria-pressed="false">填色</button><button id="studioUndo215">復原</button><button id="studioRedo215">重做</button><label>筆寬 <select id="studioBrush215"><option>1</option><option>2</option><option>3</option></select></label></div>';
-function auditRows215(v,target){const q=assess215(v,target),a=q.a;const labels={motif:'題材（依實際像素輪廓）',palette:'主色調（目標色占彩色像素至少 35%，且達最主要色系的 80%）',layout:'主體位置',legible:'非空白・色彩與面積'};return Object.keys(q.checks).map(k=>'<span class="'+(q.checks[k]?'studioOK215':'studioWait215')+'">'+(q.checks[k]?'✓':'○')+' '+labels[k]+'</span>').join('')+'<small>目前：'+({warm:'暖色',cool:'冷色',earth:'大地色',neutral:'中性色或未著色'}[a.palette])+'・'+({left:'靠左',center:'置中',right:'靠右'}[a.layout])+'・已畫 '+Math.round(a.coverage*100)+'%<br>目標主色占彩色像素（不含黑、白、灰等中性色） '+Math.round(100*(a.col[target.palette]||0)/Math.max(1,Object.values(a.col).reduce((u,v)=>u+v,0)))+'%<br>題材辨識：'+(q.vision.name?(q.vision.name==='other'?'其他題材':OPT190.motif[q.vision.name]):(q.plausible?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':'尚無法確認，請加強代表性的輪廓'))+'（依實際像素辨識，不依題材下拉選項）'+(target.motif==='book'?'<br>書本可畫成合起來（書脊＋頁邊）、翻開（中央折線＋左右書頁）或疊書（不同層書頁）。外框內加上書頁線條；只畫方框不算書本。':target.motif==='plant'?'<br>盆栽辨識：'+(q.vision.plantShape?'看見下方花盆和上方莖葉輪廓。':'還沒確認完整盆栽。請畫出下方帶盆口、兩側與盆底的花盆，上方用較細的莖連接葉片或花朵。只有貓臉、杯子、屋頂或沒有花盆的花不算盆栽。'):'')+'<br>需求：'+OPT190.motif[target.motif]+'・'+OPT190.palette[target.palette]+'・'+OPT190.layout[target.layout]+'；至少 2 種顏色，畫面覆蓋 2.5–88%。'+(!q.checks.layout&&target.layout!=='center'?'<br>請把主體移向'+(target.layout==='left'?'左':'右')+'側，另一側保留空間。':'')+'</small>';}
+function auditRows215(v,target){const q=assess215(v,target),a=q.a;const labels={motif:'題材（依實際像素輪廓）',palette:'主色調（目標色占彩色像素至少 35%，且達最主要色系的 80%）',layout:'主體位置',legible:'非空白・色彩與面積'};return Object.keys(q.checks).map(k=>'<span class="'+(q.checks[k]?'studioOK215':'studioWait215')+'">'+(q.checks[k]?'✓':'○')+' '+labels[k]+'</span>').join('')+'<small>目前：'+({warm:'暖色',cool:'冷色',earth:'大地色',neutral:'中性色或未著色'}[a.palette])+'・'+({left:'靠左',center:'置中',right:'靠右'}[a.layout])+'・已畫 '+Math.round(a.coverage*100)+'%<br>目標主色占彩色像素（不含黑、白、灰等中性色） '+Math.round(100*(a.col[target.palette]||0)/Math.max(1,Object.values(a.col).reduce((u,v)=>u+v,0)))+'%<br>題材辨識：'+((q.plausible&&!q.checks.motif)?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':q.vision.name?(q.vision.name==='other'?'其他題材':OPT190.motif[q.vision.name]):(q.plausible?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':'尚無法確認，請加強代表性的輪廓'))+'（依實際像素辨識，不依題材下拉選項）'+(target.motif==='book'?'<br>書本辨識：'+bookFeedback30(q.vision)+'<br>可以畫合起來的書、翻開的書或疊書；只畫方框不算書本。':target.motif==='plant'?'<br>盆栽辨識：'+(q.vision.plantShape?'看見下方花盆和上方莖葉輪廓。':'還沒確認完整盆栽。請畫出下方帶盆口、兩側與盆底的花盆，上方用較細的莖連接葉片或花朵。只有貓臉、杯子、屋頂或沒有花盆的花不算盆栽。'):'')+'<br>需求：'+OPT190.motif[target.motif]+'・'+OPT190.palette[target.palette]+'・'+OPT190.layout[target.layout]+'；至少 2 種顏色，畫面覆蓋 2.5–88%。'+(!q.checks.layout&&target.layout!=='center'?'<br>請把主體移向'+(target.layout==='left'?'左':'右')+'側，另一側保留空間。':'')+'</small>';}
 design190=function(revise){
  const j=job190();if(!j||(!revise&&j.first)||(revise&&(!j.first||j.revision))){projectBoard190();return;}
  const d=COMM190[j.id],target=details190(j),n=32,base=revise?scale215(pixels190(j.first),n):'0'.repeat(n*n);

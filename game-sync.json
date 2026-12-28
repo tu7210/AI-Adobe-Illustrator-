@@ -1,14 +1,14 @@
 {
-  "site_version": 29,
-  "source_commit": "ccd73219dd12ec4565855cf11f768180160e9aed",
-  "source_published_at": "2026-12-28T15:05:29.377320+00:00",
+  "site_version": 30,
+  "source_commit": "859a9e6979d04b4dfbbfe895dc2ba408a5a9c4b9",
+  "source_published_at": "2026-12-28T15:33:03.390372+00:00",
   "game_entry": "play/index.html",
   "files": 240,
   "validation": {
-    "javascript_syntax": "82 nonempty inline scripts passed (both HTML entries identical)",
+    "javascript_syntax": "82 nonempty inline scripts passed; both HTML entries identical",
     "static_assets": "unchanged and verified",
-    "plant_commission": "747 synthetic variants, 172/177 plant subject pass and 0/570 nonplants as plant; actual assess215 checks",
-    "dialogue_layout": "320x568, 390x700, 667x375, 1024x768; long/short dialogues, scroll and final choice, history, Pixter empty, morning cue in browser iframe; physical iPhone untested",
-    "book": "mug conflicts are no longer recognized as book in mug fixture set; real player drawings not available"
+    "commission_book": "1365 synthetic variants; 303/303 book subject checks passed, 0/1062 nonbook subject or partial-validation false accepts; tests include open, closed, stacked and generator variants",
+    "feedback": "specific structural guidance; separate subject, palette, layout and legibility checks",
+    "limitations": "Synthetic fixtures, not actual tester's drawings. No new physical phone or complete playthrough this revision."
   }
 }
