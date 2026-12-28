@@ -1,13 +1,13 @@
 {
-  "site_version": 24,
-  "source_commit": "eecba04dba7a999aa06593bd732fe713e52d9db8",
-  "source_published_at": "2026-12-28T02:12:05.783923Z",
+  "site_version": 25,
+  "source_commit": "e857b8c2560a9af22706106eb6a51dc657d164ee",
+  "source_published_at": "2026-12-28T07:45:27.432109+00:00",
   "game_entry": "play/index.html",
   "files": 240,
   "validation": {
     "javascript_syntax": "passed",
     "static_assets": "verified",
     "blob_hashes": "verified",
-    "browser_playthrough": "not performed"
+    "browser_playthrough": "targeted fixture tests: startup, returning client, comparison, one-time reward, result history, ending review, planner; not full endings"
   }
 }

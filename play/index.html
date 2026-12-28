@@ -965,7 +965,11 @@ body #overlay{max-height:var(--viewport307,100dvh)!important}
 #room.flat-room250[data-tone309="night-off"] :is(.player,.visitor160,.cat220,.cat-pose294,.master-art308,.photo-thumb270,.laundry-empty250){filter:brightness(.62) saturate(.78)!important}
 #room.flat-room250[data-tone309="night-out"] :is(.player,.visitor160,.cat220,.cat-pose294,.laundry-empty250){filter:brightness(.67) saturate(.83)!important}
 #room.flat-room250[data-tone309="cloud-off"] :is(.player,.visitor160,.cat220,.cat-pose294,.master-art308,.photo-thumb270){filter:brightness(.88) saturate(.91)!important}
-</style></head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
+</style><style>
+.feedback310,.planner310 section{background:#f4ecd9;border:1px solid #aa9984;padding:12px;margin:12px 0;color:#403541}.feedback310 h3,.endingArt310 h3,.planner310 p{margin:0 0 8px}.feedback310 ul,.comparison310 ul,.planner310 ul{padding-left:1.2em;margin:8px 0;line-height:1.55}.comparePair310{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.comparePair310 figure{margin:0;min-width:0;padding:9px;background:#f9f2e0;border:1px solid #b9a48d}.comparePair310 canvas{display:block;width:100%;max-width:220px;height:auto;aspect-ratio:1;image-rendering:pixelated;margin:0 auto 8px;background:#fff8e8;border:1px solid #77685c}.comparePair310 figcaption{font-size:14px;overflow-wrap:anywhere}.comparePair310 small{display:block;font-size:12px;color:#665c5b}.comparison310 li{font-size:13px;overflow-wrap:anywhere}.returnClient310{font-size:13px;color:#514a40;border-left:3px solid #829276;padding-left:8px}.planner310 button,.feedback310 button{max-width:100%;white-space:normal}.endingArt310{color:#403541}
+</style>
+
+</head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
  const lines=[
@@ -5337,7 +5341,7 @@ function prop297(key,label){return image297(HOUSEART10[key]||refinedArt[key],lab
 function sceneCrop297(room,label,x=50,y=50,w=100,h=100){
  // Source artwork is 16:9. Fit a single scene, or crop to the actual furniture zone.
  const p=(v,n)=>n>=100?50:Math.min(100,Math.max(0,100*(v-n/2)/(100-n)));
- return '<div class="contextScene297" role="img" aria-label="'+esc195(label)+'" style="aspect-ratio:'+(16*w)+'/'+(9*h)+';background-image:url('+pic250(room)+');background-size:'+(10000/w)+'% '+(10000/h)+'%;background-position:'+p(x,w)+'% '+p(y,h)+'%"></div>';
+ return '<div class="contextScene297" role="img" aria-label="'+esc195(label)+'" style="aspect-ratio:'+(16*w)+'/'+(9*h)+';background-image:url('+lightingArt309(room).url+');background-size:'+(10000/w)+'% '+(10000/h)+'%;background-position:'+p(x,w)+'% '+p(y,h)+'%"></div>';
 }
 function cropObject297(room,id,label){
  const r=rooms250[room],d=[...(r?.walls||[]),...(r?.items||[])].find(d=>d[5]===id);if(!d)return sceneCrop297(room,label);
@@ -5463,6 +5467,104 @@ window.refreshCommissionGoal300=()=>{const j=job190();if(completed(S.day)&&j)by(
 nextDay=function(){if(!ui()||S.finished)return;const j=job190();if(completed(S.day)&&j&&j.due<=S.day&&!S.seen.includes('deadlineConsent300:'+S.day)){showDialogue('截稿提醒','「'+COMM190[j.id].name+'」今天到期。若直接結束今天，會留下拖稿紀錄並結算訂金。','<button id="deadlineReturn300">回到工作台</button><button id="deadlineSkip300">仍結束今天（逾期）</button>');by('deadlineReturn300').onclick=()=>{close();projectBoard190();};by('deadlineSkip300').onclick=()=>{S.seen.push('deadlineConsent300:'+S.day);save();close();oldNext300();};return;}return oldNext300();};
 by('next').onclick=()=>nextDay();
 const build300=document.createElement('button');build300.textContent='更新與玩法說明';build300.onclick=()=>{show('試玩修正版・12/27','<p>流量與粉絲是不同的數值。主要流量來源：Pixter 投稿、改稿漫畫、馬克杯貓臉、曬衣架漫畫。</p><p>每天可短暫休息一次，不消耗體力。精神低會影響練習成效，耗盡時須休息才能進行正式創作；探索仍可進行。</p><p>年份是故事中的時間跳躍，每幕代表一段生涯，不是連續十二天。階段目標是建議，不會阻止時間推進。</p><p>收藏簿內可查看所有回憶及實際結局條件。遊戲進度及收藏沿用原本的存檔。</p>','<button id="buildClose300">返回</button>');by('buildClose300').onclick=close;};section181.設定.append(build300);
+// 310 — connected creative life: actual art, client history, and a clear daily plan.
+// No override of ending conditions, grades, geometry, or save identifiers.
+function validArt310(p){return paintValid119(p)&&/[^0]/.test(p);}
+function accepted310(a){return a&&COMM190[a.id]&&['good','partial'].includes(a.grade);}
+function actualArt310(a){return accepted310(a)&&validArt310(a.final)&&['hand','guided','mixed'].includes(a.source);}
+function latestArt310(){return archive190().slice().reverse().find(actualArt310);}
+function target310(a){return a.feedback310?.target||details190({id:a.id,agreement:a.agreement,first:a.final});}
+function checkRows310(checks){return ['motif','palette','layout','legible'].map(k=>'<li class="'+(checks[k]?'reviewGood190':'reviewBad190')+'">'+(checks[k]?'符合：':'待修：')+({motif:'題材輪廓',palette:'主色調',layout:'構圖與留白',legible:'非空白與色彩面積'}[k])+'</li>').join('');}
+const finishBefore310=finishProject190;
+finishProject190=function(result,keep=true){
+ const j=job190(),v=j&&(j.final||j.first),before=resultSnapshot121();
+ let f=null;
+ if(result==='submit'&&j&&v?.method==='studio215'&&validArt310(v.pixels)){
+  const target=details190(j),q=assess215(v,target),ev=evaluation190(j,keep);
+  f={target,checks:q.checks,sourceNote:ev.sourceNote||'',trace:!!ev.trace,process:!!COMM190[j.id].process};
+ }
+ const item=finishBefore310(result,keep);if(!item)return item;
+ if(f){f.changes=Object.fromEntries(['money','skill','fame','identity','ai','energy'].map(k=>[k,S[k]-before[k]]));item.feedback310=f;save();}
+ return item;
+};
+const resultBefore310=result190;
+result190=function(item){
+ resultBefore310(item);const root=by('modal').querySelector('.result190'),f=item?.feedback310;
+ if(!root||!f||!f.checks)return;
+ const div=document.createElement('section');div.className='feedback310';
+ const labels={money:'存款',skill:'畫技',fame:'名聲',identity:'自我認同',ai:'AI 接受度',energy:'精神'};
+ const delta=Object.entries(f.changes||{}).filter(([k,v])=>labels[k]&&Number.isFinite(v)&&v!==0).map(([k,v])=>labels[k]+' '+(v>0?'+':'')+v);
+ div.innerHTML='<h3>本次驗收明細</h3><ul>'+checkRows310(f.checks)+'</ul>'+(f.process?'<p>創作過程：'+(f.trace?'符合':'尚未符合')+'</p>':'')+(f.sourceNote?'<p>'+esc195(f.sourceNote)+'</p>':'')+'<p>本次交件實際變動：'+(delta.length?esc195(delta.join('・')):'無')+'。</p><small>此處記錄的是交件當下的變動；製作草稿時已扣除的成本不會再扣一次。</small>';root.append(div);
+};
+function returning310(){
+ if(S.day<5)return null;
+ return archive190().slice().reverse().find(a=>a.grade==='good'&&COMM190[a.id]&&!['trial','first'].includes(a.id)&&S.day-a.day>=2&&!has('declinedOffer303:'+S.day+':'+a.id)&&!archive190().some(b=>b.id===a.id&&b.acceptedDay===S.day))||null;
+}
+const availableBefore310=available190;
+available190=function(){
+ const ids=availableBefore310().filter(id=>!has('declinedOffer303:'+S.day+':'+id)&&!archive190().some(a=>a.id===id&&a.acceptedDay===S.day));
+ const prior=returning310();if(prior&&!ids.includes(prior.id))ids.push(prior.id);return ids;
+};
+function comparison310(fromDesktop=false){
+ const a=latestArt310();if(!a){projectBoard190(fromDesktop);return;}
+ const target=target310(a),sample=compose216(32,31000+a.day*97+String(a.id).length*13,target);
+ const own=assess215({pixels:a.final},target),auto=assess215(sample,target),done=has('compare310'),ready=!done&&!S.finished&&S.acts<actionLimit195()&&S.energy>=4;
+ function cell(title,source,q,id){return '<figure><canvas id="'+id+'" aria-label="'+title+'"></canvas><figcaption><b>'+title+'</b><small>'+source+'</small></figcaption><ul>'+checkRows310(q.checks)+'</ul></figure>';}
+ show('市場轉折｜同一個題目','<div class="comparison310"><p>再看一次「'+esc195(COMM190[a.id].name)+'」的實際作品，與相同需求的模擬生成稿比較。'+esc195(OPT190.motif[target.motif]+'・'+OPT190.palette[target.palette]+'・'+OPT190.layout[target.layout])+'</p><div class="comparePair310">'+cell('你的交件',sourceLabel216(a.source),own,'ownArt310')+cell('模擬生成稿','預覽，未使用於交件',auto,'sampleArt310')+'</div><p>生成稿可能很快，也可能漏掉留白、配色或題材。這是遊戲內的像素辨識結果，可能誤判；不代表哪一種畫風比較好。</p><p>不儲存示例、不增加 AI 接受度。'+(done?'本周目已完成反思；仍可查看。':ready?'選擇一次反思會消耗 1 體力、4 精神。':'目前體力或精神不足，仍可免費查看比較。')+'</p></div>',(ready?'<button id="ownChoice310">記下我想保留的筆觸（自我認同 +3）</button><button id="toolChoice310">記下可交給工具的工作（畫技 +2）</button>':'')+'<button id="compareBack310">回工作台</button>');
+ paintDraw119(by('ownArt310'),a.final);paintDraw119(by('sampleArt310'),sample.pixels);
+ const choose=(k,n,label)=>{if(has('compare310')||!spend190(4))return;mark('compare310');const before=S[k];ch(k,n);recordChoice('同題創作比較',label);save();render();show('創作筆記','<p>'+esc195(label)+'。</p><p>'+ (k==='identity'?'自我認同':'畫技')+' +'+(S[k]-before)+'。你的作品與原委託不變。</p>','<button id="compareDone310">回工作台</button>');by('compareDone310').onclick=()=>projectBoard190(fromDesktop);};
+ if(ready){by('ownChoice310').onclick=()=>choose('identity',3,'我想保留自己的筆觸');by('toolChoice310').onclick=()=>choose('skill',2,'把重複工作交給工具，保留人工修整');}
+ by('compareBack310').onclick=()=>projectBoard190(fromDesktop);
+}
+const boardBefore310=projectBoard190;
+projectBoard190=function(fromDesktop=false){
+ boardBefore310(fromDesktop);const root=by('modal').querySelector('.workflow190');if(!root)return;
+ const prior=returning310(),button=prior&&root.querySelector('[data-offer190="'+prior.id+'"]');
+ if(button){const note=document.createElement('p');note.className='returnClient310';note.textContent=COMM190[prior.id].client+'：上次的作品驗收得很順利，想再請你合作。';button.before(note);}
+ if(S.day>=5&&latestArt310()){
+  const el=document.createElement('section');el.className='feedback310';el.innerHTML='<h3>同題比較</h3><p>用自己交過的圖，看看人工創作與生成示例各自符合哪些需求。</p><button id="compareOpen310">比較作品'+(has('compare310')?'（已記錄）':'')+'</button>';root.prepend(el);by('compareOpen310').onclick=()=>comparison310(fromDesktop);
+ }
+};
+// Ground small story callbacks in real work rather than assuming every player has a career.
+for(const d of [4,7,12]){const previous=chapters110[d];if(typeof previous!=='function')continue;chapters110[d]=()=>{const data=previous();const a=archive190().filter(accepted310),last=a.at(-1);let line='';
+ if(d===4&&last)line='你想起上一份「'+COMM190[last.id].name+'」的交件，'+(last.grade==='good'?'客戶完整驗收了你的作品。':'有些需求最後還沒完全符合。');
+ if(d===7&&last){const manual=a.filter(x=>['hand','guided','mixed'].includes(x.source)).length;line='翻開工作紀錄，你已完成 '+a.length+' 份委託'+(manual?'，其中 '+manual+' 份留下了人工製作的作品。':'。你仍在尋找適合自己的創作方式。');}
+ if(d===12){const manual=latestArt310();line=manual?'整理這些年的檔案時，你找到了「'+COMM190[manual.id].name+'」。原來那張圖一直被留著。':S.paintings119.some(p=>validArt310(p.pixels))?'你翻到這些年留下的畫，想起那些與交稿無關的時間。':'';}
+ if(line)data[1]+='<p class="memoryLine180">'+esc195(line)+'</p>';return data;};}
+const visitBefore310=visitConversation250;
+visitConversation250=function(title,desc,opts){
+ const p=currentVisit160(),key=p?.[0],a=latestArt310(),old=visitExtra250[key];
+ if(!a||!old||!['friend','artist'].includes(key))return visitBefore310(title,desc,opts);
+ const who=key==='friend'?'林澈':'周墨',name=COMM190[a.id].name;
+ visitExtra250[key]=[who+'：「我記得你上次做了〈'+esc195(name)+'〉。'+(a.grade==='good'?'那份交件進行得很順利吧？':'那次有不少要調整的地方吧？')+'」',old[1]];
+ try{return visitBefore310(title,desc,opts);}finally{visitExtra250[key]=old;}
+};
+const snapshotBefore310=snapshot153;
+snapshot153=function(id){const v=snapshotBefore310(id);if(v.viaCollection)return v;
+ const art=[...archive190().filter(a=>accepted310(a)&&validArt310(a.final)).map(a=>({pixels:a.final,title:COMM190[a.id].name,source:a.source,day:a.day})),...S.paintings119.filter(a=>validArt310(a.pixels)).map(a=>({pixels:a.pixels,title:a.title||'個人作品',source:a.source,day:Number(a.day)||0}))];
+ const unique=art.filter((a,i)=>art.findIndex(b=>b.pixels===a.pixels)===i);
+ v.art310=unique.length>1?[unique[0],unique.at(-1)]:unique;return v;
+};
+function endingArt310(id){
+ const list=(reviewData153[id]?.art310||[]).filter(a=>validArt310(a.pixels)).slice(0,2),root=by('modal'),actions=root?.querySelector('.actions');if(!actions||!list.length||root.querySelector('.endingArt310'))return;
+ const el=document.createElement('section');el.className='endingArt310 feedback310';el.innerHTML='<h3>這段人生留下的作品</h3><div class="comparePair310">'+list.map((a,i)=>'<figure><canvas id="endArt310_'+i+'" aria-label="實際保存的作品"></canvas><figcaption>'+esc195(a.title)+'<small>'+esc195(sourceLabel216(a.source))+'</small></figcaption></figure>').join('')+'</div>';actions.before(el);list.forEach((a,i)=>paintDraw119(by('endArt310_'+i),a.pixels));
+}
+const endBefore310=showEndingCG;showEndingCG=function(id){endBefore310(id);endingArt310(id);};
+const recallBefore310=reviewScreen153;reviewScreen153=function(id,back){recallBefore310(id,back);endingArt310(id);};
+by('chapterOpen150').onclick=()=>{
+ if(!ui()||S.finished)return;if(!completed(S.day)){dailyEvent();return;}
+ const m=clockMinutes111(),j=job190(),remaining=Math.max(0,actionLimit195()-S.acts),afternoon=m>=720&&m<1020&&!sideDone180('afternoon'),night=m>=1140&&!sideDone180('night');
+ const hist=S.history.filter(x=>x.day===S.day&&typeof x.title==='string'&&typeof x.label==='string').slice(-3);
+ let html='<div class="planner310"><p><b>今日主線已完成</b>・剩餘 '+remaining+' 體力・精神 '+S.energy+'</p>';
+ if(j)html+='<section><b>進行中｜'+esc195(COMM190[j.id].name)+'</b><p>'+({draft:'製作草稿',review:'查看客戶回饋，決定修改或交件',ready:'確認交件'}[j.stage]||'至委託工作台查看')+'；'+(j.due===S.day?'今天截稿。':'第 '+j.due+' 幕前交件。')+'</p><button id="journalWork310">前往委託工作台</button></section>';
+ else if(remaining&&S.energy>=10)html+='<section><b>接下來可以做的事</b><p>工作室：創作作品或練習。若想累積收入，查看委託；想建立個人畫風，可記錄創作過程並發表作品。</p></section>';
+ else html+='<section><b>今天先放慢腳步</b><p>仍可移動、探索家具、查看收藏。若不想繼續，就回床休息。</p></section>';
+ if(hist.length)html+='<section><b>今天留下的紀錄</b><ul>'+hist.map(h=>'<li>'+esc195(h.title)+'：'+esc195(h.label)+'</li>').join('')+'</ul></section>';
+ if(afternoon||night)html+='<section><b>可選故事</b><p>現在有一段'+(afternoon?'下午':'夜間')+'故事，想看再開啟。</p><button id="journalSide310">查看'+(afternoon?'下午':'夜間')+'故事</button></section>';
+ html+='</div>';show('今日記事',html,'<button id="journalClose310">返回遊戲</button>');
+ by('journalClose310').onclick=close;if(j)by('journalWork310').onclick=()=>projectBoard190();if(afternoon||night)by('journalSide310').onclick=()=>{close();(afternoon?afternoon180:night180)();};
+};
+
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
 [S.x,S.y]=[5,7].includes(savedRun?.layout230)&&restore250?[Number(savedRun.x),Number(savedRun.y)]:rooms250[currentRoom].spawn.slice();
