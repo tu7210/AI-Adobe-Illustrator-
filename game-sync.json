@@ -1,13 +1,14 @@
 {
-  "site_version": 25,
-  "source_commit": "e857b8c2560a9af22706106eb6a51dc657d164ee",
-  "source_published_at": "2026-12-28T07:45:27.432109+00:00",
+  "site_version": 26,
+  "source_commit": "5a5825f92ba4060a2383f2a6cf8223b1522bac6a",
+  "source_published_at": "2026-12-28T09:45:55.681510+00:00",
   "game_entry": "play/index.html",
   "files": 240,
   "validation": {
     "javascript_syntax": "passed",
     "static_assets": "verified",
     "blob_hashes": "verified",
-    "browser_playthrough": "targeted fixture tests: startup, returning client, comparison, one-time reward, result history, ending review, planner; not full endings"
+    "recognition": "held-out procedural samples 141/144 correct, 3 uncertain, 0 wrong; all 192 unrelated samples other",
+    "browser_playthrough": "targeted fixture startup, real submission, settlement, decline filtering, hall light toggle; not complete endings"
   }
 }

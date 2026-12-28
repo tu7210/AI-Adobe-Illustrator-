@@ -969,6 +969,7 @@ body #overlay{max-height:var(--viewport307,100dvh)!important}
 .feedback310,.planner310 section{background:#f4ecd9;border:1px solid #aa9984;padding:12px;margin:12px 0;color:#403541}.feedback310 h3,.endingArt310 h3,.planner310 p{margin:0 0 8px}.feedback310 ul,.comparison310 ul,.planner310 ul{padding-left:1.2em;margin:8px 0;line-height:1.55}.comparePair310{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.comparePair310 figure{margin:0;min-width:0;padding:9px;background:#f9f2e0;border:1px solid #b9a48d}.comparePair310 canvas{display:block;width:100%;max-width:220px;height:auto;aspect-ratio:1;image-rendering:pixelated;margin:0 auto 8px;background:#fff8e8;border:1px solid #77685c}.comparePair310 figcaption{font-size:14px;overflow-wrap:anywhere}.comparePair310 small{display:block;font-size:12px;color:#665c5b}.comparison310 li{font-size:13px;overflow-wrap:anywhere}.returnClient310{font-size:13px;color:#514a40;border-left:3px solid #829276;padding-left:8px}.planner310 button,.feedback310 button{max-width:100%;white-space:normal}.endingArt310{color:#403541}
 </style>
 
+<style>#modal .contextHallOff311{position:relative}#modal .contextHallOff311:after{content:"";position:absolute;inset:0;background:#27233c;opacity:.72;mix-blend-mode:multiply;pointer-events:none}</style>
 </head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
@@ -4009,24 +4010,103 @@ function motifTemplates294(){
  }
  return motifLibrary294=library;
 }
-function recogniseMotif294(p){
- if(motifMemo294.has(p))return motifMemo294.get(p);
- const sig=motifSignature294(p);let result={name:null,confidence:0,margin:0};
- if(sig){const ranks=Object.entries(motifTemplates294()).map(([k,tests])=>[k,Math.max(...tests.map(t=>compareMotif294(sig,t)))]).sort((a,b)=>b[1]-a[1]);
-  const [best,second]=ranks;const margin=best[1]-second[1];result={name:best[1]>=.69&&margin>=.025?best[0]:null,confidence:best[1],margin,guess:best[0]};
-  if(result.name==='book'&&!bookEvidence298(sig)&&result.confidence<.82)result.name=null;
-  if(bookEvidence298(sig)){
-   if(!bookSamplesCache298)bookSamplesCache298=bookSamples298().map(motifSignature294).filter(Boolean);
-   const bookFit=Math.max(...bookSamplesCache298.map(t=>compareMotif294(sig,t))),rival=Math.max(...ranks.filter(x=>x[0]!=='book').map(x=>x[1]));
-   if(bookFit>=.64&&bookFit>=rival-.075&&!(result.name&&result.name!=='book'&&best[1]>bookFit+.075))result={name:'book',confidence:bookFit,margin:bookFit-rival,guess:'book'};
+// Geometry references model varied hand-drawn forms, not the exact user's submission.
+function handmadeTemplates311(k){
+ const list=[];
+ for(const sz of [24,32,48])for(const variant of [0,1,2,3,4,5])for(const filled of [false,true]){
+  const p=Array(sz*sz).fill('0'),scale=sz/32;
+  const put=(x,y,c='1')=>{x=Math.round(x*scale);y=Math.round(y*scale);const n=Math.max(1,Math.round(scale));for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(x+i>=0&&x+i<sz&&y+j>=0&&y+j<sz)p[(y+j)*sz+x+i]=c;};
+  const line=(a,b,c='1')=>{const steps=Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]),1);for(let i=0;i<=steps;i++)put(a[0]+(b[0]-a[0])*i/steps,a[1]+(b[1]-a[1])*i/steps,c);};
+  const outline=(pts,c='1')=>pts.forEach((a,i)=>line(a,pts[(i+1)%pts.length],c));
+  const shape=(pts,c='6')=>{if(filled)for(let y=1;y<31;y++)for(let x=1;x<31;x++){let ins=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])ins=!ins;}if(ins)put(x,y,c);}outline(pts);};
+  if(k==='cat'){
+   const tall=variant%2===0,body=variant>=4,cy=body?11:16,rx=body?7:tall?9:11,ry=body?5:tall?9:7;
+   const head=[[16-rx,cy-2],[16-rx,cy-ry-4],[16-rx+3,cy-ry],[13,cy-ry+2],[19,cy-ry+2],[16+rx-3,cy-ry],[16+rx,cy-ry-4],[16+rx,cy-2],[16+rx-1,cy+ry-2],[19,cy+ry],[13,cy+ry],[16-rx+1,cy+ry-2]];
+   if(body){shape([[12,cy+ry-1],[20,cy+ry-1],[23,25],[20,28],[12,28],[9,24]]);line([23,24],[27,21]);line([27,21],[29,variant===4?15:11]);line([11,26],[14,26]);line([18,26],[21,26]);}
+   shape(head);line([12,cy-1],[13,cy]);line([19,cy],[20,cy-1]);put(16,cy+2,'6');line([15,cy+3],[17,cy+3]);
+   if(variant%3===0){line([16-rx+2,cy+2],[16-rx-2,cy]);line([16+rx-2,cy+2],[16+rx+2,cy]);}
+  } else if(k==='plant'){
+   const tp=variant%2?18:19,b=variant%2?29:27,wide=variant%3===0?10:8;
+   shape([[16-wide,tp],[16+wide,tp],[16+wide-2,b],[16-wide+2,b]],'6');line([16-wide,tp+2],[16+wide,tp+2]);line([16,tp],[16,4],'8');const pairs=variant<2?[[-8,8],[8,4]]:variant<4?[[-8,11],[7,9],[-4,4]]:[[-7,4],[6,7],[-7,12],[7,13]];
+   for(const [x,y] of pairs){const cx=16+x;line([16,Math.min(tp,y+5)],[cx,y],'8');shape([[cx-4,y],[cx-2,y-3],[cx+2,y-3],[cx+4,y-1],[cx+3,y+3],[cx-2,y+3]],'8');}
+  } else {
+   if(variant<2){const x=variant===1?6:8,w=variant===1?20:16;shape([[x,5],[x+w,5],[x+w-1,26],[x,26]],'6');line([x+3,5],[x+3,26]);line([x+3,22],[x+w-1,22]);line([x+6,11],[x+w-3,11]);}
+   else if(variant<4){shape([[3,8],[10,6],[16,9],[23,6],[29,8],[29,23],[22,22],[16,25],[9,22],[3,23]],'6');line([16,9],[16,25]);for(let y=12;y<21;y+=3){line([6,y],[12,y]);line([20,y],[26,y]);}}
+   else {for(let i=2;i>=0;i--){const y=9+i*5,x=[6,4,8][i],r=[27,24,29][i],tilt=variant===5?2:0;shape([[x,y+tilt],[r,y],[r,y+5],[x,y+5+tilt]],i%2?'7':'6');line([x+2,y+3+tilt],[r-2,y+3]);}}
+  }
+  list.push(p.join(''));
+ }
+ return list;
+}
+// Alternate reference library includes multiple silhouettes, palette variations and unrelated art.
+// We compare actual pixels. The subject dropdown is not proof of the drawing's subject.
+let motifBank311=null;
+function motifCore311(p){
+ const n=Math.sqrt(p.length);if(!Number.isInteger(n))return p;
+ const a=[...p],seen=new Uint8Array(a.length),groups=[];
+ for(let i=0;i<a.length;i++){if(a[i]==='0'||seen[i])continue;const q=[i],g=[];seen[i]=1;while(q.length){const k=q.pop();g.push(k);const x=k%n,y=Math.floor(k/n);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy,j=Y*n+X;if(X>=0&&X<n&&Y>=0&&Y<n&&!seen[j]&&a[j]!=='0'){seen[j]=1;q.push(j);}}}groups.push(g);}
+ const total=groups.reduce((acc,g)=>acc+g.length,0),large=groups.reduce((a,g)=>g.length>a.length?g:a,[]);
+ if(!large.length||large.length<total*.70||large.length===total)return p;
+ const out=Array(a.length).fill('0');large.forEach(i=>out[i]=a[i]);return out.join('');
+}
+function motifBankBuild311(){
+ if(motifBank311)return motifBank311;
+ const bank={cat:[],book:[],plant:[],other:[]};
+ const add=(k,p)=>{const s=motifSignature294(p);if(s)bank[k].push(s);};
+ for(const k of ['cat','book','plant']){
+  for(const n of [24,32,48])for(const side of ['left','center','right']){add(k,outline215(n,k,side));add(k,outline215(n,k,side,true,'warm'));}
+  for(let i=0;i<66;i++){
+   const n=[24,32,48][i%3],made=compose216(n,123413+i*98357,{motif:k,palette:['warm','cool','earth'][Math.floor(i/3)%3],layout:['center','left','right'][Math.floor(i/9)%3]});
+   add(k,made.pixels);const core=motifCore311(made.pixels);if(core!==made.pixels)add(k,core);
   }
  }
- if(motifMemo294.size>55)motifMemo294.clear();motifMemo294.set(p,result);return result;
+ for(const k of ['cat','book','plant'])for(const p of handmadeTemplates311(k))add(k,p);
+ for(const p of bookSamples298())add('book',p);
+ for(const k of ['landscape','night','fish','cafe'])for(let i=0;i<24;i++){
+  const p=compose216([24,32,48][i%3],557123+i*42579,{motif:k,palette:['warm','cool','earth'][Math.floor(i/3)%3],layout:'center'}).pixels;add('other',p);const core=motifCore311(p);if(core!==p)add('other',core);
+ }
+ // Common unrelated marks: square, frame, disks, stripes and triangles. Avoid rewarding generic blocks.
+ for(const k of ['box','frame','disk','triangle','lines','cross'])for(const w of [10,16,22])for(const h of [10,16,22]){
+  const n=32,p=Array(n*n).fill('0'),l=Math.floor((n-w)/2),t=Math.floor((n-h)/2);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+   const dx=(x+.5)/w*2-1,dy=(y+.5)/h*2-1;
+   const hit=k==='box'||k==='frame'&&(x<2||y<2||x>=w-2||y>=h-2)||k==='disk'&&dx*dx+dy*dy<=1||k==='triangle'&&Math.abs(dx)<=(dy+1)/2||k==='lines'&&(x%4<2||y===h-1)||k==='cross'&&(Math.abs(dx)<.2||Math.abs(dy)<.2);
+   if(hit)p[(t+y)*n+l+x]=(x+y)%4===0?'6':'1';
+  }
+  add('other',p.join(''));
+ }
+ return motifBank311=bank;
 }
+const motifMemo311=new Map();
+function recognise311(p){
+ if(motifMemo311.has(p))return motifMemo311.get(p);
+ const sig=motifSignature294(p),core=motifCore311(p),coreSig=core!==p?motifSignature294(core):null;
+ let result={name:null,confidence:0,margin:0,guess:null};
+ if(sig){
+  const scores=Object.entries(motifBankBuild311()).map(([k,list])=>{
+   let best=0;for(const t of list){best=Math.max(best,compareMotif294(sig,t));if(coreSig)best=Math.max(best,compareMotif294(coreSig,t)-.007);}
+   return [k,best];
+  }).sort((a,b)=>b[1]-a[1]);
+  const [best,runner]=scores,margin=best[1]-runner[1];
+  const bookOK=best[0]!=='book'||bookEvidence298(coreSig||sig)||best[1]>=.90;
+  // A plain rectangle/frame with no inner contour is not a book.
+  const M=MOTIF_GRID294,g=(coreSig||sig).grid,e=(coreSig||sig).edge;
+  let interior=0;for(let y=5;y<M-5;y++)for(let x=5;x<M-5;x++)interior+=e[y*M+x];
+  const boundary=[...Array(M).keys()].map(i=>[g[i],g[(M-1)*M+i],g[i*M],g[i*M+M-1]].reduce((a,b)=>a+b,0)).reduce((a,b)=>a+b,0)/(4*M);
+  const plainRect=boundary>.88&&interior<7;
+  const otherOK=best[0]!=='other'||best[1]>=.965||margin>=.028;
+  const name=plainRect?'other':best[1]>=.76&&margin>=(best[0]==='other'?.001:.016)&&bookOK&&otherOK?best[0]:null;
+  result={name,confidence:best[1],margin,guess:best[0],scores:Object.fromEntries(scores)};
+ }
+ if(motifMemo311.size>=64)motifMemo311.clear();motifMemo311.set(p,result);return result;
+}
+
+function recogniseMotif294(p){return recognise311(p);}
 function assess215(v,t){
  const a=artAudit215(v.pixels),vision=recogniseMotif294(v.pixels);
+ const plausible=vision.name===t.motif||(!vision.name&&vision.scores?.[t.motif]>=.84&&vision.confidence-vision.scores[t.motif]<=.06);
  const layout=a.layout===t.layout&&(t.layout==='left'?a.high<=a.count*.22:t.layout==='right'?a.low<=a.count*.22:true);
- return {a,vision,checks:{motif:vision.name===t.motif,palette:paletteMatch300(a,t.palette),layout:a.count>0&&layout,legible:a.coverage>=.025&&a.coverage<=.88&&a.colors>=2}};
+ return {a,vision,plausible,checks:{motif:vision.name===t.motif,palette:paletteMatch300(a,t.palette),layout:a.count>0&&layout,legible:a.coverage>=.025&&a.coverage<=.88&&a.colors>=2}};
 }
 const previousEvaluation215=evaluation190;
 evaluation190=function(j,keep=true){
@@ -4035,7 +4115,7 @@ evaluation190=function(j,keep=true){
  const trace=!d.process||(keep&&j.revision&&j.first&&difference215(j.first.pixels||pixels190(j.first),v.pixels)>=.006);
  const realRevision=!!(j.revision&&j.first&&difference215(j.first.pixels||pixels190(j.first),v.pixels)>=.006);
  const quality=a.checks.legible&&(S.skill>=d.skill||realRevision||a.a.coverage>=.075);
- const grade=(!a.checks.legible||match<2||(a.vision.name&&a.vision.name!==details190(j).motif))?'rejected':match===3&&trace&&quality?'good':'partial';
+ const grade=(!a.checks.legible||match<2||!a.plausible)?'rejected':match===3&&trace&&quality?'good':'partial';
  return {grade,pay:grade==='rejected'?0:Math.round(d.pay*(grade==='good'?1:.65)),match,score:match+(quality?1:0)+(realRevision?1:0),trace};
 };
 function outline215(n,motif,layout,assisted=false,palette='warm'){
@@ -4066,7 +4146,7 @@ function studioCanvas215(canvas,pixels,setPixels,changed,getMeta=()=>null,applyM
 function studioPalette215(ids=STUDIO_ALL){return '<div class="studioPalette215" aria-label="調色盤">'+ids.map(i=>'<button type="button" data-studio-ink="'+i+'" title="色票 '+i+'" aria-label="色票 '+i+'" aria-pressed="'+(i===ids[0])+'" style="--ink:'+PAINT_COLORS119[i]+'"></button>').join('')+'</div>';}
 function studioBind215(ed,firstInk=1){const root=by('modal');ed.ink(firstInk);root.querySelectorAll('[data-studio-ink]').forEach(b=>b.onclick=()=>{ed.ink(+b.dataset.studioInk);root.querySelectorAll('[data-studio-ink]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));root.querySelectorAll('[data-studio-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.studioMode==='pen')))});root.querySelectorAll('[data-studio-mode]').forEach(b=>b.onclick=()=>{ed.mode(b.dataset.studioMode);root.querySelectorAll('[data-studio-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)))});if(by('studioUndo215'))by('studioUndo215').onclick=ed.undo;if(by('studioRedo215'))by('studioRedo215').onclick=ed.redo;if(by('studioBrush215'))by('studioBrush215').onchange=e=>ed.brush(+e.target.value);}
 const controls215='<div class="studioTools215"><button data-studio-mode="pen" aria-pressed="true">畫筆</button><button data-studio-mode="erase" aria-pressed="false">橡皮擦</button><button data-studio-mode="fill" aria-pressed="false">填色</button><button id="studioUndo215">復原</button><button id="studioRedo215">重做</button><label>筆寬 <select id="studioBrush215"><option>1</option><option>2</option><option>3</option></select></label></div>';
-function auditRows215(v,target){const q=assess215(v,target),a=q.a;const labels={motif:'題材（依實際像素輪廓）',palette:'主色調（目標色至少 35%，允許少量配色）',layout:'主體位置',legible:'非空白・色彩與面積'};return Object.keys(q.checks).map(k=>'<span class="'+(q.checks[k]?'studioOK215':'studioWait215')+'">'+(q.checks[k]?'✓':'○')+' '+labels[k]+'</span>').join('')+'<small>目前：'+({warm:'暖色',cool:'冷色',earth:'大地色',neutral:'中性色或未著色'}[a.palette])+'・'+({left:'靠左',center:'置中',right:'靠右'}[a.layout])+'・已畫 '+Math.round(a.coverage*100)+'%<br>目標主色占彩色像素 '+Math.round(100*(a.col[target.palette]||0)/Math.max(1,Object.values(a.col).reduce((u,v)=>u+v,0)))+'%<br>題材辨識：'+(q.vision.name?(q.vision.name==='other'?'其他題材':OPT190.motif[q.vision.name]):'尚無法確認，請加強代表性的輪廓')+'（遊戲內簡易辨識，非真實 AI）'+(target.motif==='book'?'<br>書本可畫成合起來（書脊＋頁邊）、翻開（中央折線＋左右書頁）或疊書（不同層書頁）。外框內加上書頁線條；只畫方框不算書本。':'')+'<br>需求：'+OPT190.motif[target.motif]+'・'+OPT190.palette[target.palette]+'・'+OPT190.layout[target.layout]+'；至少 2 種顏色，畫面覆蓋 2.5–88%。'+(!q.checks.layout&&target.layout!=='center'?'<br>請把主體移向'+(target.layout==='left'?'左':'右')+'側，另一側保留空間。':'')+'</small>';}
+function auditRows215(v,target){const q=assess215(v,target),a=q.a;const labels={motif:'題材（依實際像素輪廓）',palette:'主色調（目標色占彩色像素至少 35%，且達最主要色系的 80%）',layout:'主體位置',legible:'非空白・色彩與面積'};return Object.keys(q.checks).map(k=>'<span class="'+(q.checks[k]?'studioOK215':'studioWait215')+'">'+(q.checks[k]?'✓':'○')+' '+labels[k]+'</span>').join('')+'<small>目前：'+({warm:'暖色',cool:'冷色',earth:'大地色',neutral:'中性色或未著色'}[a.palette])+'・'+({left:'靠左',center:'置中',right:'靠右'}[a.layout])+'・已畫 '+Math.round(a.coverage*100)+'%<br>目標主色占彩色像素 '+Math.round(100*(a.col[target.palette]||0)/Math.max(1,Object.values(a.col).reduce((u,v)=>u+v,0)))+'%<br>題材辨識：'+(q.vision.name?(q.vision.name==='other'?'其他題材':OPT190.motif[q.vision.name]):(q.plausible?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':'尚無法確認，請加強代表性的輪廓'))+'（依實際像素辨識，不依題材下拉選項）'+(target.motif==='book'?'<br>書本可畫成合起來（書脊＋頁邊）、翻開（中央折線＋左右書頁）或疊書（不同層書頁）。外框內加上書頁線條；只畫方框不算書本。':'')+'<br>需求：'+OPT190.motif[target.motif]+'・'+OPT190.palette[target.palette]+'・'+OPT190.layout[target.layout]+'；至少 2 種顏色，畫面覆蓋 2.5–88%。'+(!q.checks.layout&&target.layout!=='center'?'<br>請把主體移向'+(target.layout==='left'?'左':'右')+'側，另一側保留空間。':'')+'</small>';}
 design190=function(revise){
  const j=job190();if(!j||(!revise&&j.first)||(revise&&(!j.first||j.revision))){projectBoard190();return;}
  const d=COMM190[j.id],target=details190(j),n=32,base=revise?scale215(pixels190(j.first),n):'0'.repeat(n*n);
@@ -4317,10 +4397,10 @@ function policy216(id){return ['trial','zine','original','cover','eco'].includes
 function policyText216(id){const p=policy216(id);return p==='human'?'來源要求：重視親自創作。生成稿即使符合色調和位置，報酬仍會折減；原創案需保留手繪修改。':p==='open'?'來源要求：接受標明來源的生成作品；仍需符合實際需求。': '來源要求：接受透明的工具輔助；直接生成稿會降低完整驗收機會。';}
 const evaluation216=evaluation190;
 evaluation190=function(j,keep=true){
- const ev=evaluation216(j,keep),v=j.final||j.first;if(!v||v.method!=='studio215')return ev;if(ev.grade==='rejected'){const vision=recogniseMotif294(v.pixels);return {...ev,sourceNote:vision.name&&vision.name!==details190(j).motif?'客戶：「畫面題材與委託要求不同，請依需求重畫。」':'作品未符合足夠的題材、配色、版面或完成度；請查看畫布檢核。'};}
+ const ev=evaluation216(j,keep),v=j.final||j.first;if(!v||v.method!=='studio215')return ev;const audit=assess215(v,details190(j));if(ev.grade==='rejected'){return {...ev,sourceNote:audit.vision.name&&audit.vision.name!==details190(j).motif?'客戶：「畫面題材與委託要求不同，請依需求重畫。」':'作品未符合足夠的題材、配色、版面或完成度；請查看畫布檢核。'};}
  const src=v.source,p=policy216(j.id),d=COMM190[j.id],isGen=src==='generated',isMixed=src==='mixed';
  if((p==='human'&&(isGen||isMixed))||(p==='disclose'&&isGen)){return {...ev,grade:'partial',pay:Math.min(ev.pay,Math.round(d.pay*(isGen?.40:.62))),sourceNote:p==='human'?'本案要求人工原創；作品含生成來源。':'本案期待人工參與；直接生成沒有完整驗收。'};}
- return {...ev,sourceNote:p==='open'&&isGen?'客戶接受已標注的生成作品。':isMixed?'客戶已收到生成與人工修改的來源資訊。':'來源符合委託要求。'};
+ return {...ev,sourceNote:!audit.checks.motif&&audit.plausible?'題材尚有辨識歧義；配色與構圖符合，給予部分驗收。可加強主題特徵以取得完整驗收。':p==='open'&&isGen?'客戶接受已標注的生成作品。':isMixed?'客戶已收到生成與人工修改的來源資訊。':'來源符合委託要求。'};
 };
 const brief216=brief190;brief190=function(j,after=false){return brief216(j,after)+'<p class="sourcePolicy216">'+policyText216(j.id)+'</p>';};
 const oldReview216=review190;review190=function(){oldReview216();const j=job190(),v=j&&(j.final||j.first),root=by('modal').querySelector('.workflow190');if(!j||!v||!root)return;const ev=evaluation190(j,true),p=document.createElement('p');p.className='source216';p.textContent='本版來源：'+sourceLabel216(v.source)+'。'+(ev.sourceNote||'');root.append(p);};
@@ -5254,7 +5334,7 @@ function lightingArt309(area,override){
  const off=area!=='balcony'&&(override===undefined?S.seen.includes('lightOff150:'+area):override);
  const phase=phase111(),night=phase==='evening'||phase==='night',wet=rainy153();
  const base=area==='entrance'?'entry':area;
- if(area==='hall')return {url:pic250(area),tone:off?'hall-off':'day',painted:false};
+ if(area==='hall')return {url:pic250(area),tone:off?'hall-off':'day',painted:!off};
  let variant='day';
  if(area==='balcony'){if(night)variant='night-on';else if(wet)variant='cloud-off';}
  else if(area==='bathroom')variant=off?'night-off':'night-on';
@@ -5340,8 +5420,8 @@ function image297(src,label,extra=''){return src?'<img class="context297 '+extra
 function prop297(key,label){return image297(HOUSEART10[key]||refinedArt[key],label);}
 function sceneCrop297(room,label,x=50,y=50,w=100,h=100){
  // Source artwork is 16:9. Fit a single scene, or crop to the actual furniture zone.
- const p=(v,n)=>n>=100?50:Math.min(100,Math.max(0,100*(v-n/2)/(100-n)));
- return '<div class="contextScene297" role="img" aria-label="'+esc195(label)+'" style="aspect-ratio:'+(16*w)+'/'+(9*h)+';background-image:url('+lightingArt309(room).url+');background-size:'+(10000/w)+'% '+(10000/h)+'%;background-position:'+p(x,w)+'% '+p(y,h)+'%"></div>';
+ const p=(v,n)=>n>=100?50:Math.min(100,Math.max(0,100*(v-n/2)/(100-n))),art=lightingArt309(room);
+ return '<div class="contextScene297 '+(art.tone==='hall-off'?'contextHallOff311':'')+'" role="img" aria-label="'+esc195(label)+'" style="aspect-ratio:'+(16*w)+'/'+(9*h)+';background-image:url('+art.url+');background-size:'+(10000/w)+'% '+(10000/h)+'%;background-position:'+p(x,w)+'% '+p(y,h)+'%"></div>';
 }
 function cropObject297(room,id,label){
  const r=rooms250[room],d=[...(r?.walls||[]),...(r?.items||[])].find(d=>d[5]===id);if(!d)return sceneCrop297(room,label);
@@ -5382,6 +5462,7 @@ objectArt=function(t='',txt=''){
  if(/玄關｜改約|今天還有訪客/.test(t)&&currentVisit160())return visitArt160(currentVisit160()[0]);
  if(/^陽台/.test(t)&&/貓|小訪客|不請自來/.test(t+' '+plain))return image297(catSrc153,'鄰居的小貓');
  if(/^陽台.*下雨|曬衣架/.test(t))return cropObject297('balcony','home:laundry','陽台曬衣架');
+ if((t==='窗戶'||/^(江予白|主角)$/.test(t)&&/打開窗戶透氣|窗外的風讓你清醒/.test(plain))&&['studio','bedroom','kitchen'].includes(currentRoom))return cropObject297(currentRoom,'window','當下的窗外景色');
  if(/^(江予白|主角)$/.test(t)&&/下雨了/.test(plain))return '<div class="rainContext297">'+sceneCrop297(currentRoom,'窗外下雨的房間',50,29,86,58)+'</div>';
  if(/洗手台/.test(t))return cropObject297('bathroom','home:bathSink260','洗手台');
  if(/^鏡子/.test(t))return cropObject297('bathroom','home:bathMirror260','鏡子');
