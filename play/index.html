@@ -917,6 +917,54 @@ body #overlay #modal{box-sizing:border-box!important;max-height:calc(100dvh - 24
 #room.flat-room250 .time-mask293{background:transparent!important}
 #room.flat-room250 .object-outline280{z-index:281!important}
 #room.flat-room250 .fade-room{z-index:990!important}
+/* Proximity-only door labels live outside door-button stacking contexts. */
+#room.flat-room250 [data-door] .scene-label10,#room.flat-room250 [data-door] .flat-label250,
+#room.flat-room250 [data-home="entrance"] .flat-label250,#room.flat-room250 [data-home="bath230"] .flat-label250{display:none!important}
+#room.flat-room250 .door-label305{position:absolute;z-index:310;display:block;transform:translate(-50%,-100%);padding:3px 5px;border:1px solid #d2b78b;background:#443324eb;color:#fff2d9;white-space:nowrap;font-size:clamp(11px,1.8cqw,15px);line-height:1.25;pointer-events:none;box-shadow:1px 1px #38291e;max-width:95%}
+#room.flat-room250 .door-label305[hidden]{display:none!important}
+/* Original nightmare character illustration, separate from normal player sprites. */
+#room.flat-room250 .shadow305{position:absolute;z-index:286;transform:translate(-50%,-100%);width:auto;height:35%;aspect-ratio:2/3;background:transparent!important;border-radius:0!important;clip-path:none!important;box-shadow:none!important;pointer-events:none;animation:shadowArrive306 .55s ease-out both}
+#room.flat-room250 .shadow305 img{display:block;width:100%;height:100%;image-rendering:pixelated;object-fit:contain;filter:drop-shadow(0 1px 2px #0b0819)}
+#room.flat-room250 .shadow305[data-stage="1"]{opacity:.88}
+#room.flat-room250 .shadow305[data-stage="2"]{opacity:1}
+#room.flat-room250 .ghost-vignette306{position:absolute;inset:0;pointer-events:none;z-index:285;background:radial-gradient(ellipse at 51% 64%,transparent 17%,#120c1a35 52%,#0b0812b8 100%);animation:shadowArrive306 .45s ease-out both}
+#room.flat-room250 .ghost-rush305{position:absolute;inset:0;z-index:410;overflow:hidden;pointer-events:none;background:#100b16}
+#room.flat-room250 .ghost-rush305:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 49%,transparent 15%,#0b08126b 70%,#08060de0 100%);pointer-events:none}
+#room.flat-room250 .ghost-rush305 img{position:absolute;width:122%;max-width:none;height:auto;left:50%;top:44%;image-rendering:pixelated;transform-origin:50% 21%;animation:ghostRush306 .40s cubic-bezier(.17,.77,.22,1) both;filter:contrast(1.13) brightness(1.08)}
+@keyframes shadowArrive306{from{opacity:0}to{opacity:1}}
+@keyframes ghostRush306{from{transform:translate(-50%,-21%) scale(.50);opacity:.55}to{transform:translate(-50%,-21%) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#room.flat-room250 .ghost-rush305 img{animation:none!important;transform:translate(-50%,-21%) scale(.9)}#room.flat-room250 .shadow305,#room.flat-room250 .ghost-vignette306{animation:none!important}}
+
+</style><style id="polish307">
+#room.flat-room250 .solar-floor307{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;pointer-events:none;image-rendering:pixelated}
+#room.flat-room250 .solar-floor307[hidden]{display:none}
+#room.flat-room250 .cat-pose294 img.pet-body307{clip-path:polygon(0 0,100% 0,100% 61%,72% 61%,72% 81%,100% 81%,100% 100%,0 100%)}
+#room.flat-room250 .cat-pose294 img.pet-hand307{position:absolute;inset:0;clip-path:polygon(70% 59%,100% 59%,100% 82%,70% 82%);transform-origin:72% 69%;animation:petHand307 .58s steps(3,end) infinite alternate!important}
+@keyframes petHand307{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}
+#room.flat-room250.petting307 .cat220 img{animation:petCat307 .58s steps(2,end) infinite alternate!important;transform-origin:50% 94%}
+@keyframes petCat307{from{transform:scaleY(1)}to{transform:scaleY(1.035)}}
+body #overlay #modal{max-height:calc(var(--viewport307,100dvh) - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
+body #overlay{max-height:var(--viewport307,100dvh)!important}
+@media(max-width:600px){#modal .vn-choices button{min-height:44px}#modal .vn-copy118{overflow-wrap:anywhere}#modal input,#modal textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#room.flat-room250 .cat-pose294 img.pet-hand307,#room.flat-room250.petting307 .cat220 img{animation:none!important}}
+</style><style id="repair308">
+#room.flat-room250 .lamp-off308{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;image-rendering:pixelated}
+#room.flat-room250 .lamp-off308[hidden]{display:none!important}
+#room.flat-room250 .master-art308{position:absolute!important;left:53.54%!important;top:11.15%!important;width:9.64%!important;height:7.96%!important;transform:none!important;box-sizing:border-box!important;border:0!important;box-shadow:none!important;object-fit:cover!important;object-position:center!important;z-index:79;image-rendering:pixelated!important;pointer-events:none}
+#room.flat-room250 .shadow305[data-stage="1"] img,#room.flat-room250 .shadow305[data-stage="2"] img{filter:brightness(0) drop-shadow(0 1px 1px #0b0819)!important}
+#room.flat-room250 .shadow305[data-stage="1"]{opacity:.72!important}
+#room.flat-room250 .shadow305[data-stage="2"]{opacity:.91!important}
+#room.flat-room250 .rain-pane280{background-image:radial-gradient(ellipse .48px 4px at 5px 8px,#c8e0efbd 48%,transparent 100%),radial-gradient(ellipse .58px 5px at 12px 19px,#d7eaf2a0 44%,transparent 100%),radial-gradient(ellipse .40px 3px at 9px 15px,#9fbdd0a0 48%,transparent 100%)!important;background-size:17px 30px,23px 35px,19px 26px!important;opacity:.86;animation:rainFall308 .32s linear infinite}
+@keyframes rainFall308{from{background-position:0 0,9px -17px,-5px -8px}to{background-position:-17px 30px,-14px 18px,-24px 18px}}
+#room.flat-room250 .time-mask293[data-phase="rain"] .time-pane293{background-color:#637b8a62}
+#room.flat-room250 .time-mask293[data-phase="day"] .time-pane293{background-color:transparent}
+</style><style id="lighting309">
+#room.house10.flat-room250[data-light-art309]{background-image:var(--room-art309)!important}
+#room.flat-room250 .solar-floor307,#room.flat-room250 .lamp-off308,#room.flat-room250 .time-mask293{display:none!important}
+#room.flat-room250[data-paint309="yes"] .ambient297{opacity:0!important}
+#room.flat-room250[data-tone309="night-off"] :is(.player,.visitor160,.cat220,.cat-pose294,.master-art308,.photo-thumb270,.laundry-empty250){filter:brightness(.62) saturate(.78)!important}
+#room.flat-room250[data-tone309="night-out"] :is(.player,.visitor160,.cat220,.cat-pose294,.laundry-empty250){filter:brightness(.67) saturate(.83)!important}
+#room.flat-room250[data-tone309="cloud-off"] :is(.player,.visitor160,.cat220,.cat-pose294,.master-art308,.photo-thumb270){filter:brightness(.88) saturate(.91)!important}
 </style></head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
@@ -1049,9 +1097,30 @@ function clamp(v){return Math.max(0,Math.min(100,v))}function ch(k,n){S[k]=clamp
  const values={'artist_endings_v1':JSON.stringify(S.unlocked),'artist_ending_ledger293':JSON.stringify(S.unlocked),'artist_true_end_v1':S.trueSeen?'1':'0','artist_clues_v1':JSON.stringify(S.clues)};
  for(const [key,value] of Object.entries(values)){try{localStorage.setItem(key,value)}catch{}}
 }
-function save(){persistCollection293();try{const run={commission190:S.commission190,commissionArchive190:S.commissionArchive190,tvPower130:S.tvPower130,tvChannel130:S.tvChannel130,social121:S.social121,shopOwned120:S.shopOwned120,shopOrders120:S.shopOrders120,paintings119:S.paintings119,wallpaper119:S.wallpaper119,paintDraft119:S.paintDraft119,paintDraftBase216:S.paintDraftBase216,paintDraftGuide216:S.paintDraftGuide216,paintSaleDay119:S.paintSaleDay119,lifeEggs114:S.lifeEggs114,ripples:S.ripples,history:S.history,plantCare:S.plantCare,day:S.day,acts:S.acts,money:S.money,skill:S.skill,fame:S.fame,energy:S.energy,ai:S.ai,identity:S.identity,practiceCount:S.practiceCount,late:S.late,works:S.works,viral:S.viral,style:S.style,teacher:S.teacher,bond:S.bond,life:S.life,outings:S.outings,homeFlags:S.homeFlags,deskSticker:S.deskSticker,stickerSold:S.stickerSold,monitorNote:S.monitorNote,finished:S.finished,seen:S.seen,clues:S.clues,flags:S.flags,room:currentRoom,x:S.x,y:S.y,layout230:window.__houseLayoutVersion||0};localStorage.setItem('artist_run_v2',JSON.stringify(run))}catch(e){}}
-if(savedRun&&typeof savedRun==='object'){for(const k of Object.keys(savedRun)){if(k in S && k!=='unlocked' && k!=='trueSeen' && savedRun[k]!=null && typeof savedRun[k]===typeof S[k] && (!Array.isArray(S[k])||Array.isArray(savedRun[k])))S[k]=savedRun[k]}}
-currentRoom=savedRun&&Object.hasOwn(HOME10,savedRun.room)?savedRun.room:"studio";
+function save(){persistCollection293();try{const run={commission190:S.commission190,commissionArchive190:S.commissionArchive190,tvPower130:S.tvPower130,tvChannel130:S.tvChannel130,social121:S.social121,shopOwned120:S.shopOwned120,shopOrders120:S.shopOrders120,paintings119:S.paintings119,wallpaper119:S.wallpaper119,paintDraft119:S.paintDraft119,paintDraftBase216:S.paintDraftBase216,paintDraftGuide216:S.paintDraftGuide216,paintSaleDay119:S.paintSaleDay119,lifeEggs114:S.lifeEggs114,ripples:S.ripples,history:S.history,plantCare:S.plantCare,day:S.day,acts:S.acts,money:S.money,skill:S.skill,fame:S.fame,energy:S.energy,ai:S.ai,identity:S.identity,practiceCount:S.practiceCount,late:S.late,works:S.works,viral:S.viral,style:S.style,teacher:S.teacher,bond:S.bond,life:S.life,outings:S.outings,homeFlags:S.homeFlags,diary:S.diary,deskSticker:S.deskSticker,stickerSold:S.stickerSold,monitorNote:S.monitorNote,finished:S.finished,seen:S.seen,clues:S.clues,flags:S.flags,room:currentRoom,x:S.x,y:S.y,layout230:window.__houseLayoutVersion||0};localStorage.setItem('artist_run_v2',JSON.stringify(run))}catch(e){}}
+const defaultRun307=JSON.stringify(S);
+function validState307(data){return !!data&&typeof data==='object'&&!Array.isArray(data)&&Number.isInteger(data.day)&&data.day>=1&&data.day<=13;}
+function migrateRun307(data){
+ const base=JSON.parse(defaultRun307);
+ for(const k of Object.keys(base)){
+  if(['unlocked','clues','trueSeen','path','target','interactTarget'].includes(k)||!(k in data))continue;
+  const v=data[k],d=base[k];
+  if(d===null){if(v===null||typeof v==='object'&&!Array.isArray(v))base[k]=v;continue;}
+  if(Array.isArray(d)){if(Array.isArray(v))base[k]=v;continue;}
+  if(typeof d==='number'){if(typeof v==='number'&&Number.isFinite(v))base[k]=v;continue;}
+  if(typeof d==='object'){if(v&&typeof v==='object'&&!Array.isArray(v)){for(const field of Object.keys(d)){const x=v[field],y=d[field];if(x!==undefined&&typeof x===typeof y&&(!Array.isArray(y)||Array.isArray(x))&&x!==null)d[field]=x;}}continue;}
+  if(typeof v===typeof d)base[k]=v;
+ }
+ for(const k of ['skill','fame','energy','ai','identity','viral','bond','life'])base[k]=Math.max(0,Math.min(100,base[k]));
+ base.acts=Math.max(0,Math.min(3,Math.floor(base.acts)));
+ base.seen=base.seen.filter(x=>typeof x==='string');base.history=base.history.filter(x=>x&&typeof x==='object');
+ base.commissionArchive190=base.commissionArchive190.filter(x=>x&&typeof x==='object');
+ base.paintings119=base.paintings119.filter(x=>x&&typeof x==='object'&&typeof x.pixels==='string');
+ base.social121.posts=base.social121.posts.filter(x=>x&&typeof x==='object');
+ return base;
+}
+if(validState307(savedRun)){const ledger={unlocked:S.unlocked,clues:S.clues,trueSeen:S.trueSeen};Object.assign(S,migrateRun307(savedRun),ledger);if(Array.isArray(savedRun.clues))S.clues=[...new Set([...S.clues,...savedRun.clues.filter(x=>typeof x==='string')])];}
+currentRoom=validState307(savedRun)&&Object.hasOwn(HOME10,savedRun.room)?savedRun.room:"studio";
 S.x=Math.max(4,Math.min(96,Number(S.x)||HOME10[currentRoom].spawn[0]));S.y=Math.max(60,Math.min(96,Number(S.y)||HOME10[currentRoom].spawn[1]));if(blocked(S.x,S.y)){[S.x,S.y]=HOME10[currentRoom].spawn;}
 function syncDeskSticker(){const desk=document.querySelector('#room .desk10');if(!desk)return;let el=desk.querySelector('.gift-sticker');if(!S.deskSticker){if(el)el.remove();return}if(!el){el=document.createElement('span');el.className='gift-sticker';el.title='朋友送的貓咪貼紙';el.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 18" shape-rendering="crispEdges"><path fill="#fff3d7" d="M1 1H23V17H1Z"/><path fill="#c47b69" d="M4 3H8V6H16V3H20V13H17V15H7V13H4Z"/><path fill="#513b49" d="M7 8H9V10H7ZM15 8H17V10H15ZM11 11H13V13H11Z"/></svg>';desk.appendChild(el)}}
 function syncMonitorNote(){
@@ -1489,7 +1558,7 @@ function storyFull150(){try{return localStorage.getItem("artist_main_complete_v1
 function trueReady150(){return storyFull150()&&END_IDS293.every(id=>S.unlocked.includes(id))&&memoryCount300()===3}
 function collection(){if(transitioning)return;persistCollection293();let html=`<p>一般結局：${S.unlocked.length}/8</p>${trueReady150()?'<p>✦ 特別故事已可探索</p>':''}<div class="grid">${endings.map(e=>`<div class="endcard ${S.unlocked.includes(e[0])?'':'locked'}">${S.unlocked.includes(e[0])?`<img src="${cgData(e[0])}" alt="${e[1]} CG" style="width:100%;aspect-ratio:16/9;object-fit:contain;background:#211d32;border:2px solid #726783;margin-bottom:7px">`:''}<b>${S.unlocked.includes(e[0])?e[0]+'｜'+e[1]:'？？？？'}</b><p>${S.unlocked.includes(e[0])?e[2]:'尚未解鎖'}</p></div>`).join('')}</div><p>${trueReady150()?'✦ 所有條件已完成。':!storyFull150()?'尚未完成完整主線。':`還需要 ${Math.max(0,8-S.unlocked.length)} 個一般結局，以及 ${Math.max(0,3-memoryCount300())} 段隱藏回憶，才能開啟 TRUE END。`}</p>`;show('結局收藏簿',html,`${(trueReady150())?'<button id="trueEnd">開啟 TRUE END</button>':''}<button id="close">返回遊戲</button>`);$('#close').onclick=close;if($('#trueEnd'))$('#trueEnd').onclick=trueEnd}
 function trueEnd(){if(!trueReady150())return;window.recordRunComplete290?.();S.trueSeen=true;S.finished=true;save();showEndingCG('TRUE')}
-function restart(){Object.assign(S,{commission190:null,commissionArchive190:[],tvPower130:false,tvChannel130:0,social121:{posts:[],likes:[],follow:[],comments:{},replies:{},shares:[]},shopOwned120:[],shopOrders120:[],paintings119:[],wallpaper119:'',paintDraft119:'',paintDraftBase216:'',paintDraftGuide216:false,paintSaleDay119:0,lifeEggs114:[],ripples:[],history:[],plantCare:0,bond:0,life:0,outings:0,deskSticker:false,stickerSold:false,monitorNote:"",day:1,acts:0,money:1200,skill:12,fame:10,energy:75,ai:15,identity:20,practiceCount:0,late:0,works:0,viral:0,style:false,teacher:false,finished:false,seen:[],clues:[...S.clues],flags:{news:false,client:false,ai:false,feed:false,mentor:false,firstPost:false,deadline:false,break:false,offer:false,stolen:false,styleCopy:false,lastQuestion:false},x:20,y:94,target:null,path:[],interactTarget:null});drawRoom('bedroom');[S.x,S.y]=HOME10.bedroom.spawn.slice();recoverPosition();save();close();log('第一年：你決定試著成為繪師。先探索房間，或練習、接案與休息。');render()}
+function restart(){visits={};try{localStorage.setItem('artist_visits_v6','{}')}catch{} S.diary=[];S.homeFlags={cook:false,meet:false,walk:false};Object.assign(S,{commission190:null,commissionArchive190:[],tvPower130:false,tvChannel130:0,social121:{posts:[],likes:[],follow:[],comments:{},replies:{},shares:[]},shopOwned120:[],shopOrders120:[],paintings119:[],wallpaper119:'',paintDraft119:'',paintDraftBase216:'',paintDraftGuide216:false,paintSaleDay119:0,lifeEggs114:[],ripples:[],history:[],plantCare:0,bond:0,life:0,outings:0,deskSticker:false,stickerSold:false,monitorNote:"",day:1,acts:0,money:1200,skill:12,fame:10,energy:75,ai:15,identity:20,practiceCount:0,late:0,works:0,viral:0,style:false,teacher:false,finished:false,seen:[],clues:[...S.clues],flags:{news:false,client:false,ai:false,feed:false,mentor:false,firstPost:false,deadline:false,break:false,offer:false,stolen:false,styleCopy:false,lastQuestion:false},x:20,y:94,target:null,path:[],interactTarget:null});drawRoom('bedroom');[S.x,S.y]=HOME10.bedroom.spawn.slice();recoverPosition();save();close();log('第一年：你決定試著成為繪師。先探索房間，或練習、接案與休息。');render()}
 
 
 const roomNames={studio:'工作室',hall:'走廊',kitchen:'廚房',living:'客廳',balcony:'陽台',entrance:'玄關'};
@@ -1545,15 +1614,20 @@ function switchRoom(area){
  $('#room .fade-room').classList.add('on');setTimeout(()=>{drawRoom(area);const back=HOME10[area].doors.find(d=>d[0]===from);[S.x,S.y]=back?[back[6],Math.min(95,back[7]+5)]:HOME10[area].spawn;recoverPosition();render();const f=$('#room .fade-room');f.classList.add('on');artistFrame270(()=>artistFrame270(()=>{f.classList.remove('on');transitioning=false;}));},240)
 }
 const HINT_RANGE114=4.8;
-function doorNear298(e,x,y){
- if(currentRoom==='entrance'&&e.dataset.home==='entrance'){const q=interactionBounds(e);return Math.abs(x-q.x)<=4.2&&Math.abs(y-q.y)<=5.5;}if(!e.dataset.door)return true;
+function isExit305(e){return !!(e?.dataset.door||e?.dataset.home==='bath230'||(currentRoom==='entrance'&&e?.dataset.home==='entrance'));}
+function doorProximity305(e,x,y,range){
  const q=interactionBounds(e);
- if(currentRoom==='hall'&&e.dataset.door==='bathroom'&&(x<89||Math.abs(y-q.y)>4.5))return false;
- if(currentRoom==='hall'&&e.dataset.door==='living'&&y<87)return false;
- if(currentRoom==='living'&&['hall','entrance'].includes(e.dataset.door)&&Math.abs(x-q.x)>3.5)return false;
- return Math.abs(x-q.x)<=4&&Math.abs(y-q.y)<=5&&lineClear(x,y,q.x,q.y);
+ if(!Number.isFinite(q.x)||!Number.isFinite(q.y)||objectDistance(e,x,y)>range)return false;
+ if(currentRoom==='hall'&&e.dataset.door==='bathroom'&&x<87.5)return false;
+ if(currentRoom==='hall'&&e.dataset.door==='living'&&y<82)return false;
+ return lineClear(x,y,q.x,q.y);
 }
-function nearest114(items=[...document.querySelectorAll('#room [data-object],#room [data-home],#room [data-door]')]){let best=null,dist=currentRoom==='balcony'?6.5:HINT_RANGE114;for(const e of items){if(!doorNear298(e,S.x,S.y))continue;const d=objectDistance(e,S.x,S.y);if(d<=dist&&(!best||d<dist)){best=e;dist=d;}}return best;}
+function doorNear298(e,x,y){return !isExit305(e)||doorProximity305(e,x,y,5.8);}
+function nearest114(items=[...document.querySelectorAll('#room [data-object],#room [data-home],#room [data-door]')]){
+ let best=null,dist=Infinity;
+ for(const e of items){if(e.hidden||!doorNear298(e,S.x,S.y))continue;const d=objectDistance(e,S.x,S.y),range=isExit305(e)?5.8:currentRoom==='balcony'?6.5:HINT_RANGE114;if(d<=range&&d<dist){best=e;dist=d;}}
+ return best;
+}
 function updateObjectHints114(busy=false){const items=[...document.querySelectorAll('#room [data-object],#room [data-home],#room [data-door]')],best=busy?null:nearest114(items);
  for(const e of items){const active=e===best?'yes':'no';if(e.dataset.activeHint!==active)e.dataset.activeHint=active;}
  const status=$('#targetHint114');const msg=best?'可以互動：'+best.dataset.label+'（E 或互動鍵）':'靠近家具，或直接點選物件';if(status&&status.textContent!==msg)status.textContent=msg;
@@ -1680,19 +1754,19 @@ async function waitScene108(){
  await Promise.all(imgs.map(im=>typeof im.decode==='function'?im.decode().catch(()=>{}):Promise.resolve()));
 }
 async function loadSlot108(i){
- const slot=readSlots108()[i];if(!slot||!slot.state||!HOME10[slot.room]){close();log('找不到可讀取的存檔。');return}
- const collectionNow=[...S.unlocked],cluesNow=[...S.clues],trueNow=S.trueSeen;
+ const slot=readSlots108()[i];if(!slot||!validState307(slot.state)||!Object.hasOwn(HOME10,slot.room)){close();log('找不到可讀取的存檔，原本的進度未變更。');return}
+ const collectionNow=[...S.unlocked],cluesNow=[...S.clues],trueNow=S.trueSeen,backup307=snapshot108();
  close();startLoading108();
  try{
   const data=slot.state;
-  S.commission190=null;S.commissionArchive190=[];S.tvPower130=false;S.tvChannel130=0;S.social121={posts:[],likes:[],follow:[],comments:{},replies:{},shares:[]};S.shopOwned120=[];S.shopOrders120=[];S.monitorNote="";S.history=[];S.lifeEggs114=[];S.paintings119=[];S.wallpaper119="";S.paintDraft119="";S.paintDraftBase216="";S.paintDraftGuide216=false;S.paintSaleDay119=0;
-  for(const k of Object.keys(S))if(k in data && !['unlocked','clues','trueSeen','path','target','interactTarget'].includes(k))S[k]=data[k];
-  S.unlocked=[...new Set([...collectionNow,...(data.unlocked||[])])];S.clues=[...new Set([...cluesNow,...(data.clues||[])])];S.trueSeen=!!(trueNow||data.trueSeen);
-  visits=slot.visits||{};try{localStorage.setItem('artist_visits_v6',JSON.stringify(visits))}catch(e){}
+  Object.assign(S,migrateRun307(data));
+  S.unlocked=mergeEndings293(collectionNow,Array.isArray(data.unlocked)?data.unlocked:[]);
+  S.clues=[...new Set([...cluesNow,...(Array.isArray(data.clues)?data.clues.filter(x=>typeof x==='string'):[])])];S.trueSeen=!!(trueNow||data.trueSeen);
+  visits=slot.visits&&typeof slot.visits==='object'&&!Array.isArray(slot.visits)?slot.visits:{};try{localStorage.setItem('artist_visits_v6',JSON.stringify(visits))}catch(e){}
   drawRoom(slot.room);if(![5,7].includes(slot.layout230)){[S.x,S.y]=HOME10[slot.room].spawn.slice();}recoverPosition();render();updatePosition();
   await Promise.all([waitScene108(),new Promise(r=>setTimeout(r,350))]);
   log('已讀取存檔 '+(i+1)+'。');
- }catch(e){log('讀檔遇到問題，請重新開啟遊戲。');}
+ }catch(e){Object.assign(S,backup307.state);visits=backup307.visits;try{localStorage.setItem('artist_visits_v6',JSON.stringify(visits));drawRoom(backup307.room);recoverPosition();render();updatePosition();}catch{}log('讀檔遇到問題，已嘗試還原原本的進度。');}
  finally{endLoading108()}
 }
 
@@ -2338,7 +2412,7 @@ document.getElementById('interactPad').onclick=()=>roomInteract();
  }
  let pose=null,token=0,seatIntent=false;
  const room=()=>$('#room');
- function clearPose(){token++;if(pose){pose.observer?.disconnect();if(pose.resize)window.removeEventListener('resize',pose.resize);if(pose.kind==='sleep'){const app=$('#app');if(app)app.inert=pose.previousInert||false;if(pose.bed)pose.bed.style.zIndex=pose.previousDepth;for(const d of pose.decor||[]){d.original.style.visibility=d.previousVisibility;d.copy.remove();}}pose.node.remove();pose=null;}room()?.classList.remove('using132','sofa-sitting302');}
+ function clearPose(){token++;if(pose){pose.observer?.disconnect();if(pose.resize)window.removeEventListener('resize',pose.resize);if(pose.kind==='sleep'){const app=$('#app');if(app)app.inert=pose.previousInert||false;if(pose.bed)pose.bed.style.zIndex=pose.previousDepth;for(const d of pose.decor||[]){d.original.style.visibility=d.previousVisibility;d.copy.remove();}}pose.node.remove();pose=null;}room()?.classList.remove('using132','sofa-sitting302','petting307');}
  function furnitureRect(el){
   const R=room().getBoundingClientRect(),B=el.getBoundingClientRect(),im=el.querySelector('img');
   const ratio=el.classList.contains('flat-baked250')?B.width/B.height:im?.naturalWidth&&im?.naturalHeight?im.naturalWidth/im.naturalHeight:B.width/B.height;
@@ -2356,8 +2430,10 @@ document.getElementById('interactPad').onclick=()=>roomInteract();
   stopMotion108();const R=furnitureRect(el);
    if(key==='home:cat220'&&kind==='crouch'&&currentRoom==='balcony'){
     const src=catCrouch294();if(!src)return false;const n=document.createElement('div');n.className='use-pose132 cat-pose294';n.setAttribute('aria-hidden','true');
-    n.style.cssText='left:'+S.x+'%;top:'+S.y+'%;width:8.4%;height:19.6%;transform:translate(-50%,-100%);z-index:251;overflow:visible;pointer-events:none';
-    const im=document.createElement('img');im.src=src;im.alt='';n.append(im);room().append(n);room().classList.add('using132');pose={node:n,key,kind,scene:currentRoom};return true;
+    const x=Number(el.dataset.ax),y=Number(el.dataset.ay);
+    S.x=x;S.y=y;recoverPosition();updatePosition();
+    n.style.cssText='left:'+x+'%;top:'+(y-2.9)+'%;width:8.4%;height:19.6%;transform:translate(-50%,-100%);z-index:251;overflow:visible;pointer-events:none';
+    const im=document.createElement('img');im.src=src;im.alt='';im.className='pet-body307';const paw=im.cloneNode();paw.className='pet-hand307';n.append(im,paw);room().append(n);room().classList.add('using132','petting307');pose={node:n,key,kind,scene:currentRoom};return true;
    }
    if(key==='home:bathToilet301'&&kind==='sit'&&currentRoom==='bathroom'){
     const n=document.createElement('div');n.className='use-pose132 sit toilet-seat301';n.setAttribute('aria-hidden','true');
@@ -2425,7 +2501,7 @@ document.getElementById('interactPad').onclick=()=>roomInteract();
   const id=++token;transitioning=true;
   setTimeout(()=>{if(id!==token)return;clearPose();transitioning=false;done();},duration);
  }
- window.catPose294=done=>useScene("home:cat220","crouch",1950,done);
+ window.catPose294=done=>{if(transitioning||S.finished){done();return;}useScene("home:cat220","crouch",2550,done);};
  window.sitToilet301=()=>currentRoom==='bathroom'&&!transitioning&&!S.finished&&poseAt('home:bathToilet301','sit');
  // Morning cutscene: use the same correctly anchored sleeper and normal walking frames.
  window.prepareWake181=function(){
@@ -2950,7 +3026,7 @@ function pixelProp153(kind){
 }
 HOUSEART10.calendar153=pixelProp153('calendar');HOUSEART10.controller153=pixelProp153('controller');HOUSEART10.mail153=pixelProp153('mail');
 function catSprite153(){const c=document.createElement('canvas');c.width=28;c.height=18;const g=c.getContext('2d'),r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};r(4,7,17,8,'#664c46');r(6,8,14,5,'#d4a67e');r(1,5,10,8,'#664c46');r(2,6,8,6,'#e4bb94');r(2,2,3,5,'#664c46');r(8,2,3,5,'#664c46');r(3,3,1,3,'#d1a08e');r(8,3,1,3,'#d1a08e');r(3,8,1,1,'#352b32');r(8,8,1,1,'#352b32');r(5,10,2,1,'#a97578');r(5,14,3,3,'#664c46');r(17,14,3,3,'#664c46');r(21,8,4,3,'#664c46');r(24,4,2,7,'#664c46');return c.toDataURL('image/png')}
-const catSrc153=catSprite153();
+const catSrc153='assets/flat270/cat-306.png';
 const tag153=(room,kind,id,label,ax,ay,index=0)=>{const d=[...HOME10[room].walls,...HOME10[room].items].filter(x=>x[0]===kind)[index];if(d&&!d[5]){d[5]='home:life153_'+id;d[6]=label;d[7]=ax;d[8]=ay;}};
 tag153('studio','wallShelf','supplies','畫具層架與漫畫',49,68);
 tag153('hall','console','console','走廊邊櫃',50,71);
@@ -2975,8 +3051,8 @@ function rainy153(){let key=S.seen.find(x=>x.startsWith('weatherSeed220:'));if(!
 function atmosphere153(){const r=by('room');if(!r)return;r.dataset.rain153=String(rainy153());
  for(const win of r.querySelectorAll('[data-object="window"],[data-door="balcony"]')){if(!win.querySelector('.rain153')){const n=document.createElement('span');n.className='rain153';n.setAttribute('aria-hidden','true');win.append(n);}}
  let n=r.querySelector('.rainOutside153');if(currentRoom==='balcony'&&!n){n=document.createElement('div');n.className='rainOutside153';n.setAttribute('aria-hidden','true');r.append(n);}
- if(currentRoom==='balcony'&&!rainy153()&&S.day%2===0&&!r.querySelector('.cat153')){const c=document.createElement('img');c.src=catSrc153;c.alt='';c.className='cat153';c.setAttribute('aria-hidden','true');r.append(c);}
- const cat=r.querySelector('.cat153');if(cat)cat.hidden=rainy153()||S.day%2!==0;
+ if(currentRoom==='balcony'&&catVisits306()&&!r.querySelector('.cat153')){const c=document.createElement('img');c.src=catSrc153;c.alt='';c.className='cat153';c.setAttribute('aria-hidden','true');r.append(c);}
+ const cat=r.querySelector('.cat153');if(cat)cat.hidden=!catVisits306();
  const tag=r.querySelector('.weather153');if(!tag&&['studio','living','balcony'].includes(currentRoom)){const w=document.createElement('span');w.className='weather153';w.setAttribute('aria-label','窗外天氣');r.append(w);}
  const w=r.querySelector('.weather153');if(w)w.textContent='';
  r.classList.toggle('glow153',S.seen.includes('lightOff150:'+currentRoom)&&currentRoom==='studio');
@@ -4390,7 +4466,7 @@ window.tvAchievement220=function(channel){if(channel===67&&!has('tv67220')){mark
 A.push(['tv67220','6767！SIX SEVEN！','首次觀看67電視台。',()=>has('tv67220')],['laundry220','天然二次洗衣服務','下雨時才想起要收衣服。',()=>has('laundryCaught220')]);
 // Replay: use completed runs, not restart clicks. Prior collections are used as minimum evidence for old saves.
 function runNumber220(){let n=0;try{n=Number(localStorage.getItem('artist_completed_runs220')||0)||0;}catch{}const prev=S.seen.find(k=>k.startsWith('runNumber220:'));if(prev)return +prev.split(':')[1];const value=Math.max(n,S.unlocked.length+(S.trueSeen?1:0))+1;S.seen.push('runNumber220:'+value);return value;}
-function recordRunComplete290(){if(!S.finished&&!has('runComplete220')){mark('runComplete220');try{localStorage.setItem('artist_completed_runs220',String(runNumber220()));}catch{}}}window.recordRunComplete290=recordRunComplete290;const endRun220=ending;ending=function(id){recordRunComplete290();return endRun220(id);};
+function recordRunComplete290(){if(!S.finished&&!has('runComplete220')){mark('runComplete220');try{localStorage.setItem('artist_completed_runs220',String(Math.max(Number(localStorage.getItem('artist_completed_runs220'))||0,runNumber220())));}catch{}}}window.recordRunComplete290=recordRunComplete290;const endRun220=ending;ending=function(id){recordRunComplete290();return endRun220(id);};
 const cue220=dailyEvent;dailyEvent=function(){if(S.day===1&&!completed(1)&&runNumber220()>1&&!has('memoryIntro220')&&ui()){mark('memoryIntro220');save();showDialogue('主角',runNumber220()===2?'欸？怎麼感覺這間房、這張畫桌……似曾相識。應該是錯覺吧。':runNumber220()<=4?'手機還沒響，我卻好像知道下一個訊息會是誰傳來的。':'如果以前選了另一條路，現在的我會在哪裡？');const b=by('modal').querySelector('.vn-choices button');if(b)b.onclick=()=>{close();cue220();};return;}return cue220();};
 // Visit dialogue and session-local review.
 const originalVisit220=visitMenu160;visitMenu160=function(){const p=currentVisit160();if(!p)return originalVisit220();const line=p[3];p[3]='「最近還好嗎？我剛好經過，想來看看你。」<br>江予白：「進來坐啊。桌上有點亂，別太介意。」<br>「放心，我的桌子也不比你好到哪裡去。」<br>'+line;try{return originalVisit220()}finally{p[3]=line;}};
@@ -4405,7 +4481,17 @@ const showDialog220=showDialogue;showDialogue=function(t,desc,buttons=''){if(by(
  const btn=document.createElement('button');btn.type='button';btn.className='historyBtn220';btn.textContent='↶ 歷史對話';root.prepend(btn);btn.onclick=e=>{e.stopPropagation();if(root.querySelector('.historyPane220'))return;let msg=dialogFull270;const panel=document.createElement('div');panel.className='historyPane220';const heading=document.createElement('b');heading.textContent='本次對話紀錄';panel.append(heading);for(const a of [...dialogLog220,{t,msg}]){const h=document.createElement('strong'),p=document.createElement('p');h.textContent=a.t;p.textContent=a.msg;panel.append(h,p);}const back=document.createElement('button');back.textContent='返回目前對話';back.onclick=()=>{panel.remove();root.classList.remove('reviewOpen220');};panel.append(back);root.append(panel);root.classList.add('reviewOpen220');};
  if(t.startsWith('來訪｜')){by('modal').classList.add('visitDialog220');}else by('modal').classList.remove('visitDialog220');};
 // Day-to-day life: surprise at weather, cat and laundry. Use actual approach system.
-function addBalcony220(){if(currentRoom!=='balcony')return;const r=by('room');r.querySelector('.cat153')?.remove();if(!rainy153()&&S.day%2===0&&!r.querySelector('.cat220')){
+function catVisits306(){
+ if(S.day<2||rainy153())return false;
+ const seen=S.seen.filter(k=>k.startsWith('route110:catSeen220:')||k.startsWith('catSeen220:')).map(k=>Number(k.split(':').at(-1))).filter(Number.isFinite);
+ const last=seen.length?Math.max(...seen):0;
+ if(!last||last===S.day)return true;
+ const gap=S.day-last;
+ if(gap>=4)return true;
+ const seed=Number((S.seen.find(k=>k.startsWith('weatherSeed220:'))||':0').split(':')[1]);
+ return gap>=2&&((Math.imul(seed^S.day,2654435761)>>>0)%100)<55;
+}
+function addBalcony220(){if(currentRoom!=='balcony')return;const r=by('room');r.querySelector('.cat153')?.remove();if(catVisits306()&&!r.querySelector('.cat220')){
  const b=document.createElement('button');b.className='scene-item10 scene-click10 cat220';b.dataset.home='cat220';b.dataset.ax='39';b.dataset.ay='82';b.dataset.label='陽台的小貓';b.style.cssText='left:37%;top:79%;width:6%;height:8%;z-index:99';b.innerHTML='<img alt="小貓" src="'+catSrc153+'">';b.onclick=e=>{e.stopPropagation();approach(b,'home:cat220')};r.append(b);
  if(ui()&&!has('catSeen220:'+S.day)){mark('catSeen220:'+S.day);say('！');save();}
  }const rack=r.querySelector('[data-home="laundry"] img');if(rack){const d=HOME10.balcony.items.find(x=>x[0]==='rack');artCache220.delete('rack|'+d[3]+'|'+d[4]);rack.src=furniture220('rack',d[3],d[4]);}}
@@ -4431,7 +4517,7 @@ const oldInteraction220=interact;interact=function(obj){if(arrivalDispatch&&ui()
 // Explicitly close battle on game dialogue dismissal; escape is handled by battle controller.
 // Fixed illustrated rooms. The screen coordinates below are the sole movement coordinate system.
 // No world-to-camera conversion, 3D render, perspective/camera rotation, depth map or model mesh.
-const FLAT250={"rooms":{"studio":{"floor":[3.5,60,96.5,96],"spawn":[44,86],"blocks":[[4,56,16,61],[15,55,45,62],[47,55,80,64],[60,63,72,68],[79,55,86,62]],"items":[["green",10,61,12,24,"plant","盆栽",11,66,80,true],["bookcase",30,61,28,23,"shelf","書櫃",30,67,80,true],["desk",57,45,11,10,"desk","速寫本・練習",56,69,99,true],["pc",65.8,39.6,13,15,"pc","電腦・創作",62,73,99,true],["phone",76.6,45,7,9,"phone","手機",77,69,112,true],["lamp",52.7,39,10,13,"home:clock","桌燈與桌面時鐘",51,69,90,true],["trash",82.1,62,7,14,"trash","垃圾桶",84,67,80,true],["chairRear",66,68,13,24,null,null,66,73,82,true]],"walls":[["studioWindow",26,35,39,33,"window","窗戶",43,67,30,true],["wallShelf",76,34,17,23,"home:life153_supplies","畫具、資料板",75,70,90,true]],"doors":[["hall","woodDoor",93,58,12,52,92,64,false]]},"bedroom":{"floor":[3.5,60,96.5,96],"spawn":[47,83],"blocks":[[1,55,9,62],[9,55,47,65],[46,54,56,62],[56,54,84,62]],"items":[["bed",28,64,38,28,"bed","床鋪・休息",30,70,84,true],["plush113",22.3,46,10,13,"home:plush","床上的娃娃",22,70,113,true],["bookcase",70,62,27,53,"home:wardrobe230","衣櫃",69,69,80,true],["clock",49,47,8,11,"home:clock","床頭時鐘",50,68,112,true]],"walls":[["studioWindow",26,34,34,33,"window","窗戶",42,70,30,true]],"doors":[["hall","woodDoor",92.5,58,13,52,92,65,false]]},"hall":{"floor":[3.5,63,96.5,96],"spawn":[48,84],"blocks":[[37,54,59,66],[92,63,96.5,70.5]],"items":[["console",47.5,65.7,21,22.5,"home:life153_console","小置物桌",48,70,55,true],["keys113",47.3,45,5,5,"home:keys","鑰匙盤",47,70,115,true]],"walls":[["group",46.7,31,14.5,19,"home:familyPhoto","全家福",49,71,80,true],["prop170_calendar",60.7,29.5,5.6,11.5,"home:life153_calendar","月曆",63,68,85,true]],"doors":[["studio","woodDoor",20.7,63.3,15,56.5,20.7,68,false],["bedroom","woodDoor",77.2,63.3,15,56.5,77.2,68,false],["living","woodDoor",50,97,22,9,50,90,false],["bathroom","woodDoor",95.7,70.5,8.4,65.5,92,74,false]]},"living":{"floor":[3.5,54,96.5,96],"spawn":[84,88],"blocks":[[41.5,62.9,73.5,85.3],[51.4,54.5,64.8,64.5],[46.7,48,73.3,55.8],[73.3,49,76.1,55.1],[94.0,54,96.5,67.2]],"items":[["tvstand",60,55.8,26.5,32.6,"home:tv","電視",44.5,58.2,85,true],["remote113",71,40.8,4,4.5,"home:remote","遙控器",77.9,58.5,100,true],["sofaRear",57.6,85.4,31.8,23.5,"home:living","沙發",57.6,90,90,true],["sideTable",58.2,65.5,13.5,11.6,"home:life153_magazine","茶几",48.8,60,85,true],["prop170_console",67.6,40.4,5,5.5,"home:console170","遊戲機",77.9,59,115,true]],"walls":[["childhood",58.4,20.7,11.8,10.2,"home:masterpieces260","畫作",44.5,58.2,80,true],["prop170_album",38.5,30.9,9.0,11.0,"home:album","合照",38.5,57.5,115,true]],"doors":[["hall","woodDoor",7.3,53.2,11,46.3,7.3,57,false],["entrance","woodDoor",24.8,53.2,11,46.3,25,57,false],["kitchen","woodDoor",96.2,67,7.5,61,91.8,73,false],["balcony","glassDoor",83.8,53.1,17.4,49,85,58.5,false]]},"kitchen":{"floor":[3.5,61,96.5,96],"spawn":[50,83],"blocks":[[17,59,85,64],[85,56,98,64]],"items":[["wideCounter",67,62,19,26,"home:kitchen","料理台",67,69,80,true],["recipe113",54.5,42,8,9,"home:recipe","食譜紙條",54.5,69,112,true],["cold",90.6,62,14,47,"home:fridge2","冰箱",90,69,80,true],["prop170_mug",48.2,42,7,9,"home:cup170","馬克杯",48,69,111,true],["prop170_soap",33.5,42,8,9,"home:cleaning303","清潔用具",34,69,109,true],["prop170_board",57.2,34,15,15,"home:life153_utensils","廚具",58,69,110,true]],"walls":[["studioWindow",34,32,25,30,"window","窗戶",40,69,30,true]],"doors":[["living","woodDoor",8.5,58,13,52,8.5,65,false]]},"entrance":{"floor":[3.5,67,96.5,96],"spawn":[50,85],"blocks":[[28,61,64,68],[64,59,73,66],[73,59,82,66]],"items":[["shoeCabinet",46,65,35,33,"home:shoes","鞋櫃",46,74,80,true],["parcel",77,65,9,14,"home:parcel","包裹",76,74,95,true],["umbrella112",69,65,10,25,"home:life153_umbrellas","傘桶",68,73,90,true],["mail153",42,37,11,10,"home:life153_mail","門邊的信件",41,74,112,true],["metalDoor",9.5,90,15,75,"home:entrance","大門・外出",19,82,85,true]],"walls":[],"doors":[["living","woodDoor",92,88,15,63,88,86,false]],"walk":[[17.5,67],[83.7,67],[96.5,96],[7.3,96]]},"balcony":{"floor":[3.5,64,96.5,90.5],"spawn":[49,86],"blocks":[[3,53,15,62],[15,54,35,64],[75,51,96,64],[3.5,83,8.5,90.5],[91.8,83,96.5,90.5]],"items":[["green",24,60,10,30,"home:balcony","盆栽",24,71,80,true],["green",31,60,9,22,"home:life153_balcony2","另一盆植物",34,71,80,true],["rack",86,60,23,31,"home:laundry","曬衣架",84,70,80,true],["chairBack",8.8,62,13,28,"home:sky","觀景椅",11,70,80,true]],"walls":[],"doors":[["living","glassDoor",52.4,58,44,52,52,67,false]]},"bathroom":{"floor":[3.5,65,96.5,96],"spawn":[89,85],"blocks":[[4,57,35,66.5],[41,55,50,66.5],[60,55,84,66.5]],"items":[["wideCounter",22.4,66,25,27,"home:bathSink260","洗手台",22.4,71,75,true],["cold",45.5,66,10.5,25,"home:bathToilet301","馬桶",45.5,71,70,true],["glassDoor",72,66,24,61,"home:bathShower260","淋浴間",72,72,75,true]],"walls":[["group",22.3,36,15,22,"home:bathMirror260","鏡子",22.4,71,75,true]],"doors":[["hall","woodDoor",92.1,65.0,13.7,58.5,92,71,false]]}},"dynamic":{"light":[18.2,36,8,13,23,75],"cat":[50,78,10,14,43.8,83.2],"visitor":[82.5,77,8.2,24,82.5,82.5],"gift":[55.7,58.4,4.5,4.5],"mag":[55.8,58.4,4,4.5],"doorBell":[19,48],"ghost":[91,69],"shop":{"book":["studio",[29.5,39,6,7],[31,67]],"pencils":["studio",[74.9,40,6,8],[77,69]],"tablet":["studio",[56,44,8,8],[56,69]],"display":["studio",[70,39,8,13],[62,73]],"drive":["studio",[71,44,5,5],[77,69]],"plush":["bedroom",[32,47,8,12],[30,70]],"camera":["balcony",[83,57,6,8],[84,70]]},"windows":{}}};
+const FLAT250={"rooms":{"studio":{"floor":[3.5,60,96.5,96],"spawn":[44,86],"blocks":[[4,56,16,61],[15,55,45,62],[47,55,80,64],[60,63,72,68],[79,55,86,62]],"items":[["green",10,61,12,24,"plant","盆栽",11,66,80,true],["bookcase",30,61,28,23,"shelf","書櫃",30,67,80,true],["desk",57,45,11,10,"desk","速寫本・練習",56,69,99,true],["pc",65.8,39.6,13,15,"pc","電腦・創作",62,73,99,true],["phone",76.6,45,7,9,"phone","手機",77,69,112,true],["lamp",52.7,39,10,13,"home:clock","桌燈與桌面時鐘",51,69,90,true],["trash",82.1,62,7,14,"trash","垃圾桶",84,67,80,true],["chairRear",66,68,13,24,null,null,66,73,82,true]],"walls":[["studioWindow",26,35,39,33,"window","窗戶",43,67,30,true],["wallShelf",76,34,17,23,"home:life153_supplies","畫具、資料板",75,70,90,true]],"doors":[["hall","woodDoor",93,58,12,52,92,64,false]]},"bedroom":{"floor":[3.5,60,96.5,96],"spawn":[47,83],"blocks":[[1,55,9,62],[9,55,47,65],[46,54,56,62],[56,54,84,62]],"items":[["bed",28,64,38,28,"bed","床鋪・休息",30,70,84,true],["plush113",22.3,46,10,13,"home:plush","床上的娃娃",22,70,113,true],["bookcase",70,62,27,53,"home:wardrobe230","衣櫃",69,69,80,true],["clock",49,47,8,11,"home:clock","床頭時鐘",50,68,112,true]],"walls":[["studioWindow",26,34,34,33,"window","窗戶",42,70,30,true]],"doors":[["hall","woodDoor",92.5,58,13,52,92,65,false]]},"hall":{"floor":[3.5,63,96.5,96],"spawn":[48,84],"blocks":[[37,54,59,66],[92,63,96.5,70.5]],"items":[["console",47.5,65.7,21,22.5,"home:life153_console","小置物桌",48,70,55,true],["keys113",47.3,45,5,5,"home:keys","鑰匙盤",47,70,115,true]],"walls":[["group",46.7,31,14.5,19,"home:familyPhoto","全家福",49,71,80,true],["prop170_calendar",60.7,29.5,5.6,11.5,"home:life153_calendar","月曆",63,68,85,true]],"doors":[["studio","woodDoor",20.7,63.3,15,56.5,20.7,68,false],["bedroom","woodDoor",77.2,63.3,15,56.5,77.2,68,false],["living","woodDoor",50,97,22,9,50,90,false],["bathroom","woodDoor",95.7,70.5,8.4,65.5,92,74,false]]},"living":{"floor":[3.5,54,96.5,96],"spawn":[84,88],"blocks":[[41.5,62.9,73.5,85.3],[51.4,54.5,64.8,64.5],[46.7,48,73.3,55.8],[73.3,49,76.1,55.1],[94.0,54,96.5,67.2]],"items":[["tvstand",60,55.8,26.5,32.6,"home:tv","電視",44.5,58.2,85,true],["remote113",71,40.8,4,4.5,"home:remote","遙控器",77.9,58.5,100,true],["sofaRear",57.6,85.4,31.8,23.5,"home:living","沙發",57.6,90,90,true],["sideTable",58.2,65.5,13.5,11.6,"home:life153_magazine","茶几",48.8,60,85,true],["prop170_console",67.6,40.4,5,5.5,"home:console170","遊戲機",77.9,59,115,true]],"walls":[["childhood",58.4,20.7,11.8,10.2,"home:masterpieces260","畫作",44.5,58.2,80,true],["prop170_album",38.5,30.9,9.0,11.0,"home:album","合照",38.5,57.5,115,true]],"doors":[["hall","woodDoor",7.3,53.2,11,46.3,7.3,57,false],["entrance","woodDoor",24.8,53.2,11,46.3,25,57,false],["kitchen","woodDoor",96.2,67,7.5,61,91.8,73,false],["balcony","glassDoor",83.8,53.1,17.4,49,85,58.5,false]]},"kitchen":{"floor":[3.5,61,96.5,96],"spawn":[50,83],"blocks":[[17,59,85,64],[85,56,98,64]],"items":[["wideCounter",67,62,19,26,"home:kitchen","料理台",67,69,80,true],["recipe113",54.5,42,8,9,"home:recipe","食譜紙條",54.5,69,112,true],["cold",90.6,62,14,47,"home:fridge2","冰箱",90,69,80,true],["prop170_mug",48.2,42,7,9,"home:cup170","馬克杯",48,69,111,true],["prop170_soap",33.5,42,8,9,"home:cleaning303","清潔用具",34,69,109,true],["prop170_board",57.2,34,15,15,"home:life153_utensils","廚具",58,69,110,true]],"walls":[["studioWindow",34,32,25,30,"window","窗戶",40,69,30,true]],"doors":[["living","woodDoor",8.5,58,13,52,8.5,65,false]]},"entrance":{"floor":[3.5,67,96.5,96],"spawn":[50,85],"blocks":[[28,61,64,68],[64,59,73,66],[73,59,82,66]],"items":[["shoeCabinet",46,65,35,33,"home:shoes","鞋櫃",46,74,80,true],["parcel",77,65,9,14,"home:parcel","包裹",76,74,95,true],["umbrella112",69,65,10,25,"home:life153_umbrellas","傘桶",68,73,90,true],["mail153",42,37,11,10,"home:life153_mail","門邊的信件",41,74,112,true],["metalDoor",9.5,90,15,75,"home:entrance","大門・外出",19,82,85,true]],"walls":[],"doors":[["living","woodDoor",92,88,15,63,88,86,false]],"walk":[[17.5,67],[83.7,67],[96.5,96],[7.3,96]]},"balcony":{"floor":[3.5,64,96.5,90.5],"spawn":[39,86],"blocks":[[3,53,15,62],[15,54,35,64],[75,51,96,64],[3.5,83,8.5,90.5],[91.8,83,96.5,90.5]],"items":[["green",24,60,10,30,"home:balcony","盆栽",24,71,80,true],["green",31,60,9,22,"home:life153_balcony2","另一盆植物",34,71,80,true],["rack",86,60,23,31,"home:laundry","曬衣架",84,70,80,true],["chairBack",8.8,62,13,28,"home:sky","觀景椅",11,70,80,true]],"walls":[],"doors":[["living","glassDoor",52.4,58,44,52,52,67,false]]},"bathroom":{"floor":[3.5,65,96.5,96],"spawn":[89,85],"blocks":[[4,57,35,66.5],[41,55,50,66.5],[60,55,84,66.5]],"items":[["wideCounter",22.4,66,25,27,"home:bathSink260","洗手台",22.4,71,75,true],["cold",45.5,66,10.5,25,"home:bathToilet301","馬桶",45.5,71,70,true],["glassDoor",72,66,24,61,"home:bathShower260","淋浴間",72,72,75,true]],"walls":[["group",22.3,36,15,22,"home:bathMirror260","鏡子",22.4,71,75,true]],"doors":[["hall","woodDoor",92.1,65.0,13.7,58.5,92,71,false]]}},"dynamic":{"light":[18.2,36,8,13,23,75],"cat":[50,85.5,11,15.5,43.8,83.2],"visitor":[82.5,77,8.2,24,82.5,82.5],"gift":[55.7,58.4,4.5,4.5],"mag":[55.8,58.4,4,4.5],"doorBell":[19,48],"ghost":[91,69],"shop":{"book":["studio",[29.5,39,6,7],[31,67]],"pencils":["studio",[74.9,40,6,8],[77,69]],"tablet":["studio",[56,44,8,8],[56,69]],"display":["studio",[70,39,8,13],[62,73]],"drive":["studio",[71,44,5,5],[77,69]],"plush":["bedroom",[32,47,8,12],[30,70]],"camera":["balcony",[83,57,6,8],[84,70]]},"windows":{}}};
 const rooms250=FLAT250.rooms,D250=FLAT250.dynamic;
 const file250=r=>r==='entrance'?'entry.png':r+'.png';
 const pic250=r=>'assets/flat270/'+file250(r);
@@ -4440,7 +4526,7 @@ function block250(room,x,y,visitor=false,avoid=null){
  const r=rooms250[room];if(!r||!Number.isFinite(x)||!Number.isFinite(y))return true;
  const [a,b,c,d]=r.floor;if(x<a||x>c||y<b||y>d)return true;
  if(r.walk){let inside=false;for(let i=0,j=r.walk.length-1;i<r.walk.length;j=i++){const [xi,yi]=r.walk[i],[xj,yj]=r.walk[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside;}if(!inside)return true;}
- return (avoid&&Math.abs(x-avoid[0])<4.2&&Math.abs(y-avoid[1])<3.5)||r.blocks.some(([l,t,rr,bb])=>x>=l-1.35&&x<=rr+1.35&&y>=t-.65&&y<=bb+1.1)
+ return (room==='balcony'&&catVisits306()&&x>=46.8&&x<=53.7&&y>=80.4&&y<=86.5)||(avoid&&Math.abs(x-avoid[0])<4.2&&Math.abs(y-avoid[1])<3.5)||r.blocks.some(([l,t,rr,bb])=>x>=l-1.35&&x<=rr+1.35&&y>=t-.65&&y<=bb+1.1)
    ||(visitor&&room==='living'&&x>=80.1&&x<=84.9&&y>=73.9&&y<=78.2);
 }
 function clear250(room,x,y,tx,ty,visitor=false,avoid=null){
@@ -4448,6 +4534,7 @@ function clear250(room,x,y,tx,ty,visitor=false,avoid=null){
  // Exact segment-rectangle intersection avoids corner grazing missed by sampled checks.
  const rects=rooms250[room].blocks.map(([l,t,r,b])=>[l-1.35,t-.65,r+1.35,b+1.1]);
  if(visitor&&room==='living')rects.push([80.1,73.9,84.9,78.2]);
+ if(room==='balcony'&&catVisits306())rects.push([46.8,80.4,53.7,86.5]);
  if(avoid)rects.push([avoid[0]-4.2,avoid[1]-3.5,avoid[0]+4.2,avoid[1]+3.5]);
  for(const [l,t,r,b] of rects){let lo=0,hi=1,hit=true;for(const [v,d,min,max] of [[x,tx-x,l,r],[y,ty-y,t,b]]){if(Math.abs(d)<1e-9){if(v<min||v>max){hit=false;break}}else{const a=(min-v)/d,c=(max-v)/d;lo=Math.max(lo,Math.min(a,c));hi=Math.min(hi,Math.max(a,c));if(lo>hi){hit=false;break}}}if(hit&&lo<=hi)return false;}
  // Entrance's walk polygon is convex, but verify its edge for future layout updates.
@@ -4496,7 +4583,7 @@ sceneItem=function(r,d){
  const baked=door?!db?.[8]:d[10]===true;
  if(baked)e.classList.add('flat-baked250');
  if(key&&d[6]&&!e.querySelector('.scene-label10')){const l=document.createElement('span');l.className='flat-label250';l.textContent=d[6];e.append(l);}
- if(door||key==='home:bath230')e.classList.add('flat-exit250');
+ if(door||key==='home:bath230'||(area==='entrance'&&key==='home:entrance'))e.classList.add('flat-exit250');
  // The hallway's small photo depicts only a silhouette on the wall. Full image is shown on interaction.
  // The framed photo is baked into the matching hallway art; its interactive full image is unchanged.
  return e;
@@ -4526,7 +4613,7 @@ function scene250(){
  }
  for(const e of r.querySelectorAll('.rain153,.rainOutside153,.weather153'))e.style.display='none';
  rainScene280(r);
- if(currentRoom==='balcony'){r.querySelector('.low-side250')?.remove();layer250(r,'laundry-empty250',has('laundry220:'+S.day));const c=r.querySelector('.cat220');if(c)c.hidden=rainy153()||S.day%2!==0;}
+ if(currentRoom==='balcony'){r.querySelector('.low-side250')?.remove();layer250(r,'laundry-empty250',has('laundry220:'+S.day));const c=r.querySelector('.cat220');if(c)c.hidden=!catVisits306();}
  const bar=r.parentElement?.querySelector('.topline b');if(bar)bar.textContent='▣ '+roomNames[currentRoom];
 }
 const atmos250=atmosphere153;atmosphere153=function(){atmos250();scene250();};
@@ -4534,7 +4621,7 @@ const draw250=drawRoom;drawRoom=function(area){building250=area;try{draw250(area
 const render250=render;render=function(){render250();scene250();};
 const images250=new Map();
 function preload250(url){if(images250.has(url))return images250.get(url);const im=new Image();im.src=url;const p=(im.decode?im.decode():new Promise(resolve=>{im.onload=resolve;im.onerror=resolve;})).catch(()=>{});images250.set(url,p);return p;}
-function warm250(area){preload250(pic250(area));for(const q of rooms250[area].doors)preload250(pic250(q[0]));}
+function warm250(area){preloadRoom297(area).catch(()=>{});if(area!=='balcony')preloadRoom297(area,!S.seen.includes('lightOff150:'+area)).catch(()=>{});for(const q of rooms250[area].doors)preloadRoom297(q[0]).catch(()=>{});}
 switchRoom=function(area){
  if(transitioning||!rooms250[currentRoom]?.doors.some(d=>d[0]===area))return;
  const from=currentRoom;transitioning=true;heldKeys.clear();heldPad=null;S.path=[];S.interactTarget=null;S.target=null;
@@ -4779,8 +4866,10 @@ const beforeDaily250=dailyEvent;dailyEvent=function(){
 };
 const topRender250=render;render=function(){if(has('process')&&postCount()&&S.identity>=28)S.style=true;topRender250();const goal=by('goal220'),area=by('room')?.parentElement;if(!area)return;let e=by('todayGoal250');if(!e){e=document.createElement('p');e.id='todayGoal250';area.insertBefore(e,by('room'));}e.textContent=goal?.textContent||taskList[Math.max(0,Math.min(11,S.day-1))];if(!S.finished){const j=job190();if(j)e.textContent='委託進行中：'+COMM190[j.id].name+'・請至工作台查看。';else if(S.day===1&&S.paintings119.some(p=>!/^0+$/.test(p.pixels)))e.textContent='第一幅作品已保存，可以探索、接案或休息。';else if(S.day===1&&completed(1))e.textContent='使用電腦畫第一幅作品，也可以練習或探索房間。';else if(S.day===2&&archive190().some(x=>x.id==='first'))e.textContent='第一份委託已結案，可繼續今天的活動。';}};
 let audioResume290=false;
- function retryAudio290(){if(document.hidden||audioResume290||window.audioIsReady170?.()||!window.audioReady170)return;audioResume290=true;Promise.resolve(window.audioReady170()).catch(()=>{}).finally(()=>audioResume290=false);}
- document.addEventListener('pointerdown',retryAudio290,{passive:true});
+ function retryAudio290(){if(document.hidden||audioResume290||window.audioMuted170?.()||window.audioIsReady170?.()||!window.audioReady170)return;audioResume290=true;Promise.resolve(window.audioReady170()).catch(()=>{}).finally(()=>audioResume290=false);}
+ function resizeViewport307(){document.documentElement.style.setProperty('--viewport307',Math.round(window.visualViewport?.height||window.innerHeight)+'px');}
+ resizeViewport307();window.visualViewport?.addEventListener('resize',resizeViewport307);window.addEventListener('resize',resizeViewport307);
+ document.addEventListener('pointerdown',retryAudio290,{passive:true,capture:true});
  document.addEventListener('touchend',retryAudio290,{passive:true});
  document.addEventListener('keydown',retryAudio290);
  document.addEventListener('visibilitychange',retryAudio290);
@@ -4823,7 +4912,7 @@ function drawThumb270(c,family){
 function thumbs270(){
  const r=by('room');if(!r)return;
  const frame=r.querySelector('[data-home="familyPhoto"]'), album=r.querySelector('[data-home="album"]');
- const masterpiece=r.querySelector('[data-home="masterpieces260"]');if(masterpiece&&!masterpiece.querySelector('.master-thumb270')){const c=document.createElement('canvas');c.width=96;c.height=64;c.className='photo-thumb270 master-thumb270';c.setAttribute('aria-hidden','true');masterpiece.append(c);paintMasterpiece260(c,'night');}
+ const masterpiece=r.querySelector('[data-home="masterpieces260"]');if(masterpiece&&!r.querySelector('.master-art308')){const c=document.createElement('canvas');c.width=96;c.height=64;c.className='master-art308';c.setAttribute('aria-hidden','true');r.append(c);paintMasterpiece260(c,'night');}
  for(const [e,family] of [[frame,true],[album,false]]){
   if(!e)continue;let c=e.querySelector('.photo-thumb270');
   if(!c){c=document.createElement('canvas');c.width=48;c.height=32;c.className='photo-thumb270 '+(family?'family-thumb270':'album-thumb270 wall-photo280');c.setAttribute('aria-hidden','true');e.append(c);if(family)drawThumb270(c,true);else drawWallPhoto280(c);}
@@ -4845,24 +4934,37 @@ function photoViewer270(kind){
  by('photoReturn270').onclick=close;if(!family)by('photoAlbum270').onclick=()=>{close();beforeHome270('album');};
 }
 let ghostTimer270=null;
+const ghostSprite306=new Image();ghostSprite306.src='assets/flat270/shadow-306.png';
+function removeGhost305(){clearTimeout(ghostTimer270);ghostTimer270=null;const r=by('room');r?.querySelectorAll('.shadow220,.ghost-rush305,.ghost-vignette306').forEach(e=>e.remove());}
 function shadow270(){
- const r=by('room');if(!r||currentRoom!=='entrance')return;r.querySelector('.shadow220')?.remove();
+ const r=by('room');if(!r||currentRoom!=='entrance')return;removeGhost305();
  if(!S.seen.includes(lightKey())||has('ghostDone220'))return;
- const k=S.seen.filter(x=>x==='ghostStep220').length;
- const sh=document.createElement('div');sh.className='shadow220 ghost-shape270';sh.setAttribute('aria-hidden','true');
- sh.style.left=[87,69,53][Math.min(k,2)]+'%';sh.style.top=[74,85,94][Math.min(k,2)]+'%';sh.style.height=[22,38,67][Math.min(k,2)]+'%';
- sh.innerHTML='<i></i>';r.append(sh);S.seen.push('ghostStep220');
- if(k>=2){mark('ghostDone220');sh.classList.add('ghost-final270');
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)sh.animate?.([{transform:'translate(-50%,-100%) scale(.62)'},{transform:'translate(-50%,-100%) scale(1)'}],{duration:350,easing:'ease-out'});
-  clearTimeout(ghostTimer270);ghostTimer270=setTimeout(()=>{sh.remove();S.seen=S.seen.filter(x=>x!=='lightOff150:entrance');if(currentRoom==='entrance'){lights();say('……還是早點睡好了。');}save();},1150);
- }save();
+ const k=Math.min(2,S.seen.filter(x=>x==='ghostStep220').length);
+ const veil=document.createElement('div');veil.className='ghost-vignette306';veil.setAttribute('aria-hidden','true');r.append(veil);
+ const sh=document.createElement('div');sh.className='shadow220 shadow305';sh.dataset.stage=String(k+1);sh.setAttribute('aria-hidden','true');
+ sh.style.left=[80,54,36][k]+'%';sh.style.top=[74,81,86][k]+'%';sh.style.height=[34,44,51][k]+'%';
+ const sprite=document.createElement('img');sprite.src=ghostSprite306.src;sprite.alt='';sh.append(sprite);r.append(sh);
+ if(k<2){S.seen.push('ghostStep220');save();return;}
+ const run=S,room=r,canShow=()=>S===run&&currentRoom==='entrance'&&sh.isConnected&&S.seen.includes('lightOff150:entrance');
+ ghostTimer270=setTimeout(()=>{
+  if(!canShow())return;
+  sh.remove();veil.remove();
+  const rush=document.createElement('div');rush.className='ghost-rush305';rush.setAttribute('aria-hidden','true');
+  const portrait=document.createElement('img');portrait.src=ghostSprite306.src;portrait.alt='';rush.append(portrait);room.append(rush);
+  mark('ghostDone220');save();
+  ghostTimer270=setTimeout(()=>{
+   rush.remove();if(S!==run)return;
+   S.seen=S.seen.filter(x=>x!=='lightOff150:entrance');
+   if(currentRoom==='entrance'){lights();say('……我今天還是早點睡好了。');}save();
+  },1450);
+ },570);save();
 }
 const beforeHome270=homeAction;
 homeAction=function(area){
  if(area==='light150'&&ui()&&!S.finished){
   const key=lightKey(),was=S.seen.includes(key);
   if(was)S.seen=S.seen.filter(x=>x!==key);else S.seen.push(key);
-  sound('switch');lights();if(currentRoom==='entrance'){if(was)by('room').querySelector('.shadow220')?.remove();else shadow270();}
+  sound('switch');lights();if(currentRoom==='entrance'){if(was)removeGhost305();else shadow270();}
   save();return;
  }
  if((area==='familyPhoto'||area==='album')&&ui()&&!S.finished)return photoViewer270(area);
@@ -4973,7 +5075,7 @@ function balconyMoment270(){
  const r=by('room');if(rainy153()){
   if(!has('rainPop270:'+S.day)&&!has('laundry220:'+S.day)){mark('rainPop270:'+S.day);save();showDialogue('陽台｜下雨了','靠！衣服忘記收了……先把曬衣架上的衣服收進來吧。');}
  }else if(r.querySelector('.cat220')&&!r.querySelector('.cat220').hidden&&!has('catPop270:'+S.day)){
-  mark('catPop270:'+S.day);save();say('！');showDialogue('陽台｜小訪客','欸？有貓！……原來是隔壁家的。牠偶爾會跟著鄰居進來串門子，今天怎麼又跑到陽台了？');
+  mark('catPop270:'+S.day);if(!has('catSeen220:'+S.day))mark('catSeen220:'+S.day);save();say('！');showDialogue('陽台｜小訪客','欸？有貓！……原來是隔壁家的。牠偶爾會跟著鄰居進來串門子，今天怎麼又跑到陽台了？');
  }
 }
 const switch270=switchRoom;
@@ -4982,66 +5084,23 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&currentRo
 // No more overlay of the legacy hallway/wall model. Same warm fixed room art and pixel photo.
 
 // Strictly clip each rain pane to the exterior visible through its glass; no room-sized legacy overlay.
-const rainPanes280={
- studio:[
-  '9,22 10,17 11,18 11,27 10,32 9,32',
-  '18.9,8.8 27.7,8.8 27.7,29.2 20.8,29.2 20.8,26.5 18.9,26.5',
-  '30.4,5.2 44.1,5.2 44.1,31.8 29.1,31.8 29.1,9'
- ],
- bedroom:[
-  '13,22 13.6,17 14,20 13.8,29.5 12.9,29.5',
-  '22.1,8.5 30.3,8.5 30.3,29.7 22.1,29.7',
-  '33.4,5.2 38.8,5.2 38.8,29.7 31.3,29.7 31.3,8.8 33.1,8.8'
- ],
- kitchen:[
-  '20.5,20 21.1,16 21.4,22 20.5,29.6',
-  '29.1,8.3 36.3,8.3 36.3,28.1 29.1,28.1',
-  '38.6,5.4 44.6,5.4 44.6,29.7 39.6,29.7 39.6,28.8 37.5,28.8 37.5,8.5'
- ],
- living:[
-  '76.6,10.9 84.6,10.9 84.6,28.4 79.8,28.4 79.5,26.6 76.6,27.1',
-  '85.8,10.9 87.1,10.9 86.1,15 85.8,18.8',
-  '89.8,17 90.5,19.4 90.5,27.5 88.6,27.5 89.8,22'
- ],
- balcony:[
-  '0,1.5 5.7,5.2 5.7,38 0,40',
-  '95.5,5.1 100,1.8 100,40 95.5,38',
-  '0,63 5,62 10,63 15,61 31,61 33,60 73.5,60 75,62 96,62 100,64 100,82 96,87 91,92 11,92 5,86 0,82'
- ]
+const paneArt308={
+ studio:{w:1672,glass:[[[178,47],[301,47],[301,301],[150,301],[150,252],[159,204],[170,151],[176,95]],[[316,47],[465,47],[465,301],[316,301]],[[483,47],[740,47],[740,301],[483,301]]]},
+ bedroom:{w:1672,glass:[[[239,47],[352,47],[352,282],[215,282],[215,241],[220,180],[231,120]],[[368,47],[507,47],[507,282],[368,282]],[[522,47],[650,47],[650,282],[522,282]]]},
+ kitchen:{w:1671,glass:[[[361,47],[470,47],[470,281],[344,281],[344,241],[349,184],[357,121]],[[487,47],[609,47],[609,281],[487,281]],[[625,47],[746,47],[746,281],[625,281]]]},
+ living:{w:1670,glass:[[[1278,74],[1415,74],[1415,476],[1278,476]],[[1432,74],[1498,74],[1501,146],[1506,208],[1515,265],[1514,476],[1432,476]]]},
+ balcony:{w:1672,glass:[[[0,9],[98,43],[98,349],[0,373]],[[1596,43],[1672,10],[1672,374],[1596,349]]],rain:[[[0,592],[88,582],[180,592],[267,575],[518,575],[550,566],[1230,566],[1270,582],[1611,582],[1672,602],[1672,773],[1605,819],[1520,865],[180,865],[83,815],[0,773]]]}
 };
-const windowVariants294=new Map();
- function windowVariant294(room,phase){
-  const key=room+':'+phase;if(windowVariants294.has(key))return windowVariants294.get(key);
-  const promise=new Promise(resolve=>{const im=new Image();im.onload=()=>{try{
-   const c=document.createElement('canvas');c.width=836;c.height=470;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(im,0,0,c.width,c.height);const d=g.getImageData(0,0,c.width,c.height),a=d.data;
-   for(let i=0;i<a.length;i+=4){const R=a[i],G=a[i+1],B=a[i+2],lum=(R+G+B)/3,sky=B>R*1.04&&B>G*.93&&lum>132;
-    if(phase==='night'){a[i]=sky?17+lum*.14:R*.26+7;a[i+1]=sky?31+lum*.16:G*.30+9;a[i+2]=sky?65+lum*.18:B*.40+16;}
-    else{a[i]=sky?Math.min(255,lum*.88+57):R*.82+27;a[i+1]=sky?lum*.62+42:G*.69+18;a[i+2]=sky?lum*.64+38:B*.67+18;}
-   }g.putImageData(d,0,0);resolve(c.toDataURL('image/png'));
-  }catch{resolve('')}};im.onerror=()=>resolve('');im.src=pic250(room)});
-  windowVariants294.set(key,promise);return promise;
- }
- function rainScene280(r){
- const wet=rainy153(),target=currentRoom;
- let l=r.querySelector('.rain-mask280');
- if(!l||l.dataset.room!==target){
+function panePolygon308(points,w){return 'polygon('+points.map(([x,y])=>(x/w*100).toFixed(3)+'% '+(y/941*100).toFixed(3)+'%').join(',')+')';}
+// Weather animation is clipped to the same panes; the day/night scenery is fully painted in the background.
+function rainScene280(r){
+ const wet=rainy153(),target=currentRoom,art=paneArt308[target];
+ let l=r.querySelector('.rain-mask280');if(!l||l.dataset.room!==target){
   l?.remove();l=document.createElement('div');l.className='rain-mask280';l.dataset.room=target;l.setAttribute('aria-hidden','true');
-  for(const polygon of rainPanes280[target]||[]){const p=document.createElement('div');p.className='rain-pane280';p.style.clipPath='polygon('+polygon.split(' ').map(q=>q.split(',').map(n=>n+'%').join(' ')).join(',')+')';l.append(p);}
-  r.append(l);
+  for(const points of [...(art?.glass||[]),...(art?.rain||[])]){const p=document.createElement('div');p.className='rain-pane280';p.style.clipPath=panePolygon308(points,art.w);l.append(p);}r.append(l);
  }
  l.hidden=!wet||!l.childElementCount;
- let time=r.querySelector('.time-mask293');if(!time||time.dataset.room!==target){
-  time?.remove();time=document.createElement('div');time.className='time-mask293';time.dataset.room=target;time.setAttribute('aria-hidden','true');
-  const timePolygons=target==='living'?[
-   '76.55,10.9 84.72,10.9 84.72,50.55 77.1,50.55 77.1,46 77.45,38 76.55,30',
-   '85.75,10.9 89.65,10.9 90.15,20 91.03,28.6 90.72,32.0 90.65,50.55 85.75,50.55'
-  ]:(rainPanes280[target]||[]);
-  for(const polygon of timePolygons){if(target==='balcony'&&polygon.startsWith('0,63'))continue;const pane=document.createElement('div');pane.className='time-pane293';pane.style.clipPath='polygon('+polygon.split(' ').map(q=>q.split(',').map(n=>n+'%').join(' ')).join(',')+')';time.append(pane);}
-  r.append(time);
- }time.dataset.phase=phase111();const phase=time.dataset.phase,key=target+':'+phase;
- if(time.dataset.variant294!==key){time.dataset.variant294=key;time.querySelectorAll('.time-pane293').forEach(p=>p.style.backgroundImage='');
-  if((phase==='evening'||phase==='night')&&time.childElementCount)windowVariant294(target,phase).then(src=>{if(src&&time.isConnected&&time.dataset.variant294===key)time.querySelectorAll('.time-pane293').forEach(p=>{p.style.backgroundImage='url("'+src+'")';p.style.backgroundSize='100% 100%';});});
- }
+ r.querySelector('.time-mask293')?.remove();
 }
 // The source scene is a single raster. Contours are traced in its native image coordinates, not hitbox rectangles.
 const outlinePaths280={
@@ -5123,10 +5182,27 @@ const outlinePaths280={
  }
 };
 let lastOutline280='';
+function updateDoorLabel305(r){
+ let label=r.querySelector('.door-label305');
+ if(!label){label=document.createElement('span');label.className='door-label305';label.setAttribute('aria-hidden','true');label.hidden=true;r.append(label);}
+ if(transitioning||S.finished||document.body.classList.contains('dialog-open')||r.querySelector('.ghost-rush305')){label.hidden=true;return;}
+ const doors=[...r.querySelectorAll('[data-door],[data-home="entrance"],[data-home="bath230"]')].filter(e=>!e.hidden&&isExit305(e)&&doorProximity305(e,S.x,S.y,10.5));
+ const e=doors.sort((a,b)=>objectDistance(a,S.x,S.y)-objectDistance(b,S.x,S.y))[0];
+ if(!e){label.hidden=true;return;}
+ const name=e.dataset.label||e.getAttribute('aria-label')||'出入口';
+ // Button labels were clipped by the room edge or covered by the player. Clamp in room coordinates.
+ if(label.textContent!==name)label.textContent=name;
+ label.hidden=false;
+ const margin=Math.min(49,100*(label.offsetWidth/2+5)/Math.max(1,r.clientWidth));
+ const q=interactionBounds(e),x=parseFloat(e.style.left),y=parseFloat(e.style.top);
+ label.style.left=Math.max(margin,Math.min(100-margin,Number.isFinite(x)?x:q.x))+'%';
+ label.style.top=Math.max(10,Math.min(96,Number.isFinite(y)?y:q.y))+'%';
+}
 const baseHints280=updateObjectHints114;
 updateObjectHints114=function(busy=false){
  baseHints280(busy);
  const r=by('room');if(!r||!r.classList.contains('flat-room250'))return;
+ updateDoorLabel305(r);
  const active=r.querySelector('[data-active-hint="yes"]'),key=active?objectKey(active):'',kind=active?.dataset.flatKind||'';
  const paths=outlinePaths280[currentRoom]||{},shape=paths[key+':'+kind]||paths[key];
  let c=r.querySelector('.object-outline280');
@@ -5169,14 +5245,34 @@ const advance293=nextDay;nextDay=function(){if(!ui()||S.finished)return;if(!canS
 by('next').onclick=nextDay;
 
 // QA repair: stable completion receipts, consistent action gating and contextual dialogue artwork.
-const roomCache303=new Map();
-function preloadRoom297(area){
- const url=pic250(area);if(roomCache303.has(url))return roomCache303.get(url);const pending=new Promise((resolve,reject)=>{
-  const im=new Image();let settled=false;const done=ok=>{if(settled)return;settled=true;clearTimeout(timeout);ok?resolve(im):reject(new Error('room image unavailable'));};
-  const timeout=setTimeout(()=>done(false),8000);im.onload=()=>{if(im.decode)im.decode().then(()=>done(true),()=>done(im.naturalWidth>0));else done(true);};im.onerror=()=>done(false);im.src=url;if(im.complete&&im.naturalWidth)im.onload();
- });roomCache303.set(url,pending);pending.catch(()=>roomCache303.delete(url));return pending;
+// Complete RGB artwork, not filtered or patched source pixels.
+function lightingArt309(area,override){
+ const off=area!=='balcony'&&(override===undefined?S.seen.includes('lightOff150:'+area):override);
+ const phase=phase111(),night=phase==='evening'||phase==='night',wet=rainy153();
+ const base=area==='entrance'?'entry':area;
+ if(area==='hall')return {url:pic250(area),tone:off?'hall-off':'day',painted:false};
+ let variant='day';
+ if(area==='balcony'){if(night)variant='night-on';else if(wet)variant='cloud-off';}
+ else if(area==='bathroom')variant=off?'night-off':'night-on';
+ else if(area==='entrance')variant=night||off?(off?'night-off':'night-on'):'day';
+ else if(night)variant=off?'night-off':'night-on';
+ else if(wet||off)variant=off?'cloud-off':'cloud-on';
+ const tone=area==='balcony'&&night?'night-out':variant;
+ return {url:variant==='day'?pic250(area):'assets/lighting309/'+base+'-'+variant+'.webp',tone,painted:variant!=='day'};
 }
-for(const room of Object.keys(rooms250))preloadRoom297(room).catch(()=>{});
+const roomCache303=new Map();
+function preloadRoom297(area,override){
+ const url=lightingArt309(area,override).url;
+ if(roomCache303.has(url)){const value=roomCache303.get(url);roomCache303.delete(url);roomCache303.set(url,value);return value;}
+ const pending=new Promise((resolve,reject)=>{
+  const im=new Image();let settled=false;const done=ok=>{if(settled)return;settled=true;clearTimeout(timeout);ok?resolve(im):reject(new Error('room image unavailable'));};
+  const timeout=setTimeout(()=>done(false),12000);im.onload=()=>{if(im.decode)im.decode().then(()=>done(true),()=>done(im.naturalWidth>0));else done(true);};im.onerror=()=>done(false);im.src=url;if(im.complete&&im.naturalWidth)im.onload();
+ });
+ roomCache303.set(url,pending);pending.catch(()=>{if(roomCache303.get(url)===pending)roomCache303.delete(url);});
+ // Bound decoded image retention on mobile, while the browser HTTP cache still retains compressed assets.
+ while(roomCache303.size>12)roomCache303.delete(roomCache303.keys().next().value);
+ return pending;
+}
 function registerCompletion297(id){
  if(![...END_IDS293,'TRUE'].includes(id))return;
  const receipt='endReceipt297:'+id;if(!S.seen.includes(receipt))S.seen.push(receipt);
@@ -5212,10 +5308,29 @@ render=function(){
  illumin297();return result;
 };
 const restButton297=document.createElement('button');restButton297.id='shortRest297';restButton297.type='button';restButton297.textContent='短暫休息';
-restButton297.onclick=()=>{if(!ui()||S.finished||S.seen.includes('shortRest297:'+S.day)||S.energy>=100)return;S.seen.push('shortRest297:'+S.day);const before=S.energy;ch('energy',15);save();render();showDialogue('休息一會兒','你暫時離開工作，精神 +'+(S.energy-before)+'。不消耗今日體力。');};
+restButton297.onclick=()=>{if(!ui()||S.finished||S.seen.includes('shortRest297:'+S.day)||S.energy>=100)return;S.seen.push('shortRest297:'+S.day);const before=S.energy;ch('energy',15);recordChoice('短暫休息','休息片刻');save();render();showDialogue('休息一會兒','你暫時離開工作，精神 +'+(S.energy-before)+'。不消耗今日體力。');};
 by('next')?.parentElement?.insertBefore(restButton297,by('next'));
-// Use the current room's baked image and a separate ambient layer; keep the foreground sprite and switch readable.
-function illumin297(){const r=by('room');if(!r)return;let shade=r.querySelector('.ambient297');if(!shade){shade=document.createElement('i');shade.className='ambient297';shade.setAttribute('aria-hidden','true');r.append(shade);}shade.dataset.phase=phase111();shade.dataset.outside=String(currentRoom==='balcony');shade.dataset.off=String(currentRoom!=='balcony'&&S.seen.includes(lightKey()));}
+// Commit the entire decoded image at once. No daylight overlay can survive into a night scene.
+function illumin297(){
+ const r=by('room');if(!r||!rooms250[currentRoom])return;
+ const area=currentRoom,off=area!=='balcony'&&S.seen.includes(lightKey()),phase=phase111();
+ let shade=r.querySelector('.ambient297');if(!shade){shade=document.createElement('i');shade.className='ambient297';shade.setAttribute('aria-hidden','true');r.append(shade);}
+ shade.dataset.phase=phase;shade.dataset.outside=String(area==='balcony');shade.dataset.off=String(off);
+ const art=lightingArt309(area),key=area+'|'+art.url+'|'+art.tone;
+ if(r.dataset.lightingRequest309===key)return;
+ r.dataset.lightingRequest309=key;
+ const apply=()=>{
+  if(currentRoom!==area||r.dataset.lightingRequest309!==key)return;
+  r.style.setProperty('--room-art309','url("'+art.url+'")');
+  r.dataset.lightArt309=area;
+  r.dataset.paint309=art.painted?'yes':'no';r.dataset.tone309=art.tone;
+ };
+ preloadRoom297(area).then(apply).catch(()=>{
+  if(currentRoom===area&&r.dataset.lightingRequest309===key){delete r.dataset.lightingRequest309;log('場景光影載入失敗，請稍候再試。');}
+ });
+ // Warm the opposite switch state without re-decoding it on every movement or render.
+ if(area!=='balcony')preloadRoom297(area,!off).catch(()=>{});
+}
 const oldScene297=scene250;scene250=function(){oldScene297();illumin297();};
 function image297(src,label,extra=''){return src?'<img class="context297 '+extra+'" alt="'+esc195(label)+'" src="'+src+'">':'';}
 function prop297(key,label){return image297(HOUSEART10[key]||refinedArt[key],label);}
@@ -5283,7 +5398,7 @@ objectArt=function(t='',txt=''){
  if(/^夜晚｜困在修改裡/.test(t))return image297(oldDraft114,'修改中的草稿');
  if(/^夜晚｜換一條路/.test(t))return sceneCrop297('bedroom','窗邊的夜色',25,25,50,50);
  if(/^夜晚｜留給未來/.test(t))return image297(oldDraft114,'這些年留下的作品');
- if(/^休息一會兒/.test(t))return cropObject297('bedroom','bed','床鋪');
+ if(/^休息一會兒|^短暫休息/.test(t))return sceneCrop297(currentRoom,roomNames[currentRoom]+'的休息片刻');
  if(/^(客廳｜坐上沙發|客廳｜沙發|沙發)/.test(t))return cropObject297('living','home:living','客廳沙發');
  if(/^客廳的矮桌$/.test(t))return cropObject297('living','home:life153_magazine','客廳茶几');
  if(/^電視/.test(t))return cropObject297('living','home:tv','客廳電視');
@@ -5334,7 +5449,7 @@ window.onMemory300=name=>notice('找到隱藏回憶',name+'｜'+memoryCount300()
 const memoryInteract300=interact;
 interact=function(obj){if(ui()&&!S.finished&&arrivalDispatch&&currentRoom==='studio'){const names={window:'窗外的世界',shelf:'前輩的筆記',plant:'窗台小盆栽'};if(names[obj])collectMemory300(names[obj]);}return memoryInteract300(obj);};
 const beforeCollection300=collection;
-collection=function(){beforeCollection300();const modal=by('modal'),actions=modal?.querySelector('.actions');if(!actions)return;const block=document.createElement('section');block.className='passport300';block.innerHTML='<h3>隱藏回憶 '+memoryCount300()+' / 3</h3>'+MEMORY_CLUES300.map(c=>'<p>'+(S.clues.includes(c.name)?'✓ 已找到：':'○ 未找到：')+c.name+'（'+c.where+'）</p>').join('')+'<p>回憶與一般結局跨周目保留。隱藏結局需完成主線、八個一般結局及全部三段回憶。</p><details><summary>結局條件（劇透）</summary><p>由上往下判定，最先符合的結局優先。以下是程式實際使用的條件。</p>'+END_RULES300.map(r=>'<p><b>'+r.id+'</b>｜'+r.description+'</p>').join('')+'<p>個人畫風：'+(S.style?'已建立':'未建立')+'。記錄創作過程、至少發布一篇 Pixter 作品且自我認同至少 28；也可透過累積三次完整驗收的手繪／輔助委託（畫技至少 35）建立畫風。</p></details>';(modal.querySelector('.grid')||actions).before(block);};
+collection=function(){beforeCollection300();const modal=by('modal'),actions=modal?.querySelector('.actions');if(!actions)return;const block=document.createElement('section');block.className='passport300';block.innerHTML='<h3>隱藏回憶 '+memoryCount300()+' / 3</h3>'+MEMORY_CLUES300.map(c=>'<p>'+(S.clues.includes(c.name)?'✓ 已找到：':'○ 未找到：')+c.name+'（'+c.where+'）</p>').join('')+'<p>回憶與一般結局跨周目保留。隱藏結局需完成主線、八個一般結局及全部三段回憶。</p><details><summary>結局條件（劇透）</summary><p>由上往下判定，最先符合的結局優先。以下是程式實際使用的條件。</p>'+END_RULES300.map(r=>'<p><b>'+r.id+'</b>｜'+r.description+'</p>').join('')+'<p>個人畫風：'+(S.style?'已建立':'未建立')+'。記錄創作過程、至少發布一篇 Pixter 作品且自我認同至少 28；也可透過累積三次完整驗收的手繪／輔助委託（畫技至少 35）建立畫風。</p><p><b>本周目進度</b>｜創作過程：'+(has('process')?'已記錄':'尚未記錄')+'｜已發表 '+postCount()+' 篇｜自我認同 '+S.identity+'/28｜畫技 '+S.skill+'/60｜名聲 '+S.fame+'/40。<br>手繪／輔助委託完整驗收 '+archive190().filter(x=>x.grade==='good'&&['hand','guided'].includes(x.source)).length+'/3（建立畫風的另一條路）。</p><p>流量 '+S.viral+'/12（E6）・名聲 '+S.fame+'/25；粉絲數不計入流量門檻。</p></details>';(modal.querySelector('.grid')||actions).before(block);};
 by('collection').onclick=()=>collection();
 const prePix300=pixter121;
 pixter121=function(tab='all',message=''){prePix300(tab,message);const stat=by('modal').querySelector('.social-status121');if(stat)stat.textContent+='｜'+clockText111()+'・'+({morning:'早上',afternoon:'下午',evening:'傍晚',night:'晚上'}[phase111()])+'｜流量 '+S.viral+'（與粉絲不同：投稿 +1、熱門 +2）';};
@@ -5348,7 +5463,7 @@ window.refreshCommissionGoal300=()=>{const j=job190();if(completed(S.day)&&j)by(
 nextDay=function(){if(!ui()||S.finished)return;const j=job190();if(completed(S.day)&&j&&j.due<=S.day&&!S.seen.includes('deadlineConsent300:'+S.day)){showDialogue('截稿提醒','「'+COMM190[j.id].name+'」今天到期。若直接結束今天，會留下拖稿紀錄並結算訂金。','<button id="deadlineReturn300">回到工作台</button><button id="deadlineSkip300">仍結束今天（逾期）</button>');by('deadlineReturn300').onclick=()=>{close();projectBoard190();};by('deadlineSkip300').onclick=()=>{S.seen.push('deadlineConsent300:'+S.day);save();close();oldNext300();};return;}return oldNext300();};
 by('next').onclick=()=>nextDay();
 const build300=document.createElement('button');build300.textContent='更新與玩法說明';build300.onclick=()=>{show('試玩修正版・12/27','<p>流量與粉絲是不同的數值。主要流量來源：Pixter 投稿、改稿漫畫、馬克杯貓臉、曬衣架漫畫。</p><p>每天可短暫休息一次，不消耗體力。精神低會影響練習成效，耗盡時須休息才能進行正式創作；探索仍可進行。</p><p>年份是故事中的時間跳躍，每幕代表一段生涯，不是連續十二天。階段目標是建議，不會阻止時間推進。</p><p>收藏簿內可查看所有回憶及實際結局條件。遊戲進度及收藏沿用原本的存檔。</p>','<button id="buildClose300">返回</button>');by('buildClose300').onclick=close;};section181.設定.append(build300);
-const restore250=savedRun&&rooms250[savedRun.room]?savedRun.room:null;
+const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
 [S.x,S.y]=[5,7].includes(savedRun?.layout230)&&restore250?[Number(savedRun.x),Number(savedRun.y)]:rooms250[currentRoom].spawn.slice();
 S.path=[];S.target=null;S.interactTarget=null;

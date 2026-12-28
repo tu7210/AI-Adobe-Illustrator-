@@ -1,9 +1,9 @@
 {
-  "site_version": 19,
-  "source_commit": "547a6d4c3f6e32e789d37fa6983bb18224f36f12",
-  "source_published_at": "2026-12-27T16:11:09.425475Z",
+  "site_version": 24,
+  "source_commit": "eecba04dba7a999aa06593bd732fe713e52d9db8",
+  "source_published_at": "2026-12-28T02:12:05.783923Z",
   "game_entry": "play/index.html",
-  "files": 215,
+  "files": 240,
   "validation": {
     "javascript_syntax": "passed",
     "static_assets": "verified",
