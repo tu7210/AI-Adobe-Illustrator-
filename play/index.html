@@ -4001,7 +4001,7 @@ function scale215(p,n){const m=paintSize195(p);return Array.from({length:n*n},(_
 function difference215(a,b){if(!a||!b)return 0;const n=paintSize195(b),x=scale215(a,n);return [...b].reduce((acc,c,i)=>acc+(c!==x[i]),0)/(n*n);}
 const MOTIF_GRID294=22;
 let motifLibrary294=null,motifMemo294=new Map();
-function motifSignature294(p,structural=false){
+function motifSignature294(p,structural=false,allowSeparated=false){
  const n=Math.sqrt(p.length),M=MOTIF_GRID294;
  if(!Number.isInteger(n)||n<8)return null;
  const a=[...p].map(x=>parseInt(x,36)||0);
@@ -4018,7 +4018,7 @@ function motifSignature294(p,structural=false){
  if(count<Math.max(9,n*n*.017)||r-l<4||b-t<4)return null;
  const seen=new Uint8Array(a.length);let largest=0;
  for(let i=0;i<a.length;i++){if(!a[i]||seen[i])continue;const q=[i];seen[i]=1;let size=0;while(q.length){const k=q.pop();size++;const x=k%n,y=Math.floor(k/n);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=x+dx,ny=y+dy,j=ny*n+nx;if(nx>=0&&nx<n&&ny>=0&&ny<n&&a[j]&&!seen[j]){seen[j]=1;q.push(j)}}}largest=Math.max(largest,size);}
- if(largest<count*.52)return null;
+ if(!allowSeparated&&largest<count*.52)return null;
  const w=r-l+1,h=b-t+1,grid=new Uint8Array(M*M),edge=new Uint8Array(M*M),ink=new Uint8Array(M*M);
  for(let j=0;j<M;j++)for(let i=0;i<M;i++){
   let x=l+Math.min(w-1,Math.floor((i+.5)*w/M)),y=t+Math.min(h-1,Math.floor((j+.5)*h/M)),v=a[y*n+x],k=j*M+i;
@@ -4299,7 +4299,7 @@ function mugConflict314(sig){
  }
  return false;
 }
-function bookStructure30(sig){
+function bookStructure30(sig,allowThick=false){
  const q={kind:null,near:false,fold:false,leftPage:false,rightPage:false,spine:false,pageEdge:false,layers:0,roof:false,outline:false,mug:false,ears:false};
  if(!sig?.bookRaw||sig.aspect<.40||sig.aspect>4.5)return q;
  const {w,h,a}=sig.bookRaw,at=(x,y)=>x<0||y<0||x>=w||y>=h?0:a[y*w+x];
@@ -4330,6 +4330,12 @@ function bookStructure30(sig){
  q.outline=outerLeft.v>=.42&&outerRight.v>=.42&&wideRows>=Math.max(2,(Y(.82)-Y(.22)+1)*.70);
  const fold=findV(.35,.65);
  q.fold=fold.v>=.64&&V(fold.x,Y(.12),Y(.43))>=.46&&V(fold.x,Y(.55),Y(.90))>=.46;
+ if(allowThick&&!q.fold&&q.outline&&sig.aspect>=.85){
+  const band=(x,from,to)=>{let n=0;for(let y=from;y<=to;y++)if([x-1,x,x+1].some(z=>hv(z,y,'v')))n++;return n/Math.max(1,to-from+1);};
+  for(let x=X(.40);x<=X(.60);x++){
+   const v=band(x,Y(.14),Y(.86));if(v>=.78&&band(x,Y(.12),Y(.43))>=.66&&band(x,Y(.55),Y(.90))>=.66){fold.x=x;fold.v=v;q.fold=true;break;}
+  }
+ }
  const lp=[],rp=[];
  const gap=Math.max(1,Math.floor(w*.06)),marg=Math.max(1,Math.floor(w*.10));
  for(let y=Y(.23);y<=Y(.76);y++){
@@ -4432,10 +4438,135 @@ function plantFeedback31(vision){
  if(vision.plantShape)return '看見可能的盆身，但仍未確認完整盆栽；請讓盆口、盆壁、盆底與上方的莖葉更清楚。';
  return '尚未確認完整花盆。請在莖的下方畫出具有寬度的盆口、相連的左右盆壁及盆底。只有花瓣、莖和葉片而沒有花盆的花，不算盆栽。';
 }
+function catStructure32(sig){
+ const q={ears:false,head:false,eyes:false,kind:null};
+ if(!sig?.bookRaw)return q;
+ const {w,h,a}=sig.bookRaw;if(w<7||h<6)return q;
+ // Fill enclosed face/body interiors without filling open zig-zag strokes.
+ const outside=new Uint8Array(w*h),queue=[];
+ const push=(x,y)=>{if(x<0||x>=w||y<0||y>=h)return;const i=y*w+x;if(!a[i]&&!outside[i]){outside[i]=1;queue.push(i);}};
+ for(let x=0;x<w;x++){push(x,0);push(x,h-1);}for(let y=0;y<h;y++){push(0,y);push(w-1,y);}
+ for(let i=0;i<queue.length;i++){const k=queue[i],x=k%w,y=Math.floor(k/w);push(x-1,y);push(x+1,y);push(x,y-1);push(x,y+1);}
+ const solid=(x,y)=>x>=0&&x<w&&y>=0&&y<h&&!outside[y*w+x];
+ // Color-connected islands provide actual facial-feature evidence; the external
+ // head outline and a continuous scribble cannot count as two independent eyes.
+ const seen=new Uint8Array(w*h),islands=[];
+ for(let k=0;k<a.length;k++){
+  if(!a[k]||seen[k])continue;
+  const col=a[k],todo=[k];seen[k]=1;let l=w,r=-1,t=h,b=-1,n=0;
+  for(let i=0;i<todo.length;i++){const j=todo[i],x=j%w,y=Math.floor(j/w);l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);n++;
+   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const X=x+dx,Y=y+dy;if(X<0||X>=w||Y<0||Y>=h)continue;const z=Y*w+X;if(!seen[z]&&a[z]===col){seen[z]=1;todo.push(z);}}
+  }
+  islands.push({l,r,t,b,n,col,x:(l+r)/2,y:(t+b)/2});
+ }
+ const rows=[];
+ for(let y=0;y<h;y++){
+  let start=-1,best=null;
+  for(let x=0;x<=w;x++){if(solid(x,y)){if(start<0)start=x;}else if(start>=0){const span={l:start,r:x-1,n:x-start};if(!best||span.n>best.n)best=span;start=-1;}}
+  rows.push(best||{l:0,r:-1,n:0});
+ }
+ const med=xs=>xs.slice().sort((x,y)=>x-y)[Math.floor(xs.length/2)];
+ // Candidate cheek rows are taken independently of the whole drawing's size.
+ // This supports both a head-only drawing and a seated/full-body cat.
+ for(let y=2;y<Math.min(h-1,Math.ceil(h*.86));y++){
+  const row=rows[y];if(row.n<Math.max(6,w*.32))continue;
+  const l=row.l,r=row.r,W=row.n,c=(l+r)/2;
+  const top=Array.from({length:W},(_,i)=>{for(let j=0;j<=y;j++)if(a[j*w+l+i])return j;return h;});
+  const region=(f,g)=>top.slice(Math.floor(W*f),Math.max(Math.floor(W*f)+1,Math.ceil(W*g)));
+  const le=Math.min(...region(0,.34)),re=Math.min(...region(.66,1)),mid=med(region(.38,.62)),tip=Math.min(le,re);
+  const H=y-tip+1;
+  if(H<5||H<W*.30||H>W*1.30||mid===h)continue;
+  const rise=Math.max(1,H*.12,W*.075);
+  if(mid-Math.max(le,re)<rise||Math.abs(le-re)>Math.max(3,H*.40))continue;
+  // Each ear must have shoulders that actually connect to the broad face, not just an isolated dot.
+  const leftEar=region(0,.34),rightEar=region(.66,1);
+  if(leftEar.filter(z=>z<mid).length<Math.max(1,Math.floor(W*.10))||rightEar.filter(z=>z<mid).length<Math.max(1,Math.floor(W*.10)))continue;
+  q.ears=true;
+  const facialStart=Math.max(mid,Math.round(tip+H*.34));
+  if(y-facialStart<Math.max(2,Math.floor(W*.14)))continue;
+  let broad=0,area=0;
+  for(let j=facialStart;j<=y;j++){
+   let n=0;for(let x=l;x<=r;x++)if(solid(x,j))n++;
+   if(n>=W*.68)broad++;area+=n;
+  }
+  if(broad<Math.max(2,(y-facialStart+1)*.70)||area<W*(y-facialStart+1)*.70)continue;
+  // Check a chin or continuation into a narrower neck. A box with zig-zags along its top is not sufficient.
+  let chin=false;for(let j=y+1;j<=Math.min(h,y+Math.max(3,Math.ceil(W*.42)));j++){
+   const R=rows[j]||{n:0,l:0,r:-1};
+   if(R.n<=W*.84&&(R.n===0||Math.abs((R.l+R.r)/2-c)<=W*.31)){chin=true;break;}
+  }
+  if(!chin)continue;
+  q.head=true;
+  const faceFeatures=islands.filter(f=>f.l>=l+W*.10&&f.r<=r-W*.10&&f.t>=facialStart-1&&f.b<=y+1&&f.r-f.l+1<=W*.29&&f.b-f.t+1<=Math.max(3,H*.48)&&f.n<=W*H*.15);
+  const left=faceFeatures.filter(f=>f.x<=c-W*.075),right=faceFeatures.filter(f=>f.x>=c+W*.075);
+  const eyes=left.some(L=>right.some(R=>L.col===R.col&&Math.abs(L.y-R.y)<=Math.max(1,H*.15)&&R.x-L.x>=W*.21&&R.x-L.x<=W*.75&&Math.max(L.n,R.n)<=Math.max(4,Math.min(L.n,R.n)*4)));
+  let eyePair=eyes;
+  if(!eyePair){
+   const pix=(x,y)=>a[y*w+x]||0;
+   for(let yy=facialStart;yy<=y;yy++)for(let xl=Math.ceil(l+W*.14);xl<=Math.floor(c-W*.11);xl++)for(let xr=Math.ceil(c+W*.11);xr<=Math.floor(r-W*.14);xr++){
+    const L=pix(xl,yy),R=pix(xr,yy);
+    if(!L||L!==R||xr-xl<W*.22||xr-xl>W*.74)continue;
+    const midColor=pix(Math.round(c),yy);if(!midColor||L===midColor)continue;
+    const differs=(x)=>[pix(x,yy-1),pix(x,yy+1),pix(x-1,yy),pix(x+1,yy)].some(z=>z!==L);
+    if(differs(xl)&&differs(xr)){eyePair=true;break;}
+   }
+  }
+  if(!eyePair)continue;
+  q.eyes=eyes;q.weakEyes=!eyes;q.kind=y<h*.66?'body':'face';return q;
+ }
+ return q;
+}
+
+function spacedBooks32(p){
+ // A stack can have a small blank gap between independently drawn volumes.
+ // Do not relax the general connected-component requirement for other subjects.
+ const s=motifSignature294(p,true,true);
+ if(!s?.bookRaw)return false;
+ const {w,h,a}=s.bookRaw;if(w<8||h<8)return false;
+ const at=(x,y)=>x>=0&&x<w&&y>=0&&y<h?a[y*w+x]:0;
+ const rows=Array.from({length:h},(_,y)=>{let l=w,r=-1,n=0;for(let x=0;x<w;x++)if(at(x,y)){l=Math.min(l,x);r=x;n++;}return{l,r,n,width:r-l+1};});
+ const groups=[];let start=-1;
+ for(let y=0;y<=h;y++){if(y<h&&rows[y].n){if(start<0)start=y;}else if(start>=0){groups.push({t:start,b:y-1});start=-1;}}
+ if(groups.length<2||groups.length>4)return false;
+ const volumes=[];
+ for(const {t,b} of groups){
+  const H=b-t+1,l=Math.min(...rows.slice(t,b+1).map(r=>r.l)),r=Math.max(...rows.slice(t,b+1).map(r=>r.r)),W=r-l+1;
+  if(H<3||W<w*.58||W/H<1.35||H>h*.49) return false;
+  const line=y=>{let n=0,run=0,max=0;for(let x=l;x<=r;x++){const col=at(x,y);if(col&&(at(x,y-1)!==col||at(x,y+1)!==col)){n++;max=Math.max(max,++run)}else run=0;}return Math.max(n/W*.87,max/W);};
+  if(Math.max(line(t),line(t+1))<.62||Math.max(line(b),line(b-1))<.62)return false;
+  let sides=0,inside=0,page=false;
+  for(let y=t+1;y<b;y++){
+   const R=rows[y],tol=Math.max(1,W*.12);
+   if(R.width>=W*.75&&R.l<=l+tol&&R.r>=r-tol)sides++;
+   if(y>=t+2&&y<=b-2&&line(y)>=.55)page=true;
+   if(R.n>=W*.55&&R.n<=W*.94)inside++;
+  }
+  if(sides<Math.max(1,(H-2)*.75))return false;
+  // An actual page mark or a filled volume with nonuniform page/cover colors.
+  const colors=new Set();for(let y=t+1;y<b;y++)for(let x=l+1;x<r;x++)if(at(x,y))colors.add(at(x,y));
+  page ||= colors.size>=2;
+  volumes.push({l,r,t,b,W,page});
+ }
+ if(volumes.filter(v=>v.page).length<Math.max(1,volumes.length-1))return false;
+ for(let i=1;i<volumes.length;i++){const A=volumes[i-1],B=volumes[i],gap=B.t-A.b-1,overlap=Math.min(A.r,B.r)-Math.max(A.l,B.l)+1;
+  if(gap>Math.max(2,Math.ceil(h*.16))||overlap<Math.min(A.W,B.W)*.75)return false;
+ }
+ return true;
+}
+
+function catFeedback32(v){
+ if(v.name==='cat')return v.catShape?.eyes?'已確認成對耳形、連續頭部輪廓及兩側眼睛。貓臉或全身貓都可以。':'題材已確認為貓咪；可用貓臉或全身造型呈現。';
+ return '尚未確認完整的貓咪特徵。請畫出相連的頭部輪廓和兩側耳朵，再補上清楚的眼睛；全身貓也可以。交叉線、鋸齒或孤立尖角不算貓。';
+}
 function recognise311(p){
  if(motifMemo311.has(p))return motifMemo311.get(p);
  const sig=motifSignature294(p,true),core=motifCore311(p),coreSig=core!==p?motifSignature294(core,true):null;
- let result={name:null,confidence:0,margin:0,guess:null};
+ let result={name:null,confidence:0,margin:0,guess:null,catConflict:true};
+ // Separate volumes use their own evidence; other subjects retain connectivity gates.
+ if(spacedBooks32(p)){
+  result={name:'book',confidence:.86,margin:0,guess:'book',catConflict:true,plantConflict:true,bookNear:true,bookStructure:{kind:'stack',layers:2,near:true}};
+  if(motifMemo311.size>=64)motifMemo311.clear();motifMemo311.set(p,result);return result;
+ }
  if(sig){
   const scores=Object.entries(motifBankBuild311()).map(([k,list])=>{
    let best=0;for(const t of list){best=Math.max(best,compareMotif294(sig,t));if(coreSig)best=Math.max(best,compareMotif294(coreSig,t)-.007);}
@@ -4455,7 +4586,10 @@ function recognise311(p){
   const plainRect=boundary>.88&&interior<7;
   const otherOK=best[0]!=='other'||best[1]>=.965||margin>=.028;
   const score=Object.fromEntries(scores);
-  const bookStructure=bookStructure30(sig);
+  const bookStructure=bookStructure30(sig,best[0]==='book'&&score.book>=.88&&margin>=.010);
+  const rawCat=catStructure32(sig),coreCat=coreSig?catStructure32(coreSig):null;
+  const catRank=q=>q?(q.kind?(q.eyes?4:3):q.head?2:q.ears?1:0):-1;
+  const catShape=catRank(rawCat)>=catRank(coreCat)?rawCat:coreCat;
   // Structure outweighs an ambiguous template match, but never accepts a drawn pot with no leaves.
   const formerPlantCertain=plantPoolShape&&score.plant>=.82&&score.plant>=best[1]-.040&&!(hasEars&&score.cat>score.plant+.015);
   const plantCertain=formerPlantCertain&&plantShape;
@@ -4469,8 +4603,19 @@ function recognise311(p){
   const bookCertain=(!!bookStructure.kind||knownBook)&&!bookBlocked&&score.book>=.79&&score.book>=best[1]-(strongOpen?.10:.084);
   if(name==='book'&&bookBlocked)name='other';
   if(bookCertain)name='book';
-  const bookNear=!bookBlocked&&!plainRect&&bookStructure.near&&score.book>=.80&&score.book>=best[1]-.06;
-  result={name,confidence:best[1],margin,guess:best[0],scores:score,rawPot,plantShape,mugShape:mug,plantConflict:!plantShape||(hasEars&&score.cat>score.plant+.015),bookStructure,bookBlocked,bookNear,bookConflict:bookBlocked||(!bookCertain&&!bookNear&&best[0]!=='book')};
+  // A template match alone never receives full or partial cat credit. A high
+  // confidence silhouette may tolerate a thick pen merging the eye marks.
+  const catBest=best[0]==='cat',catGap=best[1]-score.cat;
+  const catCertain=(catBest&&((catShape.kind&&score.cat>=(catShape.eyes?.745:.89))||(catShape.head&&score.cat>=.86)||(catShape.ears&&score.cat>=.985&&margin>=.012)))||
+   (name!=='plant'&&catShape.kind&&score.cat>=.92&&catGap<=.035&&(score.book<.975||catGap<=.012))||
+   (name!=='plant'&&name!=='book'&&catShape.head&&score.cat>=.91&&catGap<=.012)||
+   (name!=='plant'&&name!=='book'&&!plantShape&&catShape.eyes&&score.cat>=.75&&catGap<=.015&&score.cat-score.book>=.025);
+  if(name==='cat'&&!catCertain)name=null;
+  const uncertainCat=catShape.head&&score.cat>=.86&&catGap<=.045&&score.book<.96;
+  if(catCertain&&!plainRect)name='cat';
+  else if(name==='book'&&uncertainCat&&!bookStructure.kind)name=null;
+  const bookNear=!catCertain&&!uncertainCat&&!bookBlocked&&!plainRect&&bookStructure.near&&score.book>=.80&&score.book>=best[1]-.06;
+  result={name,confidence:best[1],margin,guess:best[0],scores:score,catShape,catConflict:!catCertain,rawPot,plantShape,mugShape:mug,plantConflict:!plantShape||(hasEars&&score.cat>score.plant+.015),bookStructure,bookBlocked,bookNear,bookConflict:bookBlocked||(!bookCertain&&!bookNear&&best[0]!=='book')};
  }
  if(motifMemo311.size>=64)motifMemo311.clear();motifMemo311.set(p,result);return result;
 }
@@ -4478,7 +4623,7 @@ function recognise311(p){
 function recogniseMotif294(p){return recognise311(p);}
 function assess215(v,t){
  const a=artAudit215(v.pixels),vision=recogniseMotif294(v.pixels);
- const plausible=vision.name===t.motif||(t.motif==='book'&&vision.bookNear)||(!vision.name&&t.motif!=='book'&&!(t.motif==='plant'&&vision.plantConflict)&&vision.scores?.[t.motif]>=.84&&vision.confidence-vision.scores[t.motif]<=.06);
+ const plausible=vision.name===t.motif||(t.motif==='book'&&vision.bookNear)||(!vision.name&&t.motif!=='book'&&t.motif!=='cat'&&!(t.motif==='plant'&&vision.plantConflict)&&vision.scores?.[t.motif]>=.84&&vision.confidence-vision.scores[t.motif]<=.06);
  const layout=a.layout===t.layout&&(t.layout==='left'?a.high<=a.count*.22:t.layout==='right'?a.low<=a.count*.22:true);
  return {a,vision,plausible,checks:{motif:vision.name===t.motif,palette:paletteMatch300(a,t.palette),layout:a.count>0&&layout,legible:a.coverage>=.025&&a.coverage<=.88&&a.colors>=2}};
 }
@@ -4520,7 +4665,7 @@ function studioCanvas215(canvas,pixels,setPixels,changed,getMeta=()=>null,applyM
 function studioPalette215(ids=STUDIO_ALL){return '<div class="studioPalette215" aria-label="調色盤">'+ids.map(i=>'<button type="button" data-studio-ink="'+i+'" title="色票 '+i+'" aria-label="色票 '+i+'" aria-pressed="'+(i===ids[0])+'" style="--ink:'+PAINT_COLORS119[i]+'"></button>').join('')+'</div>';}
 function studioBind215(ed,firstInk=1){const root=by('modal');ed.ink(firstInk);root.querySelectorAll('[data-studio-ink]').forEach(b=>b.onclick=()=>{ed.ink(+b.dataset.studioInk);root.querySelectorAll('[data-studio-ink]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));root.querySelectorAll('[data-studio-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.studioMode==='pen')))});root.querySelectorAll('[data-studio-mode]').forEach(b=>b.onclick=()=>{ed.mode(b.dataset.studioMode);root.querySelectorAll('[data-studio-mode]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)))});if(by('studioUndo215'))by('studioUndo215').onclick=ed.undo;if(by('studioRedo215'))by('studioRedo215').onclick=ed.redo;if(by('studioBrush215'))by('studioBrush215').onchange=e=>ed.brush(+e.target.value);}
 const controls215='<div class="studioTools215"><button data-studio-mode="pen" aria-pressed="true">畫筆</button><button data-studio-mode="erase" aria-pressed="false">橡皮擦</button><button data-studio-mode="fill" aria-pressed="false">填色</button><button id="studioUndo215">復原</button><button id="studioRedo215">重做</button><label>筆寬 <select id="studioBrush215"><option>1</option><option>2</option><option>3</option></select></label></div>';
-function auditRows215(v,target){const q=assess215(v,target),a=q.a;const labels={motif:'題材（依實際像素輪廓）',palette:'主色調（目標色占彩色像素至少 35%，且達最主要色系的 80%）',layout:'主體位置',legible:'非空白・色彩與面積'};return Object.keys(q.checks).map(k=>'<span class="'+(q.checks[k]?'studioOK215':'studioWait215')+'">'+(q.checks[k]?'✓':'○')+' '+labels[k]+'</span>').join('')+'<small>目前：'+({warm:'暖色',cool:'冷色',earth:'大地色',neutral:'中性色或未著色'}[a.palette])+'・'+({left:'靠左',center:'置中',right:'靠右'}[a.layout])+'・已畫 '+Math.round(a.coverage*100)+'%<br>目標主色占彩色像素（不含黑、白、灰等中性色） '+Math.round(100*(a.col[target.palette]||0)/Math.max(1,Object.values(a.col).reduce((u,v)=>u+v,0)))+'%<br>題材辨識：'+((q.plausible&&!q.checks.motif)?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':q.vision.name?(q.vision.name==='other'?'其他題材':OPT190.motif[q.vision.name]):(q.plausible?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':'尚無法確認，請加強代表性的輪廓'))+'（依實際像素辨識，不依題材下拉選項）'+(target.motif==='book'?'<br>書本辨識：'+bookFeedback30(q.vision)+'<br>可以畫合起來的書、翻開的書或疊書；只畫方框不算書本。':target.motif==='plant'?'<br>盆栽辨識：'+plantFeedback31(q.vision):'')+'<br>需求：'+OPT190.motif[target.motif]+'・'+OPT190.palette[target.palette]+'・'+OPT190.layout[target.layout]+'；至少 2 種顏色，畫面覆蓋 2.5–88%。'+(!q.checks.layout&&target.layout!=='center'?'<br>請把主體移向'+(target.layout==='left'?'左':'右')+'側，另一側保留空間。':'')+'</small>';}
+function auditRows215(v,target){const q=assess215(v,target),a=q.a;const labels={motif:'題材（依實際像素輪廓）',palette:'主色調（目標色占彩色像素至少 35%，且達最主要色系的 80%）',layout:'主體位置',legible:'非空白・色彩與面積'};return Object.keys(q.checks).map(k=>'<span class="'+(q.checks[k]?'studioOK215':'studioWait215')+'">'+(q.checks[k]?'✓':'○')+' '+labels[k]+'</span>').join('')+'<small>目前：'+({warm:'暖色',cool:'冷色',earth:'大地色',neutral:'中性色或未著色'}[a.palette])+'・'+({left:'靠左',center:'置中',right:'靠右'}[a.layout])+'・已畫 '+Math.round(a.coverage*100)+'%<br>目標主色占彩色像素（不含黑、白、灰等中性色） '+Math.round(100*(a.col[target.palette]||0)/Math.max(1,Object.values(a.col).reduce((u,v)=>u+v,0)))+'%<br>題材辨識：'+((q.plausible&&!q.checks.motif)?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':q.vision.name?(q.vision.name==='other'?'其他題材':OPT190.motif[q.vision.name]):(q.plausible?'題材接近，仍待確認；若配色與構圖皆符合可部分驗收':'尚無法確認，請加強代表性的輪廓'))+'（依實際像素辨識，不依題材下拉選項）'+(target.motif==='book'?'<br>書本辨識：'+bookFeedback30(q.vision)+'<br>可以畫合起來的書、翻開的書或疊書；只畫方框不算書本。':target.motif==='plant'?'<br>盆栽辨識：'+plantFeedback31(q.vision):target.motif==='cat'?'<br>店貓辨識：'+catFeedback32(q.vision):'')+'<br>需求：'+OPT190.motif[target.motif]+'・'+OPT190.palette[target.palette]+'・'+OPT190.layout[target.layout]+'；至少 2 種顏色，畫面覆蓋 2.5–88%。'+(!q.checks.layout&&target.layout!=='center'?'<br>請把主體移向'+(target.layout==='left'?'左':'右')+'側，另一側保留空間。':'')+'</small>';}
 design190=function(revise){
  const j=job190();if(!j||(!revise&&j.first)||(revise&&(!j.first||j.revision))){projectBoard190();return;}
  const d=COMM190[j.id],target=details190(j),n=32,base=revise?scale215(pixels190(j.first),n):'0'.repeat(n*n);

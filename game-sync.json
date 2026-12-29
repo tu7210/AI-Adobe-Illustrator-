@@ -1,14 +1,14 @@
 {
-  "site_version": 31,
-  "source_commit": "4e74e96a2d135629bc2a9d79fa236e15cc4b5547",
-  "source_published_at": "2026-12-29T01:20:40.827461+00:00",
+  "site_version": 32,
+  "source_commit": "1eb4340dd4f3f59a5e8a668851674a3dedb49566",
+  "source_published_at": "2026-12-29T02:03:30.827761+00:00",
   "game_entry": "play/index.html",
   "files": 240,
   "validation": {
-    "javascript_syntax": "all inline scripts parsed; both private HTML entries byte-identical",
-    "static_assets": "unchanged; embedded assets verified",
-    "commission_plant": "1503 synthetic variants total; 236 previously recognized potted plants retained; 144 unpotted flowers rejected as plants (including partial acceptance); 5 previous false accepts removed",
-    "commission_book": "241 previous book recognitions retained; 144 striped frame and 144 flower fixtures no book subject accept, one existing generated fish false positive remains",
-    "limitations": "Synthetic tests, not actual tester artwork or new physical phone/complete playthrough; existing recognition limits remain."
+    "javascript_syntax": "changed inline script parsed; private HTML entries byte-identical; assets unchanged",
+    "commission_cat": "2175 synthetic motifs; 301/309 cats accepted across sizes, all 64 new 32x32 cat faces/full-body cats accepted; all 1866 noncats denied even partial cat acceptance",
+    "commission_book": "96/96 additional open book variants accepted including pen widths 1 and 2; 88/96 spaced stacks including 32/32 at 32x32; all 241 previous book recognitions retained; one prior fish false positive remains",
+    "commission_plant": "236 previous plant recognitions retained; 144 unpotted flowers denied",
+    "limitations": "Synthetic fixtures, not tester drawings; 8 smaller 24x24 cat variants and 8 small spaced stacks fail; mobile dialog position/layout not altered."
   }
 }
