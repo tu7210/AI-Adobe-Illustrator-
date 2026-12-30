@@ -6314,7 +6314,7 @@ const plantForeshadow330=render;
 render=function(){const out=plantForeshadow330();const goal=by('todayGoal250');if(goal&&!S.finished&&S.plantCare>=2){let hint=by('plantForeshadow330');if(!hint){hint=document.createElement('p');hint.id='plantForeshadow330';hint.className='storyHint330';goal.after(hint);}hint.textContent=has('plantSponsor')?'盆栽來信：有人詢問它的合作報價。接下來也許會出現正式合約。':S.plantCare>=3?'盆栽紀事：有人注意到它的成長記錄，也許它會意外成為照片的主角。':'盆栽紀事：新芽出現了。記下它的成長，或許會有意想不到的後續。';}else by('plantForeshadow330')?.remove();return out;};
 function eventMarkup330(e){return '<div class="dailyStory330"><p>'+esc330(e[2])+'</p><small>生活插曲不消耗體力、不影響正式結局的判定數值；選擇會留下回憶或紀念物。</small></div>';}
 function openDaily330(e){
- if(!e||S.finished||has330('shown:'+e[0])||has330('day:'+S.day)||!ready180())return false;
+ if(!e||S.finished||has330('shown:'+e[0])||has330('day:'+S.day)||!ready180()||by('menu150')?.open)return false;
  const day=S.day;put330('day:'+day);put330('shown:'+e[0]);save();stopMotion108();
  let context=e[4]?eventChoice330(e[4]):null,lead=context&&DAILY330.find(x=>x[0]===e[4]);let mem=context&&lead&&lead[3][context.opt];
  show('生活插曲｜'+e[1],(mem?'<p class="storyHint330">以前的你：'+esc330(mem[0])+'。今天這件事又有了後續。</p>':'')+eventMarkup330(e),e[3].map((x,i)=>'<button data-daily330="'+i+'">'+esc330(x[0])+'</button>').join('')+'<button id="dailySkip330">今天先略過</button>');
@@ -6343,7 +6343,7 @@ secretGallery=function(){const out=oldSecrets330();by('modal')?.querySelectorAll
 for(const b of document.querySelectorAll('button')){if(b.textContent.trim()==='秘密事件收藏')b.onclick=()=>{menu.open=false;secretGallery();};}
 let quiet330=0;
 setInterval(()=>{
- if(!ready180()||!completed(S.day)||S.day>12||document.querySelector('.ghost-rush305,.readCue182')||document.body.classList.contains('ending-view')){quiet330=0;return;}
+ if(!ready180()||by('menu150')?.open||!completed(S.day)||S.day>12||document.querySelector('.ghost-rush305,.readCue182')||document.body.classList.contains('ending-view')){quiet330=0;return;}
  quiet330++;if(quiet330<3)return;quiet330=0;
  const pending=entries330('mini:').find(id=>!has330('miniShown:'+id)&&MINI330.some(d=>d[0]===id));
  if(pending){showMini330(pending);return;}
