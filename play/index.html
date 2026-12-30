@@ -1034,6 +1034,20 @@ body[class*="vn-mode-"] #overlay #modal:has(> .vn-scene){display:flex!important;
 @media(max-height:450px) and (min-width:540px){
  #modal>.vn-scene .vn-choices{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+</style><style id="v330">
+.storyHint330{padding:8px 10px;background:#f3e6cb;border-left:3px solid #a48768;color:#57443c;line-height:1.6}
+.dailyStory330{border:2px solid #978274;background:#fff8e8;padding:14px;line-height:1.7}
+.miniGrid330{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0}
+.miniPoster330{border:3px solid #62505a;background:#f5e5c3;padding:14px;box-shadow:3px 3px #b5a18a;text-align:center;color:#483f44}
+.miniPoster330 img{display:block;height:clamp(64px,15vh,126px);max-width:90%;object-fit:contain;margin:10px auto;image-rendering:pixelated}
+.miniPoster330 h3{margin:8px 0;color:#59404a;font-size:clamp(17px,3vw,24px)}
+.miniPoster330 p{line-height:1.6;margin:8px 0 0}
+.miniBadge330{display:inline-block;font-size:12px;border:2px solid #886b57;padding:2px 8px;background:#e2bd8a;color:#49383f}
+.miniLocked330{border:2px dashed #9d8c82;background:#e9ded0;padding:14px;color:#5d5351}
+.memo330{padding:12px;margin:12px 0;border:2px solid #9b8974;background:#f8efdd;text-align:left;color:#443b42}
+.memo330 li{margin:5px 0;line-height:1.5}.memo330 h3,.memo330 h4{margin:8px 0}.memo330 .recapStats153{margin:7px 0}
+#room.flat-room250 .door-label305{z-index:320!important;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
+#room.flat-room250 :is(.visitor160,.walking-visitor270){height:var(--visitor-height314)!important;width:auto!important;aspect-ratio:100/180;box-sizing:border-box}
 </style></head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
@@ -1466,10 +1480,12 @@ function move(dx,dy){if(transitioning||$('#overlay').style.display==='flex')retu
 
 const heldKeys=new Set();let heldPad=null;
 const keys={ArrowUp:[0,-3],w:[0,-3],ArrowDown:[0,3],s:[0,3],ArrowLeft:[-3,0],a:[-3,0],ArrowRight:[3,0],d:[3,0]};
+function keyVector330(set=heldKeys){const axis=(p,n)=>(Number(p)-Number(n))*3;return [axis(set.has('ArrowRight')||set.has('d'),set.has('ArrowLeft')||set.has('a')),axis(set.has('ArrowDown')||set.has('s'),set.has('ArrowUp')||set.has('w'))];}
+function faceDirection330(previous,dx,dy,intent){const threshold=.012;const ix=intent?.[0]||0,iy=intent?.[1]||0,h=(ix||dx)<0?2:3,v=(iy||dy)<0?1:0;if(ix||iy){if(ix&&iy)return previous===h||previous===v?previous:v;return ix?h:v;}const ax=Math.abs(dx),ay=Math.abs(dy);if(ax<threshold&&ay<threshold)return previous;if(ax>ay*1.18)return h;if(ay>ax*1.18)return v;return previous===h||previous===v?previous:v;}
 function updatePosition(){const p=$('#player');if(p){p.style.left=S.x+'%';p.style.top=S.y+'%';p.style.zIndex=String(20+Math.round(S.y));}}
 function inputStep(v){if(!v)return;const x=S.x,y=S.y;move(v[0]*.64,v[1]*.64);updatePosition();const e=$('#inputStatus');if(e)e.textContent=(S.x!==x||S.y!==y)?'方向鍵正常・已移動':'方向鍵已收到・前方有阻擋或對話尚未關閉';}
 window.addEventListener('keyup',e=>heldKeys.delete(e.key.length===1?e.key.toLowerCase():e.key));window.addEventListener('blur',()=>{heldKeys.clear();stopPad();});
-document.addEventListener('keydown',e=>{if($('#overlay').style.display==='flex'||transitioning)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(keys[k]){e.preventDefault();if(!heldKeys.has(k))inputStep(keys[k]);heldKeys.add(k);}else if(k==='e'){e.preventDefault();roomInteract();}});
+document.addEventListener('keydown',e=>{if($('#overlay').style.display==='flex'||transitioning)return;const k=e.key.length===1?e.key.toLowerCase():e.key;if(keys[k]){e.preventDefault();const fresh=!heldKeys.has(k);heldKeys.add(k);if(fresh){const v=keyVector330(),len=Math.hypot(...v);if(len)inputStep(v.map(n=>n*3/len));}}else if(k==='e'){e.preventDefault();roomInteract();}});
 $('#room').addEventListener('click',e=>{if(e.target.closest('button,.obj,.monitor-note'))return;let el=$('#room'),r=el.getBoundingClientRect();setDestination((e.clientX-r.left-el.clientLeft)/el.clientWidth*100,Math.max(3,Math.min(97,(e.clientY-r.top-el.clientTop)/el.clientHeight*100)))});document.querySelectorAll('[data-object]').forEach(b=>{b.onclick=()=>interact(b.dataset.object);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();interact(b.dataset.object)}})});const moveVector={up:[0,-2.8],down:[0,2.8],left:[-2.8,0],right:[2.8,0]};let activePad=null;
 let lastPadTime=-10000,lastPadKey='';
 function stopPad(){activePad=null;heldPad=null;}
@@ -1485,7 +1501,7 @@ window.addEventListener('mouseup',stopPad);window.addEventListener('pointerup',s
  let previous=performance.now();
  function advance270(dt){
   if(heldKeys.size||heldPad){
-   let v=heldPad||[0,0];if(!heldPad){for(const k of heldKeys){const a=keys[k];if(a)v=[v[0]+a[0],v[1]+a[1]];}}
+   const v=heldPad||keyVector330();
    const len=Math.hypot(...v);if(len)move(v[0]/len*dt*.024,v[1]/len*dt*.024);return;
   }
   if(!S.path||!S.path.length)return;
@@ -2247,7 +2263,7 @@ const studioSpots={pc:[76,84],desk:[29,90],phone:[24,92],bed:[76,92],fridge:[17,
 let nearAt=-1000;const frames=sprites.map(row=>row.map(src=>{const im=new Image();im.src=src;return im}));
 // Each entry is a complete pre-normalized pixel PNG: no runtime head overlays.
 let ready=false;Promise.all(frames.flat().map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())).then(()=>{ready=true;});
-const spriteBuffer=document.createElement('canvas');spriteBuffer.width=88;spriteBuffer.height=140;function tick(t){const p=document.getElementById('player');if(p){const x=parseFloat(p.style.left),y=parseFloat(p.style.top);if(p!==room){room=p;frontLocked=false;lastX=x;lastY=y;lastMove=0;idleSince=t;}const dx=x-lastX,dy=y-lastY;if(Number.isFinite(dx)&&Number.isFinite(dy)&&Math.abs(dx)+Math.abs(dy)>.01){frontLocked=false;if(t-lastMove>100)walkStart=t;dir=Math.abs(dx)>Math.abs(dy)?(dx<0?2:3):(dy<0?1:0);lastMove=t;idleSince=t;}lastX=x;lastY=y;const poseRoom=p.closest('#room'),seated=!!poseRoom?.classList.contains('using132'),deskSeated=seated&&!!poseRoom.querySelector('.desk-seat313');if(deskSeated){dir=1;frontLocked=false;}const i=!seated&&!frontLocked&&lastMove&&t-lastMove<100?Math.floor((t-walkStart)/150)%4:0;const busy=seated||document.body.classList.contains('dialog-open')||transitioning||S.finished||!!(S.path&&S.path.length);if(busy)idleSince=t;const age=t-idleSince;const idle=!busy&&age>300;const phase=age%36000;const action=idle?(phase>=8000&&phase<10200?'yawn':phase>=15000&&phase<19000?'phone':phase>=25000&&phase<28500?'look':phase>=31000&&phase<33000?'stretch':''):'';if(idle&&age>=5000)frontLocked=true;const facing=frontLocked?0:dir;const blink=false;const im=frames[facing===2?3:facing][action?0:i];const reacting=t<reactionUntil&&!document.body.classList.contains('dialog-open')&&reactionMood!==0;p.classList.toggle('reacting',reacting&&[1,2].includes(reactionMood));p.classList.toggle('idle-breathe',!reacting&&(!lastMove||t-lastMove>200));if(t-nearAt>=100){nearAt=t;updateObjectHints114(busy);}const target=!busy&&action!=='look'?nearest114():null;const key=target?objectKey(target):'';const nearbyMood=/^(trash|home:package)$/.test(key)?'!':/^(bed|home:plush|window|plant|home:clock|home:familyPhoto)$/.test(key)?'…':'？';const symbol=busy||action==='look'?'':reacting?['','♪','!','?','…','…'][reactionMood]:action==='yawn'?'…':target?nearbyMood:'';if(symbol){if(p.dataset.reaction!==symbol)p.dataset.reaction=symbol;}else if(p.hasAttribute('data-reaction'))delete p.dataset.reaction;if(p.dataset.idleAction!==action)p.dataset.idleAction=action;let bubble=p.querySelector('.idle-speech');if(!bubble){bubble=document.createElement('span');bubble.className='idle-speech';p.append(bubble)}const speech=action==='look'?'你還在嗎？':'';if(bubble.textContent!==speech)bubble.textContent=speech;if(speech&&p.hasAttribute('data-reaction'))delete p.dataset.reaction;let c=p.querySelector('canvas.sprite-canvas');if(!c){c=document.createElement('canvas');c.className='sprite-canvas';c.width=88;c.height=140;p.append(c);}const density=Math.min(3,Math.max(1,window.devicePixelRatio||1));const pw=Math.max(1,Math.round(p.clientWidth*density)),ph=Math.max(1,Math.round(p.clientHeight*density));const spriteKey=facing+':'+i+':'+action+':'+blink+':'+pw+':'+ph;if(ready&&im.complete&&im.naturalWidth&&p.dataset.sprite!==spriteKey){const buffer=spriteBuffer;const ctx=buffer.getContext('2d');ctx.clearRect(0,0,88,140);ctx.imageSmoothingEnabled=false;ctx.save();if(facing===2){ctx.translate(88,0);ctx.scale(-1,1);}ctx.drawImage(im,0,0,88,140);ctx.restore();if(c.width!==pw)c.width=pw;if(c.height!==ph)c.height=ph;const dest=c.getContext('2d');dest.imageSmoothingEnabled=false;dest.globalCompositeOperation='copy';dest.drawImage(buffer,0,0,pw,ph);dest.globalCompositeOperation='source-over';p.dataset.sprite=spriteKey;p.classList.add('sprite-ready');}}artistFrame270(tick);}artistFrame270(tick);})();</script><script>document.addEventListener('error',function(e){const im=e.target;if(im.tagName==='IMG'&&!im.dataset.fallback){im.dataset.fallback='1';im.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="4" fill="#ded3c4"/><path d="M12 48L26 29L35 39L44 22L54 48Z" fill="#9a8c9e"/><circle cx="20" cy="19" r="5" fill="#d2a46c"/></svg>');}},true);</script><dialog id="noteReader" aria-label="便利貼"><p></p><form method="dialog"><button>收起</button></form></dialog><script>
+const spriteBuffer=document.createElement('canvas');spriteBuffer.width=88;spriteBuffer.height=140;function tick(t){const p=document.getElementById('player');if(p){const x=parseFloat(p.style.left),y=parseFloat(p.style.top);if(p!==room){room=p;frontLocked=false;lastX=x;lastY=y;lastMove=0;idleSince=t;}const dx=x-lastX,dy=y-lastY;if(Number.isFinite(dx)&&Number.isFinite(dy)&&Math.abs(dx)+Math.abs(dy)>.01){frontLocked=false;if(t-lastMove>100)walkStart=t;dir=faceDirection330(dir,dx,dy,heldPad||keyVector330());lastMove=t;idleSince=t;}lastX=x;lastY=y;const poseRoom=p.closest('#room'),seated=!!poseRoom?.classList.contains('using132'),deskSeated=seated&&!!poseRoom.querySelector('.desk-seat313');if(deskSeated){dir=1;frontLocked=false;}const i=!seated&&!frontLocked&&lastMove&&t-lastMove<100?Math.floor((t-walkStart)/150)%4:0;const busy=seated||document.body.classList.contains('dialog-open')||transitioning||S.finished||!!(S.path&&S.path.length)||heldKeys.size>0||!!heldPad;if(busy)idleSince=t;const age=t-idleSince;const idle=!busy&&age>300;const phase=age%36000;const action=idle?(phase>=8000&&phase<10200?'yawn':phase>=15000&&phase<19000?'phone':phase>=25000&&phase<28500?'look':phase>=31000&&phase<33000?'stretch':''):'';if(idle&&age>=5000)frontLocked=true;const facing=frontLocked?0:dir;const blink=false;const im=frames[facing===2?3:facing][action?0:i];const reacting=t<reactionUntil&&!document.body.classList.contains('dialog-open')&&reactionMood!==0;p.classList.toggle('reacting',reacting&&[1,2].includes(reactionMood));p.classList.toggle('idle-breathe',!reacting&&(!lastMove||t-lastMove>200));if(t-nearAt>=100){nearAt=t;updateObjectHints114(busy);}const target=!busy&&action!=='look'?nearest114():null;const key=target?objectKey(target):'';const nearbyMood=/^(trash|home:package)$/.test(key)?'!':/^(bed|home:plush|window|plant|home:clock|home:familyPhoto)$/.test(key)?'…':'？';const symbol=busy||action==='look'?'':reacting?['','♪','!','?','…','…'][reactionMood]:action==='yawn'?'…':target?nearbyMood:'';if(symbol){if(p.dataset.reaction!==symbol)p.dataset.reaction=symbol;}else if(p.hasAttribute('data-reaction'))delete p.dataset.reaction;if(p.dataset.idleAction!==action)p.dataset.idleAction=action;let bubble=p.querySelector('.idle-speech');if(!bubble){bubble=document.createElement('span');bubble.className='idle-speech';p.append(bubble)}const speech=action==='look'?'你還在嗎？':'';if(bubble.textContent!==speech)bubble.textContent=speech;if(speech&&p.hasAttribute('data-reaction'))delete p.dataset.reaction;let c=p.querySelector('canvas.sprite-canvas');if(!c){c=document.createElement('canvas');c.className='sprite-canvas';c.width=88;c.height=140;p.append(c);}const density=Math.min(3,Math.max(1,window.devicePixelRatio||1));const pw=Math.max(1,Math.round(p.clientWidth*density)),ph=Math.max(1,Math.round(p.clientHeight*density));const spriteKey=facing+':'+i+':'+action+':'+blink+':'+pw+':'+ph;if(ready&&im.complete&&im.naturalWidth&&p.dataset.sprite!==spriteKey){const buffer=spriteBuffer;const ctx=buffer.getContext('2d');ctx.clearRect(0,0,88,140);ctx.imageSmoothingEnabled=false;ctx.save();if(facing===2){ctx.translate(88,0);ctx.scale(-1,1);}ctx.drawImage(im,0,0,88,140);ctx.restore();if(c.width!==pw)c.width=pw;if(c.height!==ph)c.height=ph;const dest=c.getContext('2d');dest.imageSmoothingEnabled=false;dest.globalCompositeOperation='copy';dest.drawImage(buffer,0,0,pw,ph);dest.globalCompositeOperation='source-over';p.dataset.sprite=spriteKey;p.classList.add('sprite-ready');}}artistFrame270(tick);}artistFrame270(tick);})();</script><script>document.addEventListener('error',function(e){const im=e.target;if(im.tagName==='IMG'&&!im.dataset.fallback){im.dataset.fallback='1';im.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="4" fill="#ded3c4"/><path d="M12 48L26 29L35 39L44 22L54 48Z" fill="#9a8c9e"/><circle cx="20" cy="19" r="5" fill="#d2a46c"/></svg>');}},true);</script><dialog id="noteReader" aria-label="便利貼"><p></p><form method="dialog"><button>收起</button></form></dialog><script>
 (()=>{const room=document.getElementById('room');let tap=null;
 room.addEventListener('touchstart',e=>{const b=e.target.closest('[data-object],[data-home],[data-door]');if(!b||e.target.closest('.monitor-note')||e.touches.length!==1){tap=null;return;}tap={b,x:e.touches[0].clientX,y:e.touches[0].clientY};},{passive:true});
 room.addEventListener('touchend',e=>{const t=tap;tap=null;if(!t||!t.b.isConnected||!e.changedTouches.length)return;const p=e.changedTouches[0];if(Math.hypot(p.clientX-t.x,p.clientY-t.y)>12)return;e.preventDefault();e.stopPropagation();approach(t.b,objectKey(t.b));},{passive:false});
@@ -5806,17 +5822,16 @@ function updateDoorLabel305(r){
  let label=r.querySelector('.door-label305');
  if(!label){label=document.createElement('span');label.className='door-label305';label.setAttribute('aria-hidden','true');label.hidden=true;r.append(label);}
  if(transitioning||S.finished||document.body.classList.contains('dialog-open')||r.querySelector('.ghost-rush305')){label.hidden=true;return;}
- const e=r.querySelector('[data-active-hint="yes"]');
- if(e&&!isExit305(e)){label.hidden=true;return;}
+ const e=[...r.querySelectorAll('[data-door],[data-home="bath230"],[data-home="entrance"]')].filter(q=>!q.hidden&&isExit305(q)&&doorProximity305(q,S.x,S.y,9)).sort((a,b)=>objectDistance(a,S.x,S.y)-objectDistance(b,S.x,S.y))[0];
  if(!e){label.hidden=true;return;}
- const name=e.dataset.label||e.getAttribute('aria-label')||'出入口';
+ const name=e.dataset.door?(roomNames[e.dataset.door]||e.dataset.label||'出入口'):e.dataset.home==='bath230'?'衛浴':'大門・外出';
  // Button labels were clipped by the room edge or covered by the player. Clamp in room coordinates.
  if(label.textContent!==name)label.textContent=name;
  label.hidden=false;
  const margin=Math.min(49,100*(label.offsetWidth/2+5)/Math.max(1,r.clientWidth));
  const q=interactionBounds(e),x=parseFloat(e.style.left),y=parseFloat(e.style.top);
- label.style.left=Math.max(margin,Math.min(100-margin,Number.isFinite(x)?x:q.x))+'%';
- label.style.top=Math.max(10,Math.min(96,Number.isFinite(y)?y:q.y))+'%';
+ label.style.left=Math.max(margin,Math.min(100-margin,Number.isFinite(q.x)?q.x:x))+'%';
+ label.style.top=Math.max(10,Math.min(94,q.y-7))+'%';
 }
 const baseHints280=updateObjectHints114;
 updateObjectHints114=function(busy=false){
@@ -6198,6 +6213,144 @@ render=function(){
 const restart313=restart;restart=function(){appeared270='';return restart313();};
 const show313=show;show=function(...args){const out=show313(...args);by('modal').scrollTop=0;return out;};
 const dialogue313=showDialogue;showDialogue=function(...args){const out=dialogue313(...args);const m=by('modal');m.scrollTop=0;m.querySelector('.vn-copy118')?.scrollTo(0,0);return out;};
+
+
+// v33.0 — optional daily stories, remembered choices and harmless mini-endings.
+// All per-run data live in the existing saved S.seen/history arrays. No ending predicates change.
+const DAILY330=[
+ ['bear','熊熊的夜間移動','醒來發現床上的熊和昨晚看的方向不同。江予白確定牠沒有收到走路的委託。',[['替牠寫一張工時表','今日工作：被棉花塞滿。你留下了一張熊熊工時表。','熊熊工時表'],['假裝沒有看到','你和牠達成默契：今晚誰也不要先移動。','熊熊的祕密']]],
+ ['sprout','盆栽長新芽','窗邊盆栽多了一片小葉子，看起來比你的草稿更有進度。',[['畫一張新芽速寫','你留下新芽的小插畫，日期也寫了上去。','新芽速寫'],['替它拍張身分照','照片裡的它一臉專業。你替它建了一個私人相簿。','盆栽身分照']]],
+ ['pudding','布丁的消失事件','冰箱深處只剩一盒空布丁。便條寫著「已由昨天的江予白領取」。',[['留下便條質問昨天的我','你貼上「請出示簽收證明」，冰箱進入行政流程。','布丁申訴單'],['把空盒當成靜物畫','你發現透明塑膠竟然比委託還難畫。','空布丁盒速寫']]],
+ ['catgift','陽台的小禮物','隔壁的貓叼來一片葉子，放在陽台門口，然後用眼神要求你驗收。',[['收下它的作品','你把葉子夾進筆記本，貓滿意地離開。','貓咪葉片'],['回送一張貓臉小畫','你把小畫放在陽台內側。貓看了兩秒，居然沒有嫌棄。','貓咪回禮']]],
+ ['neighbor','鄰居的奇怪門鈴','阿哲敲了三下門：「不好意思，我家的門鈴壞了，想確認正常的聲音。」',[['認真示範三種敲門聲','阿哲說你的節奏非常專業，記下來了。','門鈴節拍譜'],['在紙上畫門鈴給他','他把圖帶回家，說這比說明書可愛。','門鈴草圖']]],
+ ['sock','襪子的失蹤公告','曬衣架只剩一隻襪子，另一隻似乎已經有了獨立人生。',[['畫一張尋襪啟事','你把尋襪啟事貼進日記，懸賞一個讚。','尋襪啟事'],['承認它只是去旅行','你在剩下那隻旁留了一張旅行祝福卡。','襪子旅行卡']]],
+ ['mug','杯底的委託書','馬克杯底的貓臉看起來歪了一點。你懷疑它在要求第五次改稿。',[['用筆記畫下客戶需求','需求：再可愛一點，但不知道哪裡。你留下需求單。','貓臉需求單'],['和杯子簽停戰協議','今日不再修改任何馬克杯。雙方均未反對。','杯子停戰書']]],
+ ['clock','時鐘快了兩分鐘','你發現牆上的時鐘跟電腦差兩分鐘，第一反應竟然是要不要跟客戶收修改費。',[['校正時間','兩台時鐘終於達成共識。你記下一句：時間不是報價單。','時間校對記錄'],['把它命名為截稿時間','以後看時鐘就會想起那兩分鐘的奇妙差距。','截稿時鐘備註']]],
+ ['draft','草稿的考古發現','書桌的紙堆出現一張很久以前的速寫。人物的手指長得像麵條。',[['寫下當時畫錯的地方','你沒有重畫，只把進步留在旁邊。','考古修改筆記'],['給它蓋一個珍貴文物章','這是江予白早期藝術作品，禁止無故改稿。','草稿文物證明']]],
+ ['window','窗外的剪影','對面窗戶的影子隨日光變化，像一幅每五分鐘更新一次的漫畫。',[['記下三個剪影','你留下一張光影觀察表。','窗邊剪影'],['為影子寫一個職業','你決定那個影子是專門畫窗戶的窗戶繪師。','窗戶繪師小傳']]],
+ ['parcel','包裹上多一個字','包裹標籤把你的名字印成「江予百」。江予白看著它沉默了兩秒。',[['留作藝名備案','你把印錯的標籤夾進筆記本。','江予百標籤'],['畫一張更正貼紙','新貼紙上寫著正確名字，旁邊畫了一顆小星星。','姓名更正貼紙']]],
+ ['remote','遙控器的責任','遙控器卡在沙發縫隙。你花了比找參考圖更長的時間找它。',[['設計專屬停車位','你在紙上畫出遙控器停車格。','遙控器停車證'],['替它頒發捉迷藏冠軍','你想了想，比賽唯一參賽者也是冠軍。','捉迷藏獎狀']]],
+ ['shoe','鞋櫃的排列','鞋子今天排得比你的圖層還整齊。你突然覺得它們需要圖層命名。',[['畫一份鞋櫃圖層表','左鞋_最終_真的最終。你的表格相當完整。','鞋櫃圖層表'],['留一格給未來的鞋','你畫了一個空白鞋櫃格，準備迎接未知的旅程。','空鞋格速寫']]],
+ ['book','書架上的票根','一本畫冊間夾著多年以前的展覽票根。',[['畫下當時記得的展品','你只記得顏色，卻還是存下了小畫。','展覽回想圖'],['保留票根本身','它不漂亮，但這次不需要任何修改。','舊展覽票根']]],
+ ['quiet','沒有通知的一刻','手機突然安靜了。你等了一下，才發現這不是故障。',[['用十分鐘畫自己喜歡的東西','你在私人筆記留下一個想畫的主題。','私人主題清單'],['享受沒有訊息的時間','你把今天寫成「無通知日」，覺得這名字很可愛。','無通知日卡片']]],
+ ['friend','繪友的兩張草稿','林澈傳來兩張草稿，問你哪張比較有意思。',[['幫他比較兩張構圖','你寫下具體的建議。林澈說會記得你的幫忙。','構圖回信','friend',2],['說明今天先休息，改天聊','他說沒關係，等你有空再交換作品。','改約便條','friend',0]]],
+ ['dad','爸爸的手機相簿','爸爸傳來模糊的照片：「我把你以前畫的圖拍下來了。」',[['教爸爸怎麼對焦','他又拍了一張，這次連簽名都看得見。','清楚的舊畫照片','dad',2],['請他把原畫留好','爸爸說會替你收起來，下次回家可以看。','老畫保存約定','dad',1]]],
+ ['mom','媽媽的食譜','媽媽傳來一份食譜，最後一行寫著「不要忙到忘了吃飯」。',[['畫一張食譜插圖寄回去','她說下次照你的圖煮，備註一個愛心。','手繪食譜卡','mom',2],['回覆收到，約下次一起吃','她傳來一張餐桌照片，說等你回來。','下次吃飯約定','mom',1]]],
+ ['artist','繪師朋友的原檔','周墨問你怎樣整理首稿與完稿，怕以後找不到版本。',[['分享資料夾命名方式','你們交換了一張檔案管理小抄。','原檔管理小抄','artist',2],['請她分享自己的方法','她傳來幾個範例，你保留了最有用的一個。','版本範例','artist',1]]],
+ ['rain','陽台天氣備忘','你出門前看了天空，覺得天氣預報似乎也需要修改版本。',[['畫一張晴雨圖','你把雲畫成一排不情願的棉花球。','晴雨速寫'],['寫下收衣提醒','你留下一張紙條：真正 deadline 是衣服乾之前。','收衣提醒']]],
+ ['desk','桌面大掃除','你開始整理書桌，發現一張寫著 final_final_v2 的紙。',[['畫一份圖層整理圖','你把檔案分類，終於知道哪些是草稿。','桌面分類圖'],['留下這張經典紙條','它值得被收藏，畢竟只有它知道哪版才是最後一版。','最終版紙條']]],
+ ['old','陌生人的小紙條','一本舊雜誌裡有一句話：「想畫的東西不必急著給誰看。」',[['抄進私人筆記','你把這句話留給以後的自己。','私人筆記句子'],['寫一句話給下一位讀者','你留了一句：祝你今天也畫點喜歡的東西。','回信紙條']]],
+ ['bear2','熊熊的年度考核','多年後，你又找到當初對熊熊留下的紀錄。牠依舊沒有提供任何勞務。',[['頒發最高出勤獎','十年如一日，連請假都沒有。','熊熊出勤狀'],['讓熊熊正式退休','牠的下一份工作，是繼續躺在床上。','熊熊退休證']], 'bear'],
+ ['sprout2','盆栽的作品集','你翻到當初替新芽留下的記錄，再看看如今的盆栽，像在比較兩張不同年份的草稿。',[['整理成植物作品集','一張張葉片像天然的構圖練習。你想，也許朋友真的會想看。','植物作品集'],['把照片留給自己','你決定先不公開，留作生活的小記錄。','植物成長冊']], 'sprout'],
+ ['pudding2','布丁調解會','冰箱門上還留著當初的布丁事件備忘。現在你收到一盒新布丁。',[['和昨天的自己和解','你在便條寫下：雙方撤回申訴，布丁照常食用。','布丁和解書'],['把新盒子標記為展覽品','現在誰都知道布丁有獨立的收藏編號。','布丁展品標籤']], 'pudding'],
+ ['catgift2','貓咪的回訪','當初貓咪留下的禮物還在筆記裡。今天牠又到陽台，在同一個地方等你。',[['展示上次留下的紀念','牠聞了聞，彷彿同意作品驗收。','第二次貓咪來訪'],['畫下這次的坐姿','你發現牠的表情和幾年前一樣。','貓咪坐姿速寫']], 'catgift'],
+ ['friend2','多年後的草稿交換','林澈翻出當年你們傳過的草稿：「現在回頭看，當時那封回信還挺有用。」',[['交換這些年的新作品','你們不比排名，只看彼此變化。','多年草稿交換卡','friend',2],['把舊草稿做成小誌封面','你們保留原來的歪線條，笑著說這才是歷史。','小誌封面紀念','friend',2]], 'friend'],
+ ['dad2','爸爸的新照片','當初那張舊畫照片被爸爸保存到今天。這次他想替你拍一張現在的畫。',[['一起整理新舊照片','他說看到你一步步變得更熟練，比排名有趣。','新舊畫作相簿','dad',2],['請他留下畫以外的生活照','爸爸說好，這些年不只是畫畫。','生活相簿','dad',2]], 'dad'],
+ ['neighbor2','門鈴研究報告','阿哲多年後還記得你上次幫忙的門鈴事件，帶來一張自己畫的門鈴圖。',[['替報告寫評語','你給予「非常具有節奏感」的評語。','門鈴研究報告','neighbor',2],['把兩次草圖放在一起','你們發現畫風不同，卻同樣容易看懂。','門鈴合照圖','neighbor',1]], 'neighbor']
+];
+const MINI330=[
+ ['rainforest','我在室內種出了一座雨林','盆栽在辦公桌旁被照顧得比委託還仔細。你懷疑它是不是有自己的專案時程。','多次在工作室照顧同一盆植物，或累積真正的澆水紀錄。','green'],
+ ['blank','當代藝術大師','展示名稱：《尚未開始》。這不是交件作品，而是一張被認真收藏的空白畫布。','自由畫室裡試著保存完全空白的作品。','sketchbook'],
+ ['remote','遙控器才是我的委託人','你把每一台都當成一份待確認的委託。遙控器終於可以下班了。','開著電視，連續實際轉台多次。','tv'],
+ ['fridge','冰箱：你到底要什麼？','這已不是找食物，而是反覆檢查冰箱是否有新的世界線。布丁不會自己補貨。','反覆查看冰箱深處。','fridge'],
+ ['doorbell','門鈴的未接來電','你幾次禮貌改約。門鈴開始懷疑自己應該加入行事曆。','本輪實際禮貌改約或送走訪客三次。','woodDoor'],
+ ['bear','我的經紀人是一隻熊','你把今天的近況都告訴熊。牠專業地保持零意見、零修改、零報價。','多次與床上的娃娃互動。','plush113'],
+ ['computer','今天只負責開機','電腦開了又關，關了又開。唯一完成的專案叫「確認電腦還在」。','多次走到電腦前並開啟互動。','pc'],
+ ['trash','垃圾桶考古學家','你找到古老草稿後仍繼續翻找。垃圾桶被正式列為個人考古遺址。','反覆實際查看垃圾桶。','trash'],
+ ['sock','單身襪子的異世界','你看著曬衣架，認真思考襪子是不是在規避配對演算法。','多次查看曬衣架。','rack']
+];
+const PREFIX330='v33:', MINI_KEY330='artist_mini_endings_v330';
+const esc330=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function has330(k){return S.seen.includes(PREFIX330+k);}
+function put330(k){if(!has330(k))S.seen.push(PREFIX330+k);}
+function entries330(k){return S.seen.filter(x=>x.startsWith(PREFIX330+k)).map(x=>x.slice((PREFIX330+k).length));}
+function seed330(){let a=entries330('seed:')[0];if(!a){a=String(Math.floor(Math.random()*2147483646)+1);put330('seed:'+a);save();}return Number(a)||1;}
+function random330(seed,day){let x=(seed^Math.imul(day+1,2654435761))>>>0;x=Math.imul(x^(x>>>16),2246822519)>>>0;return (x^(x>>>13))>>>0;}
+function eventChoice330(id){const x=entries330('choice:'+id+':')[0];if(!x)return null;const [day,opt]=x.split(':').map(Number);return {day,opt};}
+function selectEvent330(seed,day,shown,choice){
+ const eligible=DAILY330.filter(e=>!shown(e[0])&&(!e[4]||choice(e[4])&&day-choice(e[4]).day>=2&&choice(e[4]).opt>=0));
+ const follow=eligible.filter(e=>e[4]);const pool=follow.length?follow:eligible.filter(e=>!e[4]);return pool.length?pool[random330(seed,day)%pool.length]:null;
+}
+function readMini330(){try{const a=JSON.parse(localStorage.getItem(MINI_KEY330)||'[]');return Array.isArray(a)?a.filter(x=>MINI330.some(e=>e[0]===x)):[];}catch{return [];}}
+let miniLedger330=new Set(readMini330());
+function mergeMini330(){for(const id of readMini330())miniLedger330.add(id);for(const id of entries330('mini:'))if(MINI330.some(e=>e[0]===id))miniLedger330.add(id);try{localStorage.setItem(MINI_KEY330,JSON.stringify([...miniLedger330]));}catch{}}
+function miniUnlock330(id){if(S.finished||has330('mini:'+id))return false;const d=MINI330.find(x=>x[0]===id);if(!d)return false;put330('mini:'+id);mergeMini330();save();notice('荒謬小結局｜'+d[1],'已加入收藏簿，不會結束這段人生。',false);return true;}
+function count330(key){return entries330('count:'+key+':').length;}
+function bump330(key,limit,id){if(S.finished||has330('mini:'+id))return;const n=count330(key)+1;put330('count:'+key+':'+n);if(n>=limit)miniUnlock330(id);else save();}
+const baseSaveMini330=paintSave119;
+paintSave119=function(...args){const count=S.paintings119.length,editor=!!by('paintSave119'),out=baseSaveMini330(...args);if(editor&&S.paintings119.length>count&&typeof args[0]==='string'&&/^0+$/.test(args[0]))miniUnlock330('blank');return out;};
+const baseArrive330=arrive;
+arrive=function(obj){const e=interactionElement(obj),valid=ui()&&!S.finished&&e&&!e.hidden&&objectDistance(e,S.x,S.y)<=5.8;
+ const out=baseArrive330(obj);if(valid){const hits={plant:['plant',5,'rainforest'],'home:fridge2':['fridge',4,'fridge'],'home:plush':['bear',4,'bear'],pc:['pc',5,'computer'],trash:['trash',5,'trash'],'home:laundry':['sock',4,'sock']};if(hits[obj])bump330(...hits[obj]);}return out;
+};
+const baseDismiss330=dismissVisit298;
+dismissVisit298=function(name,status){const ok=baseDismiss330(name,status);if(ok)bump330('decline',3,'doorbell');return ok;};
+document.addEventListener('click',e=>{const b=e.target.closest?.('#tvPrev130,#tvNext130');if(!b||b.disabled||!S.tvPower130||S.finished)return;const old=S.tvChannel130;queueMicrotask(()=>{if(S.tvChannel130!==old)bump330('remote',8,'remote');});},true);
+// Store concrete memories independently from ending/bond scores. Past history remains valid.
+const REL_NAMES330={friend:'林澈',dad:'爸爸',mom:'媽媽',artist:'周墨',neighbor:'阿哲',old:'何言'};
+function remember330(person,label,points,kind){if(!REL_NAMES330[person])return;const prefix='rel:'+person+':'+S.day+':'+kind+':';if(entries330(prefix).length)return;put330(prefix+Math.max(0,Math.min(2,points))+':'+encodeURIComponent(String(label).slice(0,120)));save();}
+function memories330(person){const records=entries330('rel:'+person+':').map(x=>{const [day,kind,points,...label]=x.split(':');let text='';try{text=decodeURIComponent(label.join(':'));}catch{}return {day:Number(day),kind,points:Number(points),text};}).filter(x=>Number.isFinite(x.day)&&Number.isFinite(x.points)&&x.text);return records.sort((a,b)=>a.day-b.day);}
+function pastMemory330(person,before=S.day){const seen=memories330(person).filter(x=>x.day<before);if(seen.length)return seen.at(-1);const name=REL_NAMES330[person];const h=S.history.filter(x=>x.day<before&&String(x.title||'').startsWith('來訪｜')&&String(x.title).includes(name)).at(-1);return h?{day:h.day,text:h.label,points:/改約|道別|轉移|只談/.test(h.label)?0:1}:null;}
+function memoryLine330(person){const m=pastMemory330(person);if(!m)return '';const name=REL_NAMES330[person],score=memories330(person).filter(x=>x.day<S.day).reduce((n,x)=>n+x.points,0);return name+'：「還記得以前你選了『'+m.text+'』嗎？'+(m.points===0?'那時你也有自己的安排。今天我們慢慢聊就好。':person==='dad'?'那時我還不太明白你的創作。現在想想，我更想看看你留下的東西。':score>=3?'這些年很多小事我都有記得，謝謝你一直願意交流。':'那次的小事我一直記著，今天又能聊聊真好。')+'」';}
+const baseRecord330=recordChoice;
+recordChoice=function(title,label){const out=baseRecord330(title,label);if(String(title).startsWith('來訪｜')){const p=currentVisit160()?.[0];if(p)remember330(p,label,/改約|道別|轉移|只談/.test(label)?0:2,'visit');}if(label==='替植物澆水'&&S.plantCare>=5)miniUnlock330('rainforest');return out;};
+const visitMemory330=visitConversation250;
+visitConversation250=function(title,desc,opts){const p=currentVisit160()?.[0],line=p&&memoryLine330(p);return visitMemory330(title,(line?esc330(line)+'<br>':'')+desc,opts);};
+// Existing clients genuinely reappear, based on actual previous successful work.
+// First bookshop client can later ask for its existing commemorative edition.
+function priorClient330(id){const client=COMM190[id]?.client;return client?archive190().slice().reverse().find(a=>COMM190[a.id]?.client===client&&a.day<=S.day-2&&['good','partial'].includes(a.grade)&&a.final):null;}
+const oldAvail330=available190;
+available190=function(){const out=oldAvail330(),ids=new Set(out);if(S.day>=5){const a=archive190().slice().reverse().find(x=>x.grade==='good'&&COMM190[x.id]&&x.day<=S.day-2);if(a){const id=COMM190[a.id].client==='街角書店'?'cover':a.id;if(!['trial','first'].includes(id)&&!has('declinedOffer303:'+S.day+':'+id)&&!archive190().some(x=>x.id===id&&x.acceptedDay===S.day))ids.add(id);}}return [...ids];};
+function clientLine330(id){const a=priorClient330(id);if(!a)return '';const target=a.feedback310?.target||COMM190[a.id],palette=OPT190.palette[target.palette]||'當時的配色',layout=OPT190.layout[target.layout]||'當時的版面';return COMM190[id].client+'：「上次的〈'+COMM190[a.id].name+'〉我們還留著。'+(a.grade==='good'?'那次完整驗收，':'那次有些細節需要調整，但我們記得作品，')+'尤其是'+palette+'與'+layout+'。這次想再合作，請以新需求為準。」';}
+const oldBoard330=projectBoard190;
+projectBoard190=function(...args){const out=oldBoard330(...args),root=by('modal')?.querySelector('.workflow190');if(root){for(const b of root.querySelectorAll('[data-offer190]')){const line=clientLine330(b.dataset.offer190);if(line){const p=document.createElement('p');p.className='returnClient310';p.textContent=line;b.before(p);}}}return out;};
+const oldOffer330=offer190;
+offer190=function(id){const out=oldOffer330(id),line=clientLine330(id),brief=by('modal')?.querySelector('.brief190');if(line&&brief){const p=document.createElement('p');p.className='returnClient310';p.textContent=line;brief.append(p);}return out;};
+// Foreshadow E8 when its existing requirements are actually developing. No extra flag changes.
+// Short route-specific callbacks use actual state, not invented accomplishments.
+const routeNotes330={5:()=>S.practiceCount>=2?'你把曾經練過的畫留在桌旁。往後的工具選擇，也許不是速度和價值的二選一。':'',7:()=>S.plantCare>=2?'盆栽的新芽變成這些年的日常。你開始想，也許連一張盆栽照都有人喜歡。':S.teacher?'教學邀約讓你開始思考如何分享這些年學會的事。':'',9:()=>S.late>=1?'看到先前留下的截稿紀錄，你知道答應一件工作與完成它是兩件事。':S.ai>=40?'你已經花了不少時間理解工具。真正的問題是，如何讓自己的決定留在成品裡。':'',10:()=>S.viral>=5?'你注意到，有人追蹤你的作品，有人只記得熱門標籤；兩者並不相同。':S.skill>=40?'你翻看早年的筆觸，察覺自己已有些固定的創作習慣。':'',11:()=>S.plantCare>=3?'從新芽照片到有人詢問合作，這盆綠色室友的故事似乎越來越不尋常。':S.teacher?'想起教學的約定，你發現傳遞經驗也是一條路。':S.skill<=20?'你看著還沒有完成的草稿，重新思考想把時間留給什麼。':'',12:()=>S.style?'你終於看到一些只有自己會做的選擇。':S.fame<=5?'名聲的數字很低，但你留下的生活紀錄不必因此消失。':'這些年的每一種選擇，都可能走向不同的生活。'};
+for(const [d,note] of Object.entries(routeNotes330)){const base=chapters110[d];if(typeof base==='function')chapters110[d]=()=>{const data=base(),line=note();if(line)data[1]+='<p class="memoryLine180">'+esc330(line)+'</p>';return data;};}
+const plantForeshadow330=render;
+render=function(){const out=plantForeshadow330();const goal=by('todayGoal250');if(goal&&!S.finished&&S.plantCare>=2){let hint=by('plantForeshadow330');if(!hint){hint=document.createElement('p');hint.id='plantForeshadow330';hint.className='storyHint330';goal.after(hint);}hint.textContent=has('plantSponsor')?'盆栽來信：有人詢問它的合作報價。接下來也許會出現正式合約。':S.plantCare>=3?'盆栽紀事：有人注意到它的成長記錄，也許它會意外成為照片的主角。':'盆栽紀事：新芽出現了。記下它的成長，或許會有意想不到的後續。';}else by('plantForeshadow330')?.remove();return out;};
+function eventMarkup330(e){return '<div class="dailyStory330"><p>'+esc330(e[2])+'</p><small>生活插曲不消耗體力、不影響正式結局的判定數值；選擇會留下回憶或紀念物。</small></div>';}
+function openDaily330(e){
+ if(!e||S.finished||has330('shown:'+e[0])||has330('day:'+S.day)||!ready180())return false;
+ const day=S.day;put330('day:'+day);put330('shown:'+e[0]);save();stopMotion108();
+ let context=e[4]?eventChoice330(e[4]):null,lead=context&&DAILY330.find(x=>x[0]===e[4]);let mem=context&&lead&&lead[3][context.opt];
+ show('生活插曲｜'+e[1],(mem?'<p class="storyHint330">以前的你：'+esc330(mem[0])+'。今天這件事又有了後續。</p>':'')+eventMarkup330(e),e[3].map((x,i)=>'<button data-daily330="'+i+'">'+esc330(x[0])+'</button>').join('')+'<button id="dailySkip330">今天先略過</button>');
+ const finish=i=>{if(S.day!==day||eventChoice330(e[0]))return;put330('choice:'+e[0]+':'+day+':'+i);if(i<0){save();close();return;}const x=e[3][i];S.history.push({day,title:'生活插曲｜'+e[1],label:x[0]});if(x[3])remember330(x[3],x[0],x[4]||0,'daily');save();show('日常紀錄｜'+e[1],'<div class="dailyStory330"><p>'+esc330(x[1])+'</p><p class="storyHint330">已收藏：'+esc330(x[2])+'</p></div>','<button id="dailyDone330">繼續生活</button>');by('dailyDone330').onclick=close;};
+ by('modal').querySelectorAll('[data-daily330]').forEach(b=>b.onclick=()=>finish(Number(b.dataset.daily330)));by('dailySkip330').onclick=()=>finish(-1);return true;
+}
+function miniPoster330(d){const img=HOUSEART10[d[4]]||refinedArt[d[4]]||HOUSEART10.green;return '<div class="miniPoster330"><div class="miniBadge330">小結局</div>'+(img?'<img src="'+esc330(img)+'" alt="">':'')+'<h3>'+esc330(d[1])+'</h3><p>'+esc330(d[2])+'</p></div>';}
+function showMini330(id){const d=MINI330.find(x=>x[0]===id);if(!d)return;put330('miniShown:'+id);save();show('荒謬小結局',miniPoster330(d)+'<p class="storyHint330">人生仍在繼續。這張小結局已加入收藏，不消耗體力。</p>','<button id="miniContinue330">回到生活</button><button id="miniCollect330">查看小結局收藏</button>');by('miniContinue330').onclick=close;by('miniCollect330').onclick=()=>miniGallery330(false);}
+function miniGallery330(fromCollection=false){mergeMini330();const found=MINI330.filter(d=>miniLedger330.has(d[0])).length;show('荒謬小結局收藏', '<p>'+found+' / '+MINI330.length+'｜和九個正式人生結局分開收藏，跨周目保留。</p><div class="miniGrid330">'+MINI330.map(d=>miniLedger330.has(d[0])?miniPoster330(d):'<div class="miniLocked330"><b>？？？</b><p>線索：'+esc330(d[3])+'</p></div>').join('')+'</div>','<button id="miniBack330">返回'+(fromCollection?'結局收藏':'遊戲')+'</button>');by('miniBack330').onclick=fromCollection?()=>collection():close;}
+function memo330(){const events=DAILY330.map(e=>{const r=eventChoice330(e[0]);return r&&r.opt>=0&&e[3][r.opt]?{day:r.day,title:e[1],choice:e[3][r.opt][0],item:e[3][r.opt][2]}:null;}).filter(Boolean).sort((a,b)=>a.day-b.day);const a=archive190().filter(x=>['good','partial'].includes(x.grade)&&COMM190[x.id]);const clients={};for(const x of a){const k=COMM190[x.id].client;clients[k]=(clients[k]||0)+1;}return {paintings:S.paintings119.filter(x=>x.pixels&&/[^0]/.test(x.pixels)).length,blank:S.paintings119.filter(x=>/^0+$/.test(x.pixels)).length,commissions:a.length,returns:Object.values(clients).filter(n=>n>1).length,bear:S.seen.find(x=>x.startsWith('bear153:'))?.slice(8)||'',events,mini:entries330('mini:').filter(id=>MINI330.some(d=>d[0]===id)),relations:Object.entries(REL_NAMES330).map(([id,name])=>({name,mem:memories330(id)})).filter(x=>x.mem.length)};}
+function memoMarkup330(m){if(!m)return '<p>這份舊紀錄早於 v33.0，沒有新增日常紀念資料。</p>';return '<section class="memo330"><h3>這段人生的紀念冊</h3><div class="recapStats153">'+[['個人作品',m.paintings+' 張'],['完成委託',m.commissions+' 件'],['回頭客',m.returns+' 位'],['記下的生活插曲',m.events.length+' 件'],['荒謬小結局',m.mini.length+' 個'],['熊熊的名字',m.bear||'尚未命名']].map(([k,v])=>'<div><small>'+esc330(k)+'</small><b>'+esc330(v)+'</b></div>').join('')+'</div>'+(m.events.length?'<h4>留下的紀念物</h4><ul>'+m.events.map(e=>'<li>'+esc330(date170(e.day))+'｜<b>'+esc330(e.item)+'</b>：'+esc330(e.choice)+'</li>').join('')+'</ul>':'<p>還沒留下新的生活紀念物。</p>')+(m.mini.length?'<h4>這輪的荒謬小結局</h4><p>'+m.mini.map(id=>esc330(MINI330.find(d=>d[0]===id)?.[1]||id)).join('、')+'</p>':'')+(m.relations.length?'<h4>有人記得的事</h4>'+m.relations.map(r=>'<p><b>'+esc330(r.name)+'</b>｜'+esc330(r.mem.at(-1).text)+'（'+r.mem.length+' 段記憶）</p>').join(''):'')+'</section>';}
+function memoScreen330(){show('本周目人生紀念冊',memoMarkup330(memo330()),'<button id="memoBack330">返回遊戲</button>');by('memoBack330').onclick=close;}
+const snap330=snapshot153;snapshot153=function(id){const v=snap330(id);if(!v.viaCollection)v.memo330=memo330();return v;};
+const end330=showEndingCG;
+showEndingCG=function(id){const out=end330(id),m=reviewData153[id]?.memo330,a=by('modal')?.querySelector('.actions');if(m&&a){const n=document.createElement('div');n.innerHTML=memoMarkup330(m);a.before(n);}return out;};
+const oldReview330=reviewScreen153;
+reviewScreen153=function(id,...args){const out=oldReview330(id,...args),a=by('modal')?.querySelector('.actions');if(a){const n=document.createElement('div');n.innerHTML=memoMarkup330(reviewData153[id]?.memo330);a.before(n);}return out;};
+const oldCollection330=collection;
+collection=function(){const out=oldCollection330(),a=by('modal')?.querySelector('.actions');if(a){const b=document.createElement('button');b.textContent='荒謬小結局收藏（'+MINI330.filter(d=>miniLedger330.has(d[0])).length+'/'+MINI330.length+'）';b.onclick=()=>miniGallery330(true);a.prepend(b);}return out;};
+const menu330=by('menu150')?.querySelector('.menuPanel150');
+if(menu330){const b=document.createElement('button');b.type='button';b.textContent='荒謬小結局';b.onclick=()=>{if(!transitioning){menu.open=false;miniGallery330();}};const c=document.createElement('button');c.type='button';c.textContent='本周目人生紀念冊';c.onclick=()=>{if(!transitioning){menu.open=false;memoScreen330();}};menu330.append(b,c);}
+const SECRET_HINT330={tvGhost132:'試試不常看的電視頻道，給畫面一點時間。',fridge2:'冰箱深處似乎一直有東西在等你。',trash:'以前沒畫好的東西，也許被放錯了地方。',balcony:'試著多關心那盆不會說話的室友。',pc:'打開熟悉的創作設備，多留意名稱。',album:'舊合照或相簿裡，有你以前不敢看的東西。',laundry:'少一隻襪子這件事，也許沒那麼單純。',parcel:'有些寄來的東西，不只是一個包裹。'};
+const oldSecrets330=secretGallery;
+secretGallery=function(){const out=oldSecrets330();by('modal')?.querySelectorAll('.endcard').forEach((e,i)=>{const id=Object.keys(secretDefs)[i];if(id&&!secrets.includes(id)){const p=document.createElement('small');p.className='storyHint330';p.textContent='線索：'+SECRET_HINT330[id];e.append(p);}});return out;};
+// Existing menu listeners may hold the old function reference; explicitly rebind known buttons.
+for(const b of document.querySelectorAll('button')){if(b.textContent.trim()==='秘密事件收藏')b.onclick=()=>{menu.open=false;secretGallery();};}
+let quiet330=0;
+setInterval(()=>{
+ if(!ready180()||!completed(S.day)||S.day>12||document.querySelector('.ghost-rush305,.readCue182')||document.body.classList.contains('ending-view')){quiet330=0;return;}
+ quiet330++;if(quiet330<3)return;quiet330=0;
+ const pending=entries330('mini:').find(id=>!has330('miniShown:'+id)&&MINI330.some(d=>d[0]===id));
+ if(pending){showMini330(pending);return;}
+ if(!has330('day:'+S.day)){const e=selectEvent330(seed330(),S.day,id=>has330('shown:'+id),eventChoice330);if(e)openDaily330(e);}
+},450);
+mergeMini330();
+
 
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
