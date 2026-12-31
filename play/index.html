@@ -1048,6 +1048,33 @@ body[class*="vn-mode-"] #overlay #modal:has(> .vn-scene){display:flex!important;
 .memo330 li{margin:5px 0;line-height:1.5}.memo330 h3,.memo330 h4{margin:8px 0}.memo330 .recapStats153{margin:7px 0}
 #room.flat-room250 .door-label305{z-index:320!important;pointer-events:none;overflow:hidden;text-overflow:ellipsis}
 #room.flat-room250 :is(.visitor160,.walking-visitor270){height:var(--visitor-height314)!important;width:auto!important;aspect-ratio:100/180;box-sizing:border-box}
+</style><style id="style340">/* v34: extends the existing warm pixel interface without changing collision layers. */
+.v34nav{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 12px;position:relative}
+.v34nav button{flex:1 1 auto;padding:6px 8px;font-size:.87rem}
+.v34nav button[aria-pressed="true"]{outline:2px solid #af9666;background:#554a3c;color:#fff2d5}
+.v34body{display:grid;gap:9px}
+.v34card{padding:11px;border:2px solid #8b775e;background:rgba(245,230,199,.13);margin:5px 0;text-align:left;overflow-wrap:anywhere}
+.v34card h3{font-size:1rem;margin:0 0 6px}
+.v34card p{margin:6px 0;line-height:1.55}
+.v34card button{margin:3px 4px 3px 0;max-width:100%;white-space:normal}
+.v34card textarea,.v34card select{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:8px;font:inherit;color:#382b2d;background:#ffefd0;border:2px solid #8b775e}
+.v34counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;color:inherit;font-size:.88rem}
+.v34counts span{border:1px solid #a68e6b;padding:6px}
+.v34achgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.v34letter{white-space:pre-wrap;background:#f3e1bd;color:#4c3a32;border:2px solid #a58a64;padding:12px;margin:8px 0;font-size:.95rem}
+.v34post{display:block;width:104px;height:104px;image-rendering:pixelated;background:#e3cba3;border:3px solid #6f5444;margin:5px 0}
+.v34note{border-left:3px solid #ad9569;padding:6px 9px;line-height:1.4}
+#room .v34frame{pointer-events:none;position:absolute;z-index:4;image-rendering:pixelated;transform:none;box-sizing:border-box}
+#room .v34frame.art{width:9.5%;height:12%;left:43%;top:21%;padding:2px;background:#a47d54;border:2px solid #4f3e32;box-shadow:2px 2px #543a2b66}
+#room .v34frame.art.gold{background:#bca052;border-color:#634d39}
+#room .v34frame.art canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;background:#efdfbc}
+#room .v34frame.letter{width:5%;height:4.6%;left:38%;top:46%;z-index:101;background:#f0d6a3;border:2px solid #765235;box-shadow:1px 1px #553a2c}
+#room .v34frame.letter span{display:block;width:100%;height:100%;background:linear-gradient(35deg,transparent 46%,#9b7754 47%,#9b7754 53%,transparent 54%),linear-gradient(-35deg,transparent 46%,#9b7754 47%,#9b7754 53%,transparent 54%)}
+#room .v34frame.opened{background:#fff2d4}
+@media(max-width:540px){.v34nav button{flex:1 1 30%;font-size:.83rem}.v34achgrid{grid-template-columns:1fr}.v34card button{min-height:38px}}
+#room .v34bearBadge{position:absolute;pointer-events:none;left:26%;top:48%;width:3.8%;height:3.7%;z-index:105;box-sizing:border-box;image-rendering:pixelated;border:2px solid #69503a;background:linear-gradient(#eacb91 0 30%,#96704a 30% 43%,#f6e4b9 43% 100%);box-shadow:1px 1px #553c2a}
+#room .v34bearBadge[data-stage="2"]{background:linear-gradient(#c3bc87 0 30%,#557766 30% 43%,#e0e1a6 43% 100%)}
+#room .v34bearBadge[data-stage="3"],#room .v34bearBadge.signed{background:linear-gradient(#e4be73 0 30%,#9e6444 30% 43%,#fff2c5 43% 100%)}
 </style></head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
@@ -1101,7 +1128,7 @@ body[class*="vn-mode-"] #overlay #modal:has(> .vn-scene){display:flex!important;
  sync();
 })();
 </script><div id="app" inert>
-<header><div><h1>原來你說的 AI 不是指 Adobe Illustrator 嗎？</h1><div class="sub">A PIXEL ARTIST'S LIFE SIMULATION｜江予白｜統合測試版 02</div></div><button id="collection">結局收藏簿</button></header><div class="savebar108"><span id="time111" style="align-self:center;font-weight:bold;white-space:nowrap">08:00・早上</span><button id="manualSave108">存檔</button><button id="manualLoad108">讀檔</button><button id="newGame109">新遊戲</button><details id="audioSettings140"><summary id="audioSummary140">音樂與音效</summary><div class="audio-panel140"><label class="audio-check140"><input type="checkbox" id="audioEnabled140"> 啟用聲音</label><label for="musicVolume140">背景音樂 <output id="musicValue140"></output></label><input type="range" id="musicVolume140" min="0" max="100" step="1"><label for="fxVolume140">互動音效 <output id="fxValue140"></output></label><input type="range" id="fxVolume140" min="0" max="100" step="1"><button type="button" id="audioTest140">試聽音效</button><small id="audioStatus140" role="status">點擊遊戲後啟用音訊</small></div></details></div>
+<header><div><h1>原來你說的 AI 不是指 Adobe Illustrator 嗎？</h1><div class="sub">A PIXEL ARTIST'S LIFE SIMULATION｜江予白｜v34.0｜人生失控篇</div></div><button id="collection">結局收藏簿</button></header><div class="savebar108"><span id="time111" style="align-self:center;font-weight:bold;white-space:nowrap">08:00・早上</span><button id="manualSave108">存檔</button><button id="manualLoad108">讀檔</button><button id="newGame109">新遊戲</button><details id="audioSettings140"><summary id="audioSummary140">音樂與音效</summary><div class="audio-panel140"><label class="audio-check140"><input type="checkbox" id="audioEnabled140"> 啟用聲音</label><label for="musicVolume140">背景音樂 <output id="musicValue140"></output></label><input type="range" id="musicVolume140" min="0" max="100" step="1"><label for="fxVolume140">互動音效 <output id="fxValue140"></output></label><input type="range" id="fxVolume140" min="0" max="100" step="1"><button type="button" id="audioTest140">試聽音效</button><small id="audioStatus140" role="status">點擊遊戲後啟用音訊</small></div></details></div>
 <section class="panel"><div class="topline"><b id="day">第 1 天｜新人繪師</b><span id="money">存款：$1200</span><span id="actionsLeft">今日行動：0 / 2</span></div><div class="stats" id="stats"></div><div class="arc-panel134"><div class="arc-text134"><b id="arcStage134">起步｜第一張作品</b><small id="arcHint134">親手畫一幅作品，再發到 Pixter。</small></div><div class="arc-actions134"><button id="arcGoal134">階段目標</button><button id="arcInbox134">人生來信</button></div></div></section>
 <section class="panel"><div class="topline"><b>▣ 我的工作室</b><span class="small">靠近物件會出現描邊，點擊物件會自動走近</span></div><div class="room house10" id="room" data-area="studio" data-prebuilt="yes" style="background-image:url(embedded/70f7eca830efb78745a0b3ed5eb65a4f.webp)"><button class="scene-item10 scene-click10" style="left:17%;top:36%;width:26%;height:33%;z-index:2" type="button" data-object="window" data-ax="29" data-ay="87" data-label="窗戶" aria-label="窗戶" title="窗戶"><img src="embedded/58a49cf19e7a151df7145d1030d4826d.webp" alt="" draggable="false"></button><div class="scene-item10" style="left:62%;top:27%;width:25%;height:18%;z-index:47"><img src="embedded/c0d1d9736cbd8c7f50f0e6233de55599.png" alt="" draggable="false"></div><div class="scene-item10" style="left:77%;top:28%;width:7%;height:14%;z-index:48"><img src="embedded/d2df24263f638c596edaa083d1cc7785.webp" alt="" draggable="false"></div><div class="scene-item10" style="left:38%;top:17%;width:8%;height:14%;z-index:37"><img src="embedded/558ae2beadf75dc689f786c38958b081.webp" alt="" draggable="false"></div><div class="scene-item10" style="left:79%;top:12%;width:3.5%;height:10%;z-index:32"><img src="embedded/384d41080da1a45c581a9a3b9783c266.webp" alt="" draggable="false"></div><button class="scene-item10 scene-click10" style="left:14%;top:65.5%;width:24%;height:30%;z-index:86" type="button" data-object="bed" data-ax="19" data-ay="76" data-label="床鋪" aria-label="床鋪" title="床鋪"><img src="embedded/1b09502ec63f341c9c05bb1fc7c0ade5.webp" alt="" draggable="false"></button><button class="scene-item10 scene-click10" style="left:38%;top:64%;width:15%;height:54%;z-index:84" type="button" data-object="shelf" data-ax="38" data-ay="69" data-label="書櫃" aria-label="書櫃" title="書櫃"><img src="embedded/9d3348902de5741addfd3df9c671f7b3.png" alt="" draggable="false"></button><button class="scene-item10 scene-click10" style="left:46%;top:77%;width:5.8%;height:14%;z-index:97" type="button" data-object="plant" data-ax="46" data-ay="82" data-label="盆栽" aria-label="盆栽" title="盆栽"><img src="embedded/3f55ca613baa7b038ecab3d5b8506cd5.png" alt="" draggable="false"></button><button class="scene-item10 scene-click10 desk10" style="left:63%;top:78%;width:27%;height:32%;z-index:98" type="button" data-object="desk" data-ax="75" data-ay="82" data-label="畫桌" aria-label="畫桌" title="畫桌"><img src="embedded/32e461625ce2f81215520e7e1857f4a2.webp" alt="" draggable="false"></button><button class="scene-item10 scene-click10 monitor10" style="left:63%;top:51%;width:10%;height:17%;z-index:99" type="button" data-object="pc" data-ax="51" data-ay="83" data-label="電腦" aria-label="電腦" title="電腦"><img src="embedded/2e044ff0c14f5c74b3ac336eeb2312de.webp" alt="" draggable="false"></button><div class="scene-item10" style="left:73%;top:52%;width:4%;height:11%;z-index:99"><img src="embedded/08cac1157876df1603f879ab21252333.webp" alt="" draggable="false"></div><div class="scene-item10" style="left:62%;top:54%;width:7.5%;height:3%;z-index:100"><img src="embedded/92ae77af84ff0a88eca5715446382ad0.png" alt="" draggable="false"></div><button class="scene-item10 scene-click10" style="left:70%;top:54%;width:4.7%;height:4%;z-index:100" type="button" data-object="desk" data-ax="75" data-ay="82" data-label="速寫本" aria-label="速寫本" title="速寫本"><img src="embedded/fc149cf1d3cd96ae80344cd7ae011418.webp" alt="" draggable="false"></button><button class="scene-item10 scene-click10" style="left:53%;top:54%;width:2.4%;height:3%;z-index:100" type="button" data-object="phone" data-ax="51" data-ay="83" data-label="手機" aria-label="手機" title="手機"><img src="embedded/92a210f3550dc2be32bbd5b98d66196d.webp" alt="" draggable="false"></button><div class="scene-item10" style="left:63%;top:87%;width:10%;height:21%;z-index:107"><img src="embedded/11cc0b48f8ad90a76b93bec5c18ae146.webp" alt="" draggable="false"></div><button class="scene-item10 scene-click10" style="left:78%;top:80%;width:3.8%;height:9%;z-index:100" type="button" data-object="trash" data-ax="84" data-ay="84" data-label="垃圾桶" aria-label="垃圾桶" title="垃圾桶"><img src="embedded/8de1d94093eab3b700f5451fd9b03eed.png" alt="" draggable="false"></button><div class="scene-item10" style="left:46%;top:96%;width:28%;height:13%;z-index:1"><img src="embedded/a3b191e061a85bfa7259313b69867fdb.webp" alt="" draggable="false"></div><button class="scene-item10 scene-click10 scene-door10" style="left:90%;top:58%;width:12%;height:45%;z-index:2" type="button" data-door="hall" data-ax="90" data-ay="64" data-label="走廊" aria-label="走廊" title="走廊"><img src="embedded/f39e8ae2f7e1e6b5cd977be684b4404f.webp" alt="" draggable="false"><span class="scene-label10">走廊</span></button><div id="player" class="player" style="left:89%;top:92%;z-index:112"><img class="boot-character" src="embedded/0d76722cbe2927a11fc52d402d6dfba1.png" alt="主角"></div><div class="fade-room"></div></div><div id="bootStatus" role="status" style="padding:7px;background:#fff3d1;color:#543d35;border:1px solid #bca78e;font-size:12px">場景已預先載入，正在啟動操作。若這行一直顯示，代表目前的檔案預覽沒有執行遊戲程式；請下載後用 Safari 或 Chrome 開啟。</div><div class="hint">操作：WASD／方向鍵移動・點地板走路・點家具或門自動走近；靠近後按 E。手機可使用下方方向鍵。</div><div class="pad"><span></span><button data-move="up">▲</button><span></span><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button><button id="interactPad" type="button">互動 E</button></div><div id="targetHint114" class="small" role="status" aria-live="polite">靠近家具，或直接點選物件</div><div id="inputStatus" class="small" role="status" style="text-align:center;margin:6px 0">操作尚未啟動</div><button id="unstick" type="button" style="display:block;margin:6px auto;min-height:40px;font-size:12px">解除卡住（回到房間安全位置）</button></section>
 <section class="panel home-panel"><div class="topline"><b>▣ 家中的其他角落</b><span class="small">不只有工作，也要好好生活</span></div><div class="home-grid">
@@ -6351,6 +6378,191 @@ setInterval(()=>{
 },450);
 mergeMini330();
 
+
+// v34.0 — Lives in motion. Optional paths use the old saved S.seen array.
+// No new ending, bonus stat farming, or core save format changes.
+const V34='v34:',V34_LEDGER='artist_achievements_v340',V34_REPLAY='artist_life_echo_v340';
+const esc340=esc330;
+function read340(k,otherwise=null){const p=V34+k+':',e=S.seen.find(x=>typeof x==='string'&&x.startsWith(p));if(!e)return otherwise;try{return JSON.parse(e.slice(p.length))}catch{return otherwise}}
+function write340(k,v){const p=V34+k+':';S.seen=S.seen.filter(x=>typeof x!=='string'||!x.startsWith(p));S.seen.push(p+JSON.stringify(v));save();return v}
+function once340(k,v=true){if(read340(k)!==null)return false;write340(k,v);return true}
+function at340(d=S.day){return year121(Math.min(12,Math.max(1,d)))}
+function safe340(k,def){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??def}catch{return def}}
+function store340(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+const ACH340=[
+ ['letter','時間郵差','第十年拆開自己曾經寄出的信。'],
+ ['bear','棉花公司的法定代表','完成熊熊的秘密工作。'],
+ ['sock','跨次元物流專員','找回已經失蹤的襪子故事。'],
+ ['archive','畫稿時光機','讓被丟掉的草稿重新被看見。'],
+ ['neighbor','六人六種人生','讀過六位角色各自的近況。'],
+ ['reply','沒有消失的回信','回覆一封跨年的角色來信。'],
+ ['network','演算法看不懂我','處理一則自己作品引起的社群後續。'],
+ ['proposal','客戶，這樣也可以吧？','用正式核准的替代提案完成委託。'],
+ ['paths','不只一種創作方法','成功委託曾使用兩種不同來源。'],
+ ['career','意外兼職人生','完成沒有依靠委託的地方創作支線。'],
+ ['echo','我以前是不是……','發現上周目留下的真實回音。'],
+ ['idle','江予白：你還在嗎？','在空閒時聽見主角對自己的吐槽。'],
+ ['season','四季的日子','閱讀三個不同年份的日期插曲。']
+];
+let achievements340=new Set((Array.isArray(safe340(V34_LEDGER,[]))?safe340(V34_LEDGER,[]):[]).filter(id=>ACH340.some(x=>x[0]===id)));
+function achieve340(id,silent=false){if(!ACH340.some(x=>x[0]===id))return false;if(read340('ach:'+id)!==null)return false;write340('ach:'+id,S.day);const fresh=!achievements340.has(id);achievements340.add(id);store340(V34_LEDGER,[...achievements340]);if(fresh&&!silent)notice(ACH340.find(x=>x[0]===id)[1],'已收錄於隱藏成就；不影響人生數值。',true);return fresh}
+for(const a of ACH340)if(read340('ach:'+a[0])!==null)achievements340.add(a[0]);store340(V34_LEDGER,[...achievements340]);
+const ROUTES340=[
+ {id:'bear',name:'熊熊的秘密人生',steps:[['home:plush','床上的熊熊',1],['desk','工作室的速寫本',2],['home:parcel','玄關的包裹',5]],clues:['先去臥室，和那位總是不工作的室友說說話。','下一個年份，到書桌前看看；被棉花塞住的工時表也需要設計。','第五年以後，玄關收到的東西似乎不是寄給你。'],stage:['熊熊的工時表多了一處歪歪的簽名。你決定先替它保留這份資料。','畫本內夾著一份「無業熊熊股份有限公司」識別提案。這麼多年，牠居然還記得自己的品牌。','玄關有一封寫著熊熊名字的委託信：請設計一張永遠不需要修改的工時表。'],choices:[['幫熊熊設計官方名片','你把名片塞在娃娃旁。它現在有正式職稱：專案監督。','棉花公司名片'],['讓熊熊自己決定','你替它回信：本人偏好無限期休假。對方表示理解。','無限期休假通知']]},
+ {id:'sock',name:'襪子的異世界快遞',steps:[['home:laundry','陽台曬衣架',1],['home:fridge2','廚房冰箱',3],['home:laundry','陽台曬衣架',7]],clues:['陽台少一隻襪子，不一定只是晾衣失誤。','第三年之後，看看冰箱深處有沒有來自另一個世界的便條。','第七年以後，回到最初的曬衣架。'],stage:['一張小紙條寫著：「左襪已離開原本的配對系統。」你把它收了起來。','冰箱出現一張奇怪的寄件單，內容是左襪，而不是布丁。日期還寫錯一年。','多年後，曬衣架上多了一張襪子旅行明信片。它找到了另一隻不必與自己相同的襪子。'],choices:[['把它們畫成旅行漫畫','你終於畫完了這本無法用常理解釋的旅行誌。','襪子旅行誌'],['尊重襪子的獨立生活','你把明信片貼進日記，還留下一格給未來的旅程。','異世界郵戳']]},
+ {id:'archive',name:'被遺忘的作品檔案',steps:[['trash','工作室垃圾桶',1],['home:album','客廳相簿',3],['pc','工作室電腦',8]],clues:['垃圾桶裡也許有一張不該丟掉的草稿。','第三年以後，在客廳翻翻相簿。','第八年以後，回到電腦前，把最初的東西整理成檔案。'],stage:['你找到一張畫歪的舊草稿。背面有一個很早就被忘記的日期。','相簿裡的舊照片，讓你想起這張草稿究竟畫的是什麼。','你終於把草稿、照片和這些年的作品放進同一份資料夾。它們沒有必要看起來一樣。'],choices:[['整理成私人創作檔案','你保留了每個年代的筆觸，沒有刪掉最早的錯誤。','十年作品索引'],['留下匿名的小展覽','你選了一張最初的草稿與一張現在的作品，讓兩個年代彼此對話。','舊畫小展覽']] }
+];
+function routeState340(id){const v=read340('route:'+id,[]);return Array.isArray(v)?v:[]}
+function routeStep340(id,obj,day,year){const r=ROUTES340.find(x=>x.id===id),h=routeState340(id),step=r?.steps[h.length];return step&&step[0]===obj&&year>=step[2]&&(!h.length||year>h.at(-1).year)?{step:h.length,day,year}:null;}
+function routeArrival340(obj){for(const r of ROUTES340){const next=routeStep340(r.id,obj,S.day,at340());if(!next)continue;const h=routeState340(r.id);write340('route:'+r.id,[...h,next]);notice('世界線新線索',r.name+'｜'+r.stage[next.step],false);room340();}}
+const NPC340=[
+ ['mom',2,'自己的手帳','媽媽把旅行與食譜記在手帳裡，說不再每天等孩子回訊息，有空也要去走走。','傳一張自己今天的速寫','祝她旅途順利'],
+ ['friend',3,'第一次印小誌','林澈把不敢公開的草稿印成十本小誌，送給朋友而不是追趕排名。','交換一本小誌','替他的決心祝福'],
+ ['dad',4,'突然開始拍照','爸爸開始學手機攝影，拍的第一張照片竟然是家裡的插座。','教他一個構圖方式','請他保留最初的照片'],
+ ['artist',5,'自己的工作規則','周墨開始用一頁小文檔寫下工具來源與授權，覺得比每次吵架有效。','交換一張流程小抄','祝她順利整理'],
+ ['neighbor',6,'烘焙的小生意','阿哲帶著一批太扁的餅乾去社區市集，意外有人喜歡它們的形狀。','替餅乾想一個名字','請他保留原來的形狀'],
+ ['friend',8,'先暫停一下','林澈暫停一份長期合作，去學新的印刷方式。他想把自己喜歡的作品留下來。','分享以前的畫','說等他慢慢回來'],
+ ['mom',9,'媽媽也開展了','媽媽跟朋友合辦一個小小的食譜交換會，第一次把自己的手帳借出去。','為食譜寫一句祝福','問她活動好不好玩'],
+ ['artist',10,'另一個工作室','周墨和朋友共用一個小工作室，仍保留各自的創作選擇。她希望不必選邊站才能合作。','問她新的工作方式','送一張工作室祝福卡'],
+ ['old',11,'從舊卡片開始','何言找到兒時交換的畫，開始整理老朋友的作品。多年不聯絡，也不代表忘了彼此。','交換一頁回憶','請他留下原來的卡片'],
+ ['dad',12,'整理相簿的人','爸爸終於把兩個人的新舊作品照放進同一本相簿，也拍下自己的生活。','約他一起看相簿','請他多拍自己的照片'],
+ ['neighbor',10,'形狀不重要','阿哲現在只在有空時烤餅乾，反而交到認識很多年的朋友。','替他的放鬆祝福','約定改天交換點心'],
+ ['old',12,'重新開始的畫本','何言買了一本新的畫本，不打算為了任何排名填滿它。','約他一起畫一頁','祝他慢慢畫']
+];
+const npcId340=(n)=>n[0]+'-'+n[1];
+function npcText340(n){const saved=read340('npc:'+npcId340(n));return saved?.text||n[3]}
+function updateNPC340(){for(const n of NPC340){if(n[1]>S.day||read340('npc:'+npcId340(n))!==null)continue;const m=pastMemory330(n[0],n[1]);write340('npc:'+npcId340(n),{day:n[1],text:n[3]+(m?' 對方也記得你以前的選擇「'+m.text+'」。':'')});}}
+function unreadNPC340(){return NPC340.filter(n=>n[1]<=S.day&&!read340('read:'+npcId340(n),false))}
+function readNPC340(n){if(n[1]>S.day||S.finished)return;once340('read:'+npcId340(n),true);const unique=new Set(NPC340.filter(x=>read340('read:'+npcId340(x),false)).map(x=>x[0]));if(unique.size>=6)achieve340('neighbor')}
+function replyNPC340(n,i){if(S.finished||n[1]>S.day||![0,1].includes(i)||!once340('reply:'+npcId340(n),i))return false;readNPC340(n);remember340(n[0],n[4+i],npcId340(n));achieve340('reply');return true}
+function remember340(person,label,id){remember330(person,label,1,'life340-'+id);}
+const SEASONS340=[
+ [1,'年初的空白頁','新的一年，你在屋裡找到一張還未寫任何東西的月曆。','寫下想做的事','讓它保持空白'],
+ [4,'六月的梅雨日','雨聲把窗外的顏色洗淡了。你發現有些日子本身就值得畫。','記下一種雨的顏色','只聽一會兒雨聲'],
+ [8,'九月的秋日交換','樓下有人分享舊書與小畫。你看到的每一張圖都帶著不一樣的故事。','留一張自己的小卡','抄下一句喜歡的話'],
+ [11,'十二月的年末紙箱','收拾舊物時，你發現想留下的東西和以前變得不一樣。','保留最早的草稿','保留今年的生活記錄']
+];
+function seasonal340(d,i){const n=SEASONS340.find(z=>z[0]===d);if(!n||d>S.day||S.finished||![0,1].includes(i)||!once340('season:'+d,i))return false;if(SEASONS340.filter(x=>read340('season:'+x[0])!==null).length>=3)achieve340('season');return true}
+function letter340(text,goal){if(S.finished||at340()>=10||read340('letter')||typeof text!=='string'||!text.trim()||!['art','life','people'].includes(goal))return false;write340('letter',{day:S.day,year:at340(),text:text.trim().slice(0,220),goal});return true}
+function openLetter340(){if(at340()<10||!read340('letter')||S.finished)return false;if(once340('letterRead',S.day))achieve340('letter');return true}
+const letterGoals340={art:'保留自己的創作',life:'留下生活中的小事',people:'記得身邊的人'};
+function letterResult340(){const l=read340('letter');if(!l)return '';const m=memo330(),choices=NPC340.filter(n=>read340('reply:'+npcId340(n))!==null).length;
+ const reflection=l.goal==='art'?(m.paintings||m.commissions?'當初想留下創作，現在有一份可以翻開的作品紀錄。它不必證明自己是最好的。':'當初想留下創作；這些年也許走了不同的路，畫畫仍然可以從今天開始。'):l.goal==='life'?(m.events.length?'你選擇留住生活，紀念冊裡的日常小事就是這些年的證據。':'即使沒有收藏很多紀念物，生活本身也不需要完整的紀錄才能成立。'):(choices?'你記得以前想珍惜身邊的人。有些回信，成了多年後仍能提起的話題。':'有些訊息當年沒有回覆；如果還想聯絡，今天依舊可以重新開始。');
+ return '你已留下 '+m.paintings+' 張個人作品、'+m.commissions+' 件完成委託、'+m.events.length+' 段生活插曲，回覆了 '+choices+' 封新來信。\n'+reflection;}
+function networkKind340(post){const pixels=String(post.pixels||''),non=[...pixels].filter(c=>c!=='0');const coverage=pixels.length?non.length/pixels.length:0,colors=new Set(non).size;if(coverage<=.23&&colors<=3)return 'meme';if(Number(post.likes)>=20)return 'remix';return (post.day%2)?'quiet':'credit'}
+const NETWORK340={
+ meme:['被迷因搶了鏡頭','轉載帳號把你的簡單構圖當成「還沒開始但已經下班」的梗圖。有人追著梗來，卻不是每個人都認得原作者。','接受迷因，另留作品頁','請轉載者補上原作者','你把梗圖與自己的正式作品分開，讓初來乍到的人也找到原作。','轉載者補上了創作者名稱；你提醒自己作品不必憑笑點才算有價值。'],
+ remix:['粉絲二創的邀請','有讀者想用你這張受注意的作品做自己的版本，先來問你怎樣署名。','允許非商業二創並署名','保留這張作品的使用權','對方留下署名和原文連結，分享了自己的版本。','對方接受你的決定，改用自己的原創題材。'],
+ quiet:['沒有登上推薦的畫','有一位讀者沒有跟著熱門標籤，而是安靜留下問題，希望了解你為何選擇這個配色。','分享創作考量','保留自己的私人創作過程','你寫下創作思路，得到一封很長的回覆。','對方尊重你的空間，仍然留下了欣賞的留言。'],
+ credit:['作品的來源討論','社群上有人在猜這張圖是怎樣完成的。也有人提醒大家不要只靠外觀斷定來源。','說明自己的創作來源','不參與猜測，留下作品即可','你如實標明自己的工具與參與方式，討論回到作品本身。','你決定不把自己拉進爭論，保留原貼文與原檔。']
+};
+function networkEvents340(){return ownPosts121().filter(p=>p&&p.day<S.day&&typeof p.id==='string'&&p.pixels).map(p=>({p,kind:networkKind340(p),done:read340('network:'+p.id)}))}
+function resolveNetwork340(id,i){const n=networkEvents340().find(x=>x.p.id===id);if(!n||S.finished||![0,1].includes(i)||n.done!==null)return false;write340('network:'+id,{kind:n.kind,choice:i});achieve340('network');return true}
+const CAREER340=[['社區小誌','把住附近的人講過的故事排成小誌。','街角故事小誌','社區把你的小誌放在公共書架，讀者開始交換自己的故事。'],['生活速寫','在圖書館協助整理一小角落的地方記憶。','地方風景冊','一本畫冊記下十年來變動的街景，圖書館請你替它寫序。'],['道具修補','替鄰里修補舊畫框和小展示牌。','修補工作記錄','有人帶著十年前的畫框再來找你，這次還多帶了一張自己的畫。']];
+function careerEligible340(){return at340()>=3&&at340()<=8&&!archive190().some(a=>['good','partial'].includes(a.grade))}
+function selectCareer340(i){if(S.finished||!careerEligible340()||!CAREER340[i]||read340('career'))return false;write340('career',{i,year:at340()});return true}
+function finishCareer340(){const c=read340('career');if(S.finished||!c||at340()<Math.max(8,c.year+2)||read340('careerDone')!==null)return false;write340('careerDone',S.day);achieve340('career');return true}
+function echo340(){const e=read340('echo');return e&&typeof e==='object'?e:null}
+function initEcho340(){if(S.finished||read340('echo')||read340('echoChecked'))return;const last=safe340(V34_REPLAY,null);if(last&&typeof last==='object'&&typeof last.id==='string'&&typeof last.detail==='string'&&!S.seen.includes('endReceipt297:'+last.id))write340('echo',last);write340('echoChecked',true)}
+function rememberRun340(id){if(!S.finished||!['E1','E2','E3','E4','E5','E6','E7','E8','TRUE'].includes(id)||read340('completion'))return;const letter=read340('letter'),route=ROUTES340.find(r=>read340('routeDone:'+r.id)!==null),mem=memo330(),detail=route?'曾經留下「'+route.name+'」的奇怪記憶。':letter?'曾經寄過一封信給未來的自己。':mem.bear?'曾經替熊熊取名「'+mem.bear+'」。':mem.events.length?'曾經把「'+mem.events.at(-1).item+'」收進紀念冊。':'曾經完成另一段創作者的人生。';write340('completion',id);store340(V34_REPLAY,{id,detail});}
+const baseEnd340=ending;ending=function(id){const out=baseEnd340(id);if(S.finished&&has('endReceipt297:'+id))rememberRun340(id);return out;};
+const baseTrue340=trueEnd;trueEnd=function(){const was=S.finished,out=baseTrue340();if(!was&&S.finished&&S.trueSeen)rememberRun340('TRUE');return out;};
+// Client-approved alternate composition. Locks before drawing, affects the same evaluation, never waives provenance.
+function alternative340(j){if(!j||!COMM190[j.id]||['trial','first'].includes(j.id)||COMM190[j.id].process)return null;const d=COMM190[j.id];return {motif:d.motif,palette:d.palette,layout:d.layout==='center'?'left':'center'};}
+function chooseProposal340(j){const alt=alternative340(j);if(S.finished||!alt||job190()!==j||j.first||j.final||j.proposal340||j.workspace215?.pixels?.split('').some(x=>x!=='0'))return false;j.proposal340=alt;save();return true;}
+const baseDetails340=details190;details190=function(j){const t=baseDetails340(j),a=alternative340(j);return a&&j.proposal340&&Object.keys(a).every(k=>a[k]===j.proposal340[k])?{...t,...a}:t;};
+const baseBrief340=brief190;brief190=function(j,...args){const out=baseBrief340(j,...args);return out+(j.proposal340?'<p class="v34note">客戶已核准替代提案：'+esc340(OPT190.layout[details190(j).layout])+'，其他需求、報酬及來源政策不變。原需求文字中的構圖以此核准版本為準。</p>':'');};
+const baseDesign340=design190;design190=function(revise){const out=baseDesign340(revise),j=job190(),root=by('modal')?.querySelector('.studioEditor215');if(!j||!root||revise)return out;const alt=alternative340(j);if(alt&&!j.proposal340&&!j.first){const b=document.createElement('button');b.type='button';b.textContent='提案另一種構圖｜'+OPT190.layout[alt.layout];b.onclick=()=>{if(!chooseProposal340(j)){b.textContent='請先清空未保存的草稿，或繼續原需求';return;}design190(false);};const info=document.createElement('p');info.className='v34note';info.textContent='客戶接受一次替代構圖提案，須在繪製前確認；畫面仍須依新需求驗收。';info.append(document.createElement('br'),b);root.prepend(info);}return out;};
+const baseFinish340=finishProject190;finishProject190=function(result,keep=true){const j=job190(),proposal=j?.proposal340,out=baseFinish340(result,keep);if(out&&['good','partial'].includes(out.grade)){if(proposal){out.proposal340=proposal;save();achieve340('proposal');}if(new Set(archive190().filter(a=>['good','partial'].includes(a.grade)&&['hand','guided','gallery','mixed','generated'].includes(a.source)).map(a=>a.source)).size>=2)achieve340('paths');}return out;};
+// Actual object arrivals, not keypress counts. The normal interaction always takes precedence.
+const baseArrive340=arrive;arrive=function(obj){const e=interactionElement(obj),valid=ui()&&!S.finished&&e&&!e.hidden&&objectDistance(e,S.x,S.y)<=5.8;const out=baseArrive340(obj);if(valid)routeArrival340(obj);return out;};
+const baseVisit340=visitConversation250;visitConversation250=function(title,desc,opts){const p=currentVisit160()?.[0],n=NPC340.filter(x=>x[0]===p&&x[1]<S.day).at(-1);return baseVisit340(title,(n?esc340(REL_NAMES330[p]+'：「'+npcText340(n)+'」')+'<br>':'')+desc,opts);};
+// Scene changes are small, nonblocking and use existing game artwork / genuine player pixels.
+function room340(){const r=by('room');if(!r)return;const y=at340(),bear=routeState340('bear');
+ // The original bear and furniture are baked into background art. Do not move their hitboxes.
+ let badge=r.querySelector('.v34bearBadge');
+ if(currentRoom==='bedroom'&&bear.length){if(!badge){badge=document.createElement('span');badge.className='v34bearBadge';badge.setAttribute('aria-hidden','true');r.append(badge);}badge.dataset.stage=String(bear.length);badge.classList.toggle('signed',read340('routeDone:bear')!==null);}else badge?.remove();
+ const p=currentRoom==='studio'&&y>=3?S.paintings119.slice().reverse().find(x=>paintValid119(x.pixels)&&/[^0]/.test(x.pixels)):null;
+ const letter=currentRoom==='bedroom'&&read340('letter');let prop=r.querySelector('.v34frame');
+ const kind=p?'art':letter?'letter':'';
+ if(!kind){prop?.remove();return;}if(!prop||prop.dataset.kind!==kind){prop?.remove();prop=document.createElement('div');prop.className='v34frame '+kind;prop.dataset.kind=kind;prop.setAttribute('aria-hidden','true');if(p){const c=document.createElement('canvas');c.width=c.height=24;prop.append(c);}else{const i=document.createElement('span');prop.append(i);}r.append(prop)}
+ if(p&&prop.dataset.pixels!==p.pixels){paintDraw119(prop.querySelector('canvas'),p.pixels);prop.dataset.pixels=p.pixels}
+ if(p)prop.classList.toggle('gold',archive190().filter(a=>['good','partial'].includes(a.grade)).length>=3);else prop.classList.toggle('opened',!!read340('letterRead'));
+}
+const baseDraw340=drawRoom;drawRoom=function(area){const out=baseDraw340(area);room340();return out;};
+const baseRender340=render;render=function(){const out=baseRender340();room340();if(!S.finished&&by('app')&&!by('app').inert){updateNPC340();initEcho340();}return out;};
+function routeFinish340(id,i){const r=ROUTES340.find(x=>x.id===id);if(!r||S.finished||routeState340(id).length!==r.steps.length||!r.choices[i]||!once340('routeDone:'+id,i))return false;achieve340(id);room340();return true}
+const card340=(title,body,buttons='')=>'<section class="v34card"><h3>'+esc340(title)+'</h3>'+body+buttons+'</section>';
+const text340=t=>'<p>'+esc340(t)+'</p>';
+function storyScreen340(tab='home',back=close){
+ if(!S.finished){updateNPC340();initEcho340();}
+ const nav=[['home','故事簿'],['routes','世界線'],['npc','人物來信'],['letter','時間郵箱'],['net','社群回音'],['other','特別日子'],['ach','成就']];
+ let html='<div class="v34nav">'+nav.map(([k,n])=>'<button type="button" data-v34tab="'+k+'" aria-pressed="'+(tab===k)+'">'+n+'</button>').join('')+'</div><div class="v34body">';
+ if(tab==='home'){
+ const ready=ROUTES340.filter(r=>routeState340(r.id).length===r.steps.length&&read340('routeDone:'+r.id)===null).length,unread=unreadNPC340().length,net=networkEvents340().filter(x=>x.done===null).length;
+ html+=card340('人生失控篇',text340('第 '+at340()+' 年｜每段生活都有自己的時間。故事不消耗主要行動，也不修改九種人生結局。')+'<div class="v34counts"><span>世界線 '+ROUTES340.filter(r=>read340('routeDone:'+r.id)!==null).length+'/3</span><span>來信 '+unread+' 封未讀</span><span>社群後續 '+net+' 則</span><span>成就 '+achievements340.size+'/'+ACH340.length+'</span></div>',ready?'<button data-v34goto="routes">完成新的世界線</button>':'');
+ const e=echo340();if(e)html+=card340('似曾相識',text340('桌上的東西看起來很熟悉。你'+e.detail),read340('echoRead')?text340('這次，你可以選擇不一樣的生活。'):'<button id="echoOpen340">留住這段回音</button>');
+ html+=card340('從哪裡開始？',text340('到臥室和熊熊說話、看看垃圾桶、或去陽台找找襪子。這些事情可能在幾年後再次出現。'));
+ }else if(tab==='routes'){
+ for(const r of ROUTES340){const h=routeState340(r.id),done=read340('routeDone:'+r.id);html+=card340(h.length?r.name:'未發現的世界線',text340('探索 '+h.length+' / '+r.steps.length)+h.map((z,i)=>text340('第 '+z.year+' 年｜'+r.stage[i])).join('')+(done!==null?text340(r.choices[done][1]+'｜紀念物：'+r.choices[done][2]):h.length===r.steps.length?(S.finished?text340('本輪已結束。'):text340('你想怎麼結束這段小故事？')+r.choices.map((c,i)=>'<button data-v34route="'+r.id+':'+i+'">'+esc340(c[0])+'</button>').join('')):text340('線索：'+r.clues[h.length])));}
+ }else if(tab==='npc'){
+ const list=NPC340.filter(n=>n[1]<=S.day).sort((a,b)=>b[1]-a[1]);html+=list.length?list.map(n=>{const id=npcId340(n),reply=read340('reply:'+id);return card340((read340('read:'+id)?'':'未讀｜')+REL_NAMES330[n[0]]+'・'+n[2],text340(date170(n[1]))+text340(npcText340(n))+(reply!==null?text340('你曾回覆：'+n[4+reply]):(S.finished?'':'<button data-v34read="'+id+'">標為已讀</button>')+(!S.finished?n.slice(4,6).map((x,i)=>'<button data-v34reply="'+id+':'+i+'">'+esc340(x)+'</button>').join(''):'')));}).join(''):text340('還沒有來信。角色會隨年份過自己的生活。');
+ }else if(tab==='letter'){
+ const l=read340('letter');if(!l&&at340()<10&&!S.finished)html+=card340('寄給第十年的自己',text340(at340()===1?'第一年的你，有什麼想告訴十年後的自己？':'你現在是第 '+at340()+' 年。仍可寄信，但日期會如實保留。')+'<label>想記得的是<select id="letterGoal340">'+Object.entries(letterGoals340).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label><textarea id="letterText340" maxlength="220" rows="4" placeholder="給未來的我……（僅存於你的遊戲存檔）"></textarea><button id="letterSeal340">封存這封信</button><p id="letterStatus340" role="status"></p>');
+ else if(!l)html+=text340('沒有寄出的信。這輪的人生不會被補寫一段不存在的回憶。');
+ else html+=card340('第 '+l.year+' 年寄出的信',read340('letterRead')?'<blockquote class="v34letter">'+esc340(l.text)+'</blockquote>'+text340(letterResult340()):text340(at340()<10?'信件仍封著。第十年再次回來。':'這封信終於到達了。')+(at340()>=10&&!S.finished?'<button id="letterOpen340">拆開當年寄出的信</button>':''));
+ }else if(tab==='net'){
+ const list=networkEvents340();html+=list.length?list.map(n=>{const a=NETWORK340[n.kind];return card340(a[0],text340('第 '+at340(n.p.day)+' 年的作品｜'+String(n.p.caption||'未命名').slice(0,100))+'<canvas width="24" height="24" class="v34post" data-v34post="'+esc340(n.p.id)+'" aria-label="玩家以前發布的像素作品"></canvas>'+text340(a[1])+(n.done!==null?text340(a[4+n.done.choice]):(!S.finished?'<button data-v34net="'+esc340(n.p.id)+':0">'+esc340(a[2])+'</button><button data-v34net="'+esc340(n.p.id)+':1">'+esc340(a[3])+'</button>':'')));}).join(''):text340('在 Pixter 發布自己的作品後，下一個年份或章節可能有新回應。不改動原有按讚、名聲或流量。');
+ }else if(tab==='other'){
+ const c=read340('career');html+=card340('沒有接案的人生',c?text340('你在第 '+c.year+' 年選擇了「'+CAREER340[c.i][0]+'」。')+(read340('careerDone')!==null?text340(CAREER340[c.i][3]+'｜'+CAREER340[c.i][2]):at340()>=Math.max(8,c.year+2)&&!S.finished?'<button id="careerFinish340">看看這幾年的結果</button>':text340('這條路需要幾年累積，往後再看看。')):careerEligible340()&&!S.finished?text340('還沒有完成過委託，附近的人邀你參與其他創作。這不是新的正式結局。')+CAREER340.map((c,i)=>'<button data-v34career="'+i+'">'+esc340(c[0]+'｜'+c[1])+'</button>').join(''):text340('第三至第八年，如果尚未完成委託，可能收到地方創作邀請。'));
+ for(const d of SEASONS340.filter(x=>x[0]<=S.day)){const v=read340('season:'+d[0]);html+=card340(d[1],text340(date170(d[0]))+text340(d[2])+(v!==null?text340('你留下：'+d[3+v]):!S.finished?d.slice(3).map((c,i)=>'<button data-v34season="'+d[0]+':'+i+'">'+esc340(c)+'</button>').join(''):''));}
+ }else if(tab==='ach'){
+ html+='<div class="v34achgrid">'+ACH340.map(a=>card340(achievements340.has(a[0])?a[1]:'？？？',text340(a[2]))).join('')+'</div>';
+ }
+ html+='</div>';
+ show('人生失控・故事簿｜v34.0',html,'<button id="storyBack340">返回</button>');
+ const root=by('modal'),refresh=()=>storyScreen340(tab,back);root.querySelectorAll('[data-v34tab],[data-v34goto]').forEach(b=>b.onclick=()=>storyScreen340(b.dataset.v34tab||b.dataset.v34goto,back));
+ root.querySelectorAll('[data-v34route]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.v34route.split(':');routeFinish340(id,+i);refresh()});
+ root.querySelectorAll('[data-v34read]').forEach(b=>b.onclick=()=>{const n=NPC340.find(x=>npcId340(x)===b.dataset.v34read);if(n)readNPC340(n);refresh()});
+ root.querySelectorAll('[data-v34reply]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.v34reply.split(':');const n=NPC340.find(x=>npcId340(x)===id);if(n)replyNPC340(n,+i);refresh()});
+ root.querySelectorAll('[data-v34net]').forEach(b=>b.onclick=()=>{const [id,i]=b.dataset.v34net.split(':');resolveNetwork340(id,+i);refresh()});
+ root.querySelectorAll('[data-v34post]').forEach(c=>{const p=ownPosts121().find(x=>x.id===c.dataset.v34post);if(p)paintDraw119(c,p.pixels)});
+ root.querySelectorAll('[data-v34career]').forEach(b=>b.onclick=()=>{selectCareer340(+b.dataset.v34career);refresh()});
+ root.querySelectorAll('[data-v34season]').forEach(b=>b.onclick=()=>{const [d,i]=b.dataset.v34season.split(':').map(Number);seasonal340(d,i);refresh()});
+ if(by('careerFinish340'))by('careerFinish340').onclick=()=>{finishCareer340();refresh()};
+ if(by('letterSeal340'))by('letterSeal340').onclick=()=>{if(letter340(by('letterText340').value,by('letterGoal340').value)){room340();refresh()}else by('letterStatus340').textContent='請先寫下一句想給未來自己的話。'};
+ if(by('letterOpen340'))by('letterOpen340').onclick=()=>{openLetter340();room340();refresh()};
+ if(by('echoOpen340'))by('echoOpen340').onclick=()=>{once340('echoRead');achieve340('echo');refresh()};
+ by('storyBack340').onclick=back;
+}
+const pixter340=pixter121;pixter121=function(tab='all',message=''){const out=pixter340(tab,message),bar=by('modal')?.querySelector('.social-tabs121');if(bar){const b=document.createElement('button');b.type='button';b.textContent='社群回音（'+networkEvents340().filter(n=>n.done===null).length+'）';b.onclick=()=>storyScreen340('net',()=>pixter121(tab));bar.append(b);}return out;};
+const menu340=by('menu150')?.querySelector('.menuPanel150');
+if(menu340){const b=document.createElement('button');b.type='button';b.textContent='人生失控・故事簿';b.onclick=()=>{if(!transitioning){menu.open=false;storyScreen340();}};menu340.append(b);}
+const memo340=memoScreen330;memoScreen330=function(){const out=memo340(),a=by('modal')?.querySelector('.actions');if(a){const b=document.createElement('button');b.textContent='查看人生失控故事簿';b.onclick=()=>storyScreen340('home',memoScreen330);a.prepend(b);}return out;};
+// Old direct handlers might have captured the prior memo function.
+for(const b of document.querySelectorAll('button'))if(b.textContent.trim()==='本周目人生紀念冊')b.onclick=()=>{if(!transitioning){menu.open=false;memoScreen330();}};
+function recap340(){return {routes:ROUTES340.map(r=>{const c=read340('routeDone:'+r.id);return c!==null?{name:r.name,item:r.choices[c][2]}:null}).filter(Boolean),letter:read340('letterRead')?read340('letter'):null,career:read340('careerDone')!==null?CAREER340[read340('career')?.i]?.[2]||'':'',replies:NPC340.filter(n=>read340('reply:'+npcId340(n))!==null).length,network:networkEvents340().filter(n=>n.done!==null).length,ach:ACH340.filter(a=>read340('ach:'+a[0])!==null).map(a=>a[1])}}
+const snap340=snapshot153;snapshot153=function(id){const v=snap340(id);if(!v.viaCollection)v.life340=recap340();return v;};
+function recapMarkup340(m){return m?card340('人生失控篇｜留下的故事',text340('回覆 '+m.replies+' 封來信・處理 '+m.network+' 則社群後續')+(m.routes||[]).map(r=>text340(r.name+'｜'+r.item)).join('')+(m.letter?text340('拆開第 '+m.letter.year+' 年的時間郵件'):'')+(m.career?text340('地方創作｜'+m.career):'')+(m.ach?.length?text340('本輪成就：'+m.ach.join('、')):'')):'';}
+function appendRecap340(id){const a=by('modal')?.querySelector('.actions'),h=reviewData153[id]?.life340;if(a&&h){const d=document.createElement('div');d.innerHTML=recapMarkup340(h);a.before(d);}}
+const endCG340=showEndingCG;showEndingCG=function(id){const out=endCG340(id);appendRecap340(id);return out;};
+const review340=reviewScreen153;reviewScreen153=function(id,...args){const out=review340(id,...args);appendRecap340(id);return out;};
+// A single subtle idle remark, never a modal, never interrupts movement or another event.
+let idleSince340=performance.now(),lastRoom340='',lastDay340=-1;
+const touch340=()=>{idleSince340=performance.now()};
+document.addEventListener('pointerdown',touch340,true);document.addEventListener('keydown',touch340,true);
+setInterval(()=>{
+ if(!ready180()||S.day>12||document.querySelector('.ghost-rush305,.readCue182')){touch340();return}
+ if(lastRoom340!==currentRoom||lastDay340!==S.day){lastRoom340=currentRoom;lastDay340=S.day;touch340();}
+ // Per-run notices appear only when it is safe and never compete with a pending v33 daily story.
+ updateNPC340();initEcho340();
+ const l=read340('letter');
+ if(at340()===1&&!l&&once340('letterHint'))notice('時間郵箱','可以在遊戲選單的「人生失控・故事簿」寄一封給第十年的信。',false);
+ else if(at340()>=10&&l&&!read340('letterRead')&&once340('letterReadyHint'))notice('時間郵箱','當年寄出的信已經到達，去故事簿拆開看看。',false);
+ else if(NPC340.some(n=>n[1]===S.day&&!read340('read:'+npcId340(n),false))&&once340('npcHint:'+S.day))notice('新的近況來信','有人正在經歷自己的故事。可以到人生故事簿查看。',false);
+ else if(echo340()&&once340('echoHint'))notice('似曾相識','人生故事簿似乎留著上一次人生的回音。',false);
+ else if(performance.now()-idleSince340>=55000&&once340('idleRemark')){notice('江予白','我這份工作是畫畫，不是站著當家具……你還在嗎？',false);achieve340('idle',true);}
+},1200);
 
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
