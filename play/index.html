@@ -1137,6 +1137,20 @@ body[class*="vn-mode-"] #overlay #modal:has(> .vn-scene){display:flex!important;
 .objectArt361{display:block;width:min(180px,60%);height:auto;aspect-ratio:4/3;margin:4px auto 10px;image-rendering:pixelated;background:#e8dbc557;border:1px solid #978471;padding:8px}
 
 </style>
+<style>
+.dialogArt362{display:block;object-fit:contain;aspect-ratio:1;width:100%;height:auto;background:#fff7e9;border-radius:4px;image-rendering:auto;}
+.storyCutin362{max-width:250px;max-height:250px;margin:0 auto 12px;object-fit:contain;}
+.menuCutin362{max-width:188px;margin:0 auto 12px;}
+.storyCard362{display:grid;grid-template-columns:minmax(100px,155px) minmax(0,1fr);align-items:start;gap:14px;}
+.storyCard362>div{min-width:0;}
+.branchCutin362{max-width:155px;margin:0;}
+.miniPoster330.miniArt362 .miniCutin362{display:block;width:min(100%,205px);height:auto;max-height:none;margin:.45rem auto;object-fit:contain;aspect-ratio:1;border:1px solid #aa8865;}
+.vn-inset .context362{width:auto;max-width:100%;height:auto;max-height:min(29vh,235px);margin:auto;}
+.vn-miniart118 .context362{max-height:108px;max-width:100%;width:auto;margin:auto;}
+@media(max-width:600px){.storyCutin362{max-width:180px;max-height:180px;}.menuCutin362{max-width:140px}.storyCard362{grid-template-columns:88px minmax(0,1fr);gap:10px}.branchCutin362{max-width:88px}.miniPoster330.miniArt362 .miniCutin362{width:min(100%,155px)}.vn-inset .context362{max-height:min(22vh,170px)}}
+@media(max-width:355px){.storyCard362{grid-template-columns:1fr}.branchCutin362{max-width:120px;margin:auto}}
+
+</style>
 </head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
@@ -3054,7 +3068,7 @@ window.audioReady170=async()=>{if(!prefs.enabled||prefs.music===0)return true;st
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden){ctx.suspend().catch(()=>{});}else if(prefs.enabled){ctx.resume().then(()=>{nextAt=ctx.currentTime+.05;}).catch(()=>{});} });
 labels();
 })();
-</script><script id="story150">(()=>{
+</script><script src="assets/dialog362.js"></script><script id="story150">(()=>{
 'use strict';
 const by=id=>document.getElementById(id), has=k=>has110(k), mark=k=>mark110(k), ui=()=>!transitioning&&by('overlay').style.display!=='flex';
 const sound=kind=>document.dispatchEvent(new CustomEvent('yubaiSound150',{detail:kind}));
@@ -7024,7 +7038,7 @@ const activateBefore360=activate350;activate350=function(st,o){const back=()=>sh
 function moments360(back=hub360){const a=list360('moments');modal360('跨年與夢境紀念物',a.length?a.map(x=>card360('第 '+at340(x.day)+' 年｜'+x.title,p360(x.text)+p360('收藏：'+x.item))).join(''):p360('還沒有新的紀念物。完成蝴蝶效應、角色生活、夢境或神秘包裹即可獲得。'),back);}
 function galleryStyle360(back=hub360){const a=artList350().sort((x,y)=>x.day-y.day);show('個人畫風變化',p360('分析你真正保存過的作品：色彩種類、上色比例、相鄰像素變化與左右對稱。這些不是判定作品好壞的分數。')+(a.length?a.map((p,i)=>card360('第 '+at340(p.day)+' 年｜'+(p.title||'作品 '+(i+1)),'<canvas class="v36art" data-stylehistory360="'+i+'" width="16" height="16"></canvas>'+p360(styleWords360(artMetrics360(p.pixels))))).join('')+(a.length>=2?card360('第一幅與最近一幅',p360(compareArt360(artMetrics360(a[0].pixels),artMetrics360(a.at(-1).pixels)))):''):p360('先在自由畫室留下非空白作品。')),btn360('back360','返回'));by('modal').querySelectorAll('[data-stylehistory360]').forEach(c=>drawSmall360(c,sample360(a[+c.dataset.stylehistory360].pixels)));wire360('back360',back);}
 const galleryBefore360=galleryOpinion350;galleryOpinion350=function(person){const old=galleryBefore360(person),a=artList350();return a.length?old+' '+styleWords360(artMetrics360(a.at(-1).pixels),person==='dad'?'dad':'artist').replace(/^[^：]+：/,''):old;};
-function hub360(){if(!allowed350())return;stopMotion108();const entries=[['butter','蝴蝶效應','實際接觸物件後，讓早年選擇在後續章節發生變化'],['lives','六個人的生活','和 NPC 交談後開啟各自的跨年支線'],['ai','AI 分身','原圖分析、模擬分身與荒唐客服'],['jobs','荒謬委託','確認需求、選樣稿、修改到第 99 版'],['time','時間迴廊','可走動的選擇回顧'],['news','街區電視台','取材自這段人生的虛構新聞'],['meme','Pixter 迷因工坊','從本人已發布的圖生成遊戲內改圖'],['parcel','神秘包裹','把一件紀念物寄到三章後'],['style','個人畫風演化','根據你真正畫過的作品分析'],['dream','夢境世界','睡眠後出現的夢境探索']];show('v36.1｜繪師荒謬人生・像素美術更新','<div class="v35district">'+entries.map(([id,n,d])=>'<button data-hub360="'+id+'"><b>'+esc360(n)+'</b><small>'+esc360(d)+'</small></button>').join('')+'</div>'+p360('額外故事和原本的九個正式結局分開，不消耗原有主要行動。'),btn360('moments360','故事紀念物')+btn360('mini360','荒謬小結局收藏')+btn360('back360','返回家中'));const f={butter:butterflyScreen360,lives:livesScreen360,ai:aiScreen360,jobs:commissions360,time:()=>showMap350('time360'),news:newsScreen360,meme:memeScreen360,parcel:parcel360,style:galleryStyle360,dream:dreams360};by('modal').querySelectorAll('[data-hub360]').forEach(b=>b.onclick=()=>f[b.dataset.hub360]());wire360('moments360',()=>moments360());wire360('mini360',()=>miniGallery330());wire360('back360',close);}
+function hub360(){if(!allowed350())return;stopMotion108();const entries=[['butter','蝴蝶效應','實際接觸物件後，讓早年選擇在後續章節發生變化'],['lives','六個人的生活','和 NPC 交談後開啟各自的跨年支線'],['ai','AI 分身','原圖分析、模擬分身與荒唐客服'],['jobs','荒謬委託','確認需求、選樣稿、修改到第 99 版'],['time','時間迴廊','可走動的選擇回顧'],['news','街區電視台','取材自這段人生的虛構新聞'],['meme','Pixter 迷因工坊','從本人已發布的圖生成遊戲內改圖'],['parcel','神秘包裹','把一件紀念物寄到三章後'],['style','個人畫風演化','根據你真正畫過的作品分析'],['dream','夢境世界','睡眠後出現的夢境探索']];show('v36.2｜繪師荒謬人生・原風格對話美術','<div class="v35district">'+entries.map(([id,n,d])=>'<button data-hub360="'+id+'"><b>'+esc360(n)+'</b><small>'+esc360(d)+'</small></button>').join('')+'</div>'+p360('額外故事和原本的九個正式結局分開，不消耗原有主要行動。'),btn360('moments360','故事紀念物')+btn360('mini360','荒謬小結局收藏')+btn360('back360','返回家中'));const f={butter:butterflyScreen360,lives:livesScreen360,ai:aiScreen360,jobs:commissions360,time:()=>showMap350('time360'),news:newsScreen360,meme:memeScreen360,parcel:parcel360,style:galleryStyle360,dream:dreams360};by('modal').querySelectorAll('[data-hub360]').forEach(b=>b.onclick=()=>f[b.dataset.hub360]());wire360('moments360',()=>moments360());wire360('mini360',()=>miniGallery330());wire360('back360',close);}
 appendButton350(document.querySelector('.menuPanel150'),'荒謬人生・新故事',()=>{if(!transitioning){menu.open=false;hub360()}});
 const districtBefore360=district350;district350=function(){const out=districtBefore360();if(by('districtBack350'))add360('荒謬人生・新故事',hub360);return out;};
 const pcBefore360=computerMenu119;computerMenu119=function(){const out=pcBefore360(),a=by('modal')?.querySelector('.desktop-grid120,.paint-desktop119,.desktop120')||by('modal')?.querySelector('.actions');add360('AI 分身實驗桌',()=>aiScreen360(computerMenu119),a);add360('荒謬委託工作台',()=>commissions360(computerMenu119),a);return out;};
@@ -7175,6 +7189,76 @@ function miniScene361(g,id){
 function miniImage361(id){if(!miniCache361.has(id)){const cv=cv361(128,80);miniScene361(cv.getContext('2d'),id);miniCache361.set(id,cv.toDataURL('image/png'));}return miniCache361.get(id);}
 const miniPosterBefore361=miniPoster330;miniPoster330=function(d){if(!d||!MINI330.includes(d))return miniPosterBefore361(d);const src=miniImage361(d[0]);return '<div class="miniPoster330 miniArt361"><div class="miniBadge330">小結局</div><img src="'+src+'" alt="'+esc330(d[1])+' 像素插畫"><h3>'+esc330(d[1])+'</h3><p>'+esc330(d[2])+'</p></div>';};
 const activateArtBefore361=activate350;activate350=function(st,o){const out=activateArtBefore361(st,o);if(o.kind==='frame'||!o.story&&!o.text)return out;const a=by('modal')?.querySelector('.actions'),h=by('modal')?.querySelector('h2');if(!a||!h||!assetCache361.has(st.id+':'+o.id+':'+o.kind))return out;const c=cv361(64,48);c.className='objectArt361';c.setAttribute('aria-label',o.label+' 像素素材特寫');c.getContext('2d').drawImage(assetCache361.get(st.id+':'+o.id+':'+o.kind),0,0);h.after(c);return out;};
+
+// v36.2: visually distinct illustrations with exact story identifiers; only presentation changes.
+const ART362=window.dialogArtData362||{};
+const dailyTitle362=new Map(DAILY330.map(d=>[d[1],d[0]]));
+const cardTitle362=new Map([...BUTTER360.map(q=>[q.name,'b-'+q.id]),...LIVES360.map(d=>[REL_NAMES330[d[0]]+'｜'+d[2],'l-'+d[0]])]);
+const homeTitle362=new Map([
+ ['窗戶','h-window'],['電腦｜創作桌面','h-pc'],['書櫃','h-shelf'],['書架','h-shelf'],['書架深處的筆記','h-shelf'],['衣櫃','h-wardrobe'],
+ ['遊戲機與手把','h-console'],['遊戲機','h-console'],['客廳的遊戲手把','h-console'],['洗手台','h-sink'],
+ ['時鐘','h-clock'],['床頭時鐘','h-clock'],['桌燈與桌面時鐘','h-clock'],['鑰匙盤','h-keys'],['門邊的信件','h-mail'],['玄關｜信件','h-mail'],['信箱','h-mail']
+]);
+function picture362(id, label, cls=''){
+ const url=ART362[id];if(!url)return '';
+ return '<img class="dialogArt362 '+cls+'" data-art362="'+id+'" src="'+url+'" width="220" height="220" alt="'+esc330(label)+'" decoding="async" loading="lazy">';
+}
+function dailyId362(title){const m=String(title).match(/^(生活插曲|日常紀錄)｜(.+)$/);return m&&dailyTitle362.has(m[2])?'d-'+dailyTitle362.get(m[2]):null;}
+function homeId362(title,desc=''){
+ const t=String(title),body=String(desc).replace(/<[^>]*>/g,'');
+ if(homeTitle362.has(t))return homeTitle362.get(t);
+ if(t==='主角'||t==='江予白'){
+  if(activeObject==='window'&&/窗外|窗戶|開窗|透氣/.test(body))return 'h-window';
+  if(activeObject==='shelf'&&/書架|書櫃|書本|畫冊|書籍/.test(body))return 'h-shelf';
+ }
+ return null;
+}
+const artBefore362=objectArt;
+objectArt=function(t='',desc=''){
+ // Preserve original character portraits, CGs, real saved art and distinct scene images.
+ if(t.startsWith('來訪｜')||t.startsWith('秘密事件｜')||t.startsWith('外出｜'))return artBefore362(t,desc);
+ const id=homeId362(t,desc);return id&&ART362[id]?picture362(id,t,'context362'):artBefore362(t,desc);
+};
+const showBefore362=show;
+show=function(title,html='',buttons='',...rest){
+ const d=dailyId362(title);
+ if(d&&ART362[d]&&typeof html==='string'&&html.includes('dailyStory330')){
+  html=html.replace(/<div class="dailyStory330">/,'<div class="dailyStory330">'+picture362(d,String(title).split('｜').slice(1).join('｜')+'・插畫','storyCutin362'));
+ }else if(typeof html==='string'&&(title==='電腦｜創作桌面'||title==='遊戲機與手把'||title==='遊戲機')){
+  const id=homeTitle362.get(title);
+  // Only the opening menu, never add artwork on top of a working canvas or mini-game.
+  if(id&&ART362[id])html=picture362(id,title,'menuCutin362')+html;
+ }
+ return showBefore362.call(this,title,html,buttons,...rest);
+};
+const cardBefore362=card360;
+card360=function(title,body){
+ const id=cardTitle362.get(title);
+ // Don't show artwork on undiscovered/locked story cards; choices and revealed memories get the art.
+ if(id&&ART362[id]&&typeof body==='string'&&!/^(<p>)?線索：|^<p>在家裡來訪/.test(body)){
+  return cardBefore362(title,'<div class="storyCard362">'+picture362(id,title,'branchCutin362')+'<div>'+body+'</div></div>');
+ }
+ return cardBefore362(title,body);
+};
+const oldMini362=miniPoster330;
+miniPoster330=function(d){
+ const id='m-'+d[0];if(!ART362[id])return oldMini362(d);
+ return '<div class="miniPoster330 miniArt362"><div class="miniBadge330">小結局</div>'+picture362(id,d[1],'miniCutin362')+'<h3>'+esc330(d[1])+'</h3><p>'+esc330(d[2])+'</p></div>';
+};
+// Preserve original character identity and use the already existing expression variants on outdoor NPCs.
+const talkBefore362=talk350;
+talk350=function(st,n){
+ const ret=talkBefore362(st,n),img=by('modal')?.querySelector('.v35talk img'),text=by('modal')?.querySelector('.v35talk p')?.textContent||'';
+ if(img&&n?.person&&peopleArt160[n.person]){
+  const mood=/擔心|不確定|可惜|困難|壓力|緊張/.test(text)?'concerned':/竟然|居然|原來|沒想到/.test(text)?'surprised':/想|看看|記得|作品|畫/.test(text)?'thoughtful':'';
+  if(mood)npcFrame293(n.person,mood,peopleArt160[n.person].bust).then(src=>{if(img.isConnected&&src)img.src=src}).catch(()=>{});
+ }
+ return ret;
+};
+
+// The prior window interaction only logged its result. Show the same existing result with its new illustration, on explicit arrival only.
+const interactBefore362=interact;
+interact=function(obj){const windowClick=obj==='window'&&arrivalDispatch&&ui()&&!S.finished&&!!ART362['h-window'];const ret=interactBefore362(obj);if(windowClick&&ui()&&!S.finished){const text=by('log')?.textContent;if(text&&/窗外|窗戶|透氣/.test(text))showDialogue('窗戶',esc330(text));}return ret;};
 
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
