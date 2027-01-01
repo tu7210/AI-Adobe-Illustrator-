@@ -1160,6 +1160,12 @@ body[class*="vn-mode-"] #overlay #modal:has(> .vn-scene){display:flex!important;
 #modal.visitDialog220 .vn-inset,#modal.visitDialog220 .vn-portrait{height:clamp(100px,24vh,210px)!important;min-height:0!important}
 #modal.visitDialog220 .vn-inset .reward,#modal.visitDialog220 .vn-portrait .pixel-portrait-wrap{height:100%;max-height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center}
 #modal.visitDialog220 :is(.visitor220,.visitorPortrait170,.visitorPortrait160,.vn-portrait img){height:100%!important;max-height:100%!important;width:auto!important;max-width:100%!important;object-fit:contain!important;object-position:center bottom!important}
+/* Some visitor routes use a portrait without the visitDialog220 class. The
+   absolutely sized reward prevents its intrinsic 300px image height from
+   outgrowing the 175px dialogue panel (and likewise on mobile). */
+#modal>.vn-scene .vn-inset:has(:is(.visitor220,.visitorPortrait170,.visitorPortrait160)){position:relative!important;min-height:0!important}
+#modal>.vn-scene .vn-inset:has(:is(.visitor220,.visitorPortrait170,.visitorPortrait160)) .reward{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;min-height:0!important;max-height:100%!important;display:flex!important;justify-content:center!important;align-items:flex-end!important;overflow:hidden!important;filter:none!important;margin:0!important;padding:0!important}
+#modal>.vn-scene .vn-inset .reward>:is(.visitor220,.visitorPortrait170,.visitorPortrait160){position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center bottom!important;margin:0!important;transform:none!important}
 #app #outShortcut363{display:block!important;min-height:42px;box-sizing:border-box;background:#d8e5cf;border-color:#637861;color:#354b37;white-space:normal;padding:7px 5px;font-size:.86rem;flex:1 1 100px}
 @media(max-width:540px){#app #outShortcut363{min-height:42px;flex-basis:calc(50% - 5px)}}
 .entranceLabel363{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);padding:2px 5px;font-size:clamp(10px,1.5vw,15px);line-height:1.1;white-space:nowrap;background:#f8edcd;color:#493f36;border:1px solid #74614d;pointer-events:none;z-index:2}
