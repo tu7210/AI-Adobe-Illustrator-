@@ -1151,6 +1151,19 @@ body[class*="vn-mode-"] #overlay #modal:has(> .vn-scene){display:flex!important;
 @media(max-width:355px){.storyCard362{grid-template-columns:1fr}.branchCutin362{max-width:120px;margin:auto}}
 
 </style>
+<style id="npcAndOuting363">
+/* Shared standing canvas: hero is 88x140, its opaque standing height is 132px.
+   Keep original NPC artwork, natural width and the same ground/foot anchor. */
+#room.flat-room250{--visitor-height314:var(--player-height314)}
+#room.flat-room250 :is(.visitor160,.walking-visitor270){height:var(--player-height314)!important;width:auto!important;aspect-ratio:88/140!important;transform:translate(-50%,-100%)!important;padding:0!important;min-width:0!important;min-height:0!important;overflow:visible!important}
+#room.flat-room250 :is(.visitor160,.walking-visitor270)>img{position:absolute!important;left:0!important;top:auto!important;bottom:2.857143%!important;width:100%!important;height:94.285714%!important;max-height:none!important;object-fit:contain!important;object-position:center bottom!important;animation:none!important;image-rendering:pixelated!important}
+#modal.visitDialog220 .vn-inset,#modal.visitDialog220 .vn-portrait{height:clamp(100px,24vh,210px)!important;min-height:0!important}
+#modal.visitDialog220 .vn-inset .reward,#modal.visitDialog220 .vn-portrait .pixel-portrait-wrap{height:100%;max-height:100%;width:100%;display:flex;align-items:flex-end;justify-content:center}
+#modal.visitDialog220 :is(.visitor220,.visitorPortrait170,.visitorPortrait160,.vn-portrait img){height:100%!important;max-height:100%!important;width:auto!important;max-width:100%!important;object-fit:contain!important;object-position:center bottom!important}
+#app #outShortcut363{display:block!important;min-height:42px;box-sizing:border-box;background:#d8e5cf;border-color:#637861;color:#354b37;white-space:normal;padding:7px 5px;font-size:.86rem;flex:1 1 100px}
+@media(max-width:540px){#app #outShortcut363{min-height:42px;flex-basis:calc(50% - 5px)}}
+.entranceLabel363{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);padding:2px 5px;font-size:clamp(10px,1.5vw,15px);line-height:1.1;white-space:nowrap;background:#f8edcd;color:#493f36;border:1px solid #74614d;pointer-events:none;z-index:2}
+</style>
 </head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
@@ -3362,10 +3375,10 @@ function visitMenu160(){const p=currentVisit160();if(!p||visitStatus160()!=='ins
  memory:[['收下那張卡片','當年的畫不太好看，卻被人好好收了很多年。',{identity:5,life:2}],['交換近況','你們都沒有走上小時候想像中的每一條路。',{bond:2,energy:5}],['只談最近的工作','你們發現共同話題變少了些。',{bond:-1}]],
  last:[['再拍一張照片','十年後的新照片留下今天的模樣。',{identity:4,life:3}],['告訴他自己真正想做的事','他說你可以慢慢決定。',{identity:5,bond:2}],['約個下次見面的日子','你們把時間寫進月曆。',{life:2,energy:5}]]
  }[key];visitConversation250('來訪｜'+name,p[2]+'<p>'+p[3]+'</p>',data.map(([label,result,delta])=>({label,run:()=>{if(flag160('done:'+day))return;set160('done:'+day);if(label!==data[2][0])set160('gift:'+day);set160('visited:'+p[0]);for(const [k,n] of Object.entries(delta))addDelta121(k,n);log(result+' 「那我先回去了，有空再聊。」江予白送對方到門口。');refreshVisit160();}})));}
-function entry160(){if(!ui()||S.finished)return;const p=currentVisit160(),status=visitStatus160(),more=S.acts<actionLimit195();
- const opts=(status==='door'?'<button id="answer160">開門應門</button><button id="decline160">今天不方便，禮貌改約</button>':'')+(more?'<button id="out160">準備外出</button>':'')+'<button id="cancel160">先不出門</button>';
- showDialogue('玄關｜大門',status==='door'?'門鈴響了。透過門眼，你發現來的人是'+people160[p[0]][0]+'。':more?'鑰匙、錢包、手機。今天要去哪裡？':'今天的主要行動已用完，先在家休息吧。',opts);
- by('cancel160').onclick=close;if(by('out160'))by('out160').onclick=()=>{close();outingMenu160()};
+function entry160(){if(!ui()||!allowed350())return;const p=currentVisit160(),status=S.finished?'none':visitStatus160(),more=!S.finished&&S.acts<actionLimit195();
+ const opts=(status==='door'?'<button id="answer160">開門應門</button><button id="decline160">今天不方便，禮貌改約</button>':'')+(more?'<button id="out160">劇情外出（1 體力）</button>':'<button disabled>劇情外出・目前不可用</button>')+'<button id="outFree363">外出・街區自由探索（不消耗體力）</button><button id="cancel160">返回家中</button>';
+ showDialogue('玄關｜大門',status==='door'?'門鈴響了。透過門眼，你發現來的人是'+people160[p[0]][0]+'。':more?'鑰匙、錢包、手機。今天要去哪裡？':'即使今天的主要行動已用完，也可以前往街區自由探索。',opts);
+ by('cancel160').onclick=close;by('outFree363').onclick=()=>{close();district350();};if(by('out160'))by('out160').onclick=()=>{close();outingMenu160()};
  if(by('answer160'))by('answer160').onclick=()=>{set160('admit:'+S.day);save();close();refreshVisit160();showDialogue('玄關｜'+people160[p[0]][0],'你打開門，把訪客請進客廳。可以到客廳和他聊聊。');};
  if(by('decline160'))by('decline160').onclick=()=>{if(!dismissVisit298(people160[p[0]][0],'door'))return;close();refreshVisit160();showDialogue('玄關｜改約','你說明今天不方便。對方表示理解，留了訊息就離開了。');};
 }
@@ -6756,7 +6769,22 @@ function drawBackdrop350(g,d,t){rect350(g,0,0,320,184,d.floor);rect350(g,0,0,320
  if(d.theme==='rift'){for(let i=0;i<6;i++){rect350(g,10+i*53,10+(i%2)*6,2,2,'#d5c6e5');}}
  rect350(g,142,180,36,4,'#78624c');rect350(g,146,177,28,3,'#c9a96f');
 }
-function sprite350(g,src,x,y,w,h,flip=false){const im=image350(src);if(im?.complete&&im.naturalWidth){g.save();g.imageSmoothingEnabled=false;if(flip){g.translate(Math.round(x),0);g.scale(-1,1);g.drawImage(im,-w/2,Math.round(y-h),w,h)}else g.drawImage(im,Math.round(x-w/2),Math.round(y-h),w,h);g.restore();return;}rect350(g,x-5,y-18,10,11,'#b7a49b');rect350(g,x-4,y-8,8,8,'#5d6879');}
+// Normalize every human sprite by opaque bounds, preserving the original aspect ratio.
+const spriteBounds363=new WeakMap();
+function opaqueBounds363(im){
+ if(spriteBounds363.has(im))return spriteBounds363.get(im);
+ const w=im.naturalWidth,h=im.naturalHeight;let box=[0,0,w,h];
+ try{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(im,0,0);const data=g.getImageData(0,0,w,h).data;let l=w,r=-1,t=h,b=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(data[(y*w+x)*4+3]>16){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+  if(r>=l&&b>=t)box=[l,t,r-l+1,b-t+1];
+ }catch(e){/* Original image bounds are a safe same-height fallback. */}
+ spriteBounds363.set(im,box);return box;
+}
+function sprite350(g,src,x,y,w,h,flip=false){
+ const im=image350(src),height=Math.round(h*132/140),foot=Math.round(y-h*4/140);
+ if(im?.complete&&im.naturalWidth){const [sx,sy,sw,sh]=opaqueBounds363(im),width=Math.max(1,Math.round(height*sw/sh));g.save();g.imageSmoothingEnabled=false;g.translate(Math.round(x),foot);if(flip)g.scale(-1,1);g.drawImage(im,sx,sy,sw,sh,-Math.floor(width/2),-height,width,height);g.restore();return;}
+ rect350(g,x-5,foot-height,10,height-9,'#b7a49b');rect350(g,x-4,foot-9,8,9,'#5d6879');
+}
 function within350(p,q,d=14){return Math.hypot(p.x-q[0],p.y-q[1])<=d}
 function peopleFor350(id){const p=map350[id].people.slice();if(id==='gallery'||id==='atelier'){const key=get350('guest:'+id,null);if(key&&peopleArt160[key])p.push([key,250,154,'作品展覽的訪客']);}return p.map(([person,x,y,msg],i)=>({person,x,y,msg,path:[],next:performance.now()+1400+i*1200,dir:0,phase:0}));}
 function near350(st){let best=null,dist=19;for(const o of st.objects){const d=Math.hypot(st.x-o.anchor[0],st.y-o.anchor[1]);if(d<dist){dist=d;best={type:'obj',o,label:o.label}}}for(const n of st.people){const d=Math.hypot(st.x-n.x,st.y-n.y);if(d<dist){dist=d;best={type:'npc',n,label:REL_NAMES330[n.person]||'訪客'}}}if(Math.hypot(st.x-160,st.y-174)<16&&!best)best={type:'exit',label:'返回地圖'};return best}
@@ -6765,7 +6793,7 @@ function tickPeople350(st,t,dt){for(const n of st.people){if(t>n.next&&!n.path.l
  const p=n.path[0];if(!p)continue;const dx=p[0]-n.x,dy=p[1]-n.y,d=Math.hypot(dx,dy);if(d<2){n.path.shift();continue}const q=[n.x+dx/d*Math.min(d,24*dt),n.y+dy/d*Math.min(d,24*dt)];if(blocked350(...q,st.objects)||Math.hypot(q[0]-st.x,q[1]-st.y)<13){n.path=[];continue}n.x=q[0];n.y=q[1];n.dir=Math.abs(dx)>Math.abs(dy)?1:0;n.flip=dx<0;n.phase=t;
  }}
 function gameView350(st,t){const g=st.g;g.imageSmoothingEnabled=false;drawBackdrop350(g,map350[st.id],t);const sorted=st.objects.filter(o=>wallKind350(o.kind));for(const o of sorted)drawProp350(g,o,t);
- const all=st.objects.filter(o=>!wallKind350(o.kind)).map(o=>({y:o.y+o.h/2,draw:()=>drawProp350(g,o,t)}));for(const n of st.people){all.push({y:n.y,draw:()=>{rect350(g,n.x-6,n.y-1,12,3,'#5f4d433b');const frames=visitorFrames293(n.person),src=frames.length?frames[t-n.phase<180?Math.floor(t/150)%frames.length:0]:peopleArt160[n.person]?.sprite;sprite350(g,src,n.x,n.y,15,27,n.flip)}})}
+ const all=st.objects.filter(o=>!wallKind350(o.kind)).map(o=>({y:o.y+o.h/2,draw:()=>drawProp350(g,o,t)}));for(const n of st.people){all.push({y:n.y,draw:()=>{rect350(g,n.x-7,n.y-1,14,3,'#5f4d433b');const frames=visitorFrames293(n.person),src=frames.length?frames[t-n.phase<180?Math.floor(t/150)%frames.length:0]:peopleArt160[n.person]?.sprite;sprite350(g,src,n.x,n.y,18,30,n.flip)}})}
  all.push({y:st.y,draw:()=>{rect350(g,st.x-7,st.y-1,14,3,'#5f4d433b');const frames=HERO350[st.dir]||HERO350[0];const frame=st.moving?Math.floor(t/145)%3:0;sprite350(g,frames[frame],st.x,st.y,18,30,st.flip)}});
  all.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());
  if(decorSelect350&&st.id==='atelier'){const o=st.objects.find(x=>x.id===decorSelect350);if(o){const [x,y,r,b]=bounds350(o);g.strokeStyle='#fff2a8';g.lineWidth=2;g.strokeRect(x-2,y-5,r-x+4,b-y+8)}}
@@ -6909,7 +6937,7 @@ setInterval(()=>{if(!ready180()||crossing270)return;const r=by('room'),b=r?.quer
  const npc=r?.querySelector('.visitor160');if(currentRoom==='living'&&npc&&!npc.hidden&&Math.hypot(visitWalk350.x-S.x,84-S.y)>13){const k=S.day+':'+npc.dataset.visitor;if(visitWalk350.key!==k)visitWalk350={key:k,x:82.5,to:85,at:Date.now()+1700};if(Date.now()>=visitWalk350.at){const n=visitWalk350,dx=n.to-n.x;if(Math.abs(dx)<.25){n.to=n.to>82.5?80.4:85;n.at=Date.now()+1600;}else{n.x+=Math.sign(dx)*.25;npc.style.left=n.x+'%';npc.dataset.ax=String(n.x);npc.dataset.ay='84.5';const f=visitorFrames293(npc.dataset.visitor),im=npc.querySelector('img');if(im&&f.length)im.src=f[Math.floor(Date.now()/180)%f.length];}}else{npc.style.left=visitWalk350.x+'%';npc.dataset.ax=String(visitWalk350.x);}}
 },120);
 function appendButton350(parent,label,fn){if(!parent)return;const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;parent.append(b);return b;}
-const entryBefore350=entry160;entry160=function(){const out=entryBefore350();if(!S.finished&&!ui())appendButton350(by('modal')?.querySelector('.vn-choices')||by('modal')?.querySelector('.actions'),'前往街區自由探索',district350);return out;};
+// v36.3: entry160 now offers both outing modes directly; avoid a duplicate map button.
 const pcBefore350=computerMenu119;computerMenu119=function(){const out=pcBefore350(),grid=by('modal')?.querySelector('.desktop-grid120,.paint-desktop119,.desktop120');const actions=grid||by('modal')?.querySelector('.actions');appendButton350(actions,'漫畫連載',()=>comicMenu350(computerMenu119));appendButton350(actions,'繪師災難工作台',()=>crisisMenu350(computerMenu119));if(S.day>=2&&!S.finished){const k=CRISIS350[(S.day-2)%4];if(!get350('crisis:'+k[0]))appendButton350(actions,'今日突發｜'+k[1],()=>crisis350(k[0],computerMenu119));}return out;};
 const pixBefore350=pixter121;pixter121=function(tab='all',message=''){const out=pixBefore350(tab,message);appendButton350(by('modal')?.querySelector('.social-tabs121'),'漫畫連載',()=>comicMenu350(()=>pixter121(tab)));return out;};
 const districtBefore350=district350;district350=function(){const out=districtBefore350();const a=by('modal')?.querySelector('.actions');if(by('districtBack350')){appendButton350(a,'漫畫連載',()=>comicMenu350(district350));appendButton350(a,'繪師災難',()=>crisisMenu350(district350));appendButton350(a,'秘密線索',secretHints350);}return out;};
@@ -7038,7 +7066,7 @@ const activateBefore360=activate350;activate350=function(st,o){const back=()=>sh
 function moments360(back=hub360){const a=list360('moments');modal360('跨年與夢境紀念物',a.length?a.map(x=>card360('第 '+at340(x.day)+' 年｜'+x.title,p360(x.text)+p360('收藏：'+x.item))).join(''):p360('還沒有新的紀念物。完成蝴蝶效應、角色生活、夢境或神秘包裹即可獲得。'),back);}
 function galleryStyle360(back=hub360){const a=artList350().sort((x,y)=>x.day-y.day);show('個人畫風變化',p360('分析你真正保存過的作品：色彩種類、上色比例、相鄰像素變化與左右對稱。這些不是判定作品好壞的分數。')+(a.length?a.map((p,i)=>card360('第 '+at340(p.day)+' 年｜'+(p.title||'作品 '+(i+1)),'<canvas class="v36art" data-stylehistory360="'+i+'" width="16" height="16"></canvas>'+p360(styleWords360(artMetrics360(p.pixels))))).join('')+(a.length>=2?card360('第一幅與最近一幅',p360(compareArt360(artMetrics360(a[0].pixels),artMetrics360(a.at(-1).pixels)))):''):p360('先在自由畫室留下非空白作品。')),btn360('back360','返回'));by('modal').querySelectorAll('[data-stylehistory360]').forEach(c=>drawSmall360(c,sample360(a[+c.dataset.stylehistory360].pixels)));wire360('back360',back);}
 const galleryBefore360=galleryOpinion350;galleryOpinion350=function(person){const old=galleryBefore360(person),a=artList350();return a.length?old+' '+styleWords360(artMetrics360(a.at(-1).pixels),person==='dad'?'dad':'artist').replace(/^[^：]+：/,''):old;};
-function hub360(){if(!allowed350())return;stopMotion108();const entries=[['butter','蝴蝶效應','實際接觸物件後，讓早年選擇在後續章節發生變化'],['lives','六個人的生活','和 NPC 交談後開啟各自的跨年支線'],['ai','AI 分身','原圖分析、模擬分身與荒唐客服'],['jobs','荒謬委託','確認需求、選樣稿、修改到第 99 版'],['time','時間迴廊','可走動的選擇回顧'],['news','街區電視台','取材自這段人生的虛構新聞'],['meme','Pixter 迷因工坊','從本人已發布的圖生成遊戲內改圖'],['parcel','神秘包裹','把一件紀念物寄到三章後'],['style','個人畫風演化','根據你真正畫過的作品分析'],['dream','夢境世界','睡眠後出現的夢境探索']];show('v36.2｜繪師荒謬人生・原風格對話美術','<div class="v35district">'+entries.map(([id,n,d])=>'<button data-hub360="'+id+'"><b>'+esc360(n)+'</b><small>'+esc360(d)+'</small></button>').join('')+'</div>'+p360('額外故事和原本的九個正式結局分開，不消耗原有主要行動。'),btn360('moments360','故事紀念物')+btn360('mini360','荒謬小結局收藏')+btn360('back360','返回家中'));const f={butter:butterflyScreen360,lives:livesScreen360,ai:aiScreen360,jobs:commissions360,time:()=>showMap350('time360'),news:newsScreen360,meme:memeScreen360,parcel:parcel360,style:galleryStyle360,dream:dreams360};by('modal').querySelectorAll('[data-hub360]').forEach(b=>b.onclick=()=>f[b.dataset.hub360]());wire360('moments360',()=>moments360());wire360('mini360',()=>miniGallery330());wire360('back360',close);}
+function hub360(){if(!allowed350())return;stopMotion108();const entries=[['butter','蝴蝶效應','實際接觸物件後，讓早年選擇在後續章節發生變化'],['lives','六個人的生活','和 NPC 交談後開啟各自的跨年支線'],['ai','AI 分身','原圖分析、模擬分身與荒唐客服'],['jobs','荒謬委託','確認需求、選樣稿、修改到第 99 版'],['time','時間迴廊','可走動的選擇回顧'],['news','街區電視台','取材自這段人生的虛構新聞'],['meme','Pixter 迷因工坊','從本人已發布的圖生成遊戲內改圖'],['parcel','神秘包裹','把一件紀念物寄到三章後'],['style','個人畫風演化','根據你真正畫過的作品分析'],['dream','夢境世界','睡眠後出現的夢境探索']];show('v36.3｜繪師荒謬人生・原風格對話美術','<div class="v35district">'+entries.map(([id,n,d])=>'<button data-hub360="'+id+'"><b>'+esc360(n)+'</b><small>'+esc360(d)+'</small></button>').join('')+'</div>'+p360('額外故事和原本的九個正式結局分開，不消耗原有主要行動。'),btn360('moments360','故事紀念物')+btn360('mini360','荒謬小結局收藏')+btn360('back360','返回家中'));const f={butter:butterflyScreen360,lives:livesScreen360,ai:aiScreen360,jobs:commissions360,time:()=>showMap350('time360'),news:newsScreen360,meme:memeScreen360,parcel:parcel360,style:galleryStyle360,dream:dreams360};by('modal').querySelectorAll('[data-hub360]').forEach(b=>b.onclick=()=>f[b.dataset.hub360]());wire360('moments360',()=>moments360());wire360('mini360',()=>miniGallery330());wire360('back360',close);}
 appendButton350(document.querySelector('.menuPanel150'),'荒謬人生・新故事',()=>{if(!transitioning){menu.open=false;hub360()}});
 const districtBefore360=district350;district350=function(){const out=districtBefore360();if(by('districtBack350'))add360('荒謬人生・新故事',hub360);return out;};
 const pcBefore360=computerMenu119;computerMenu119=function(){const out=pcBefore360(),a=by('modal')?.querySelector('.desktop-grid120,.paint-desktop119,.desktop120')||by('modal')?.querySelector('.actions');add360('AI 分身實驗桌',()=>aiScreen360(computerMenu119),a);add360('荒謬委託工作台',()=>commissions360(computerMenu119),a);return out;};
@@ -7260,6 +7288,17 @@ talk350=function(st,n){
 const interactBefore362=interact;
 interact=function(obj){const windowClick=obj==='window'&&arrivalDispatch&&ui()&&!S.finished&&!!ART362['h-window'];const ret=interactBefore362(obj);if(windowClick&&ui()&&!S.finished){const text=by('log')?.textContent;if(text&&/窗外|窗戶|透氣/.test(text))showDialogue('窗戶',esc330(text));}return ret;};
 
+// v36.3: permanent outing control, separate story stamina from free exploration.
+function outingHub363(){
+ if(!ui()||!allowed350())return;stopMotion108();
+ const more=!S.finished&&S.acts<actionLimit195();
+ show('外出｜選擇目的地','<p>自由探索不消耗今日體力；劇情外出保留原本的事件與主要行動紀錄。</p>','<button id="freeShortcut363">街區自由探索（不耗體力）</button>'+(more?'<button id="storyShortcut363">劇情外出（1 體力）</button>':'<button disabled>劇情外出・目前不可用</button>')+'<button id="returnShortcut363">返回家中</button>');
+ by('freeShortcut363').onclick=()=>{close();district350();};if(by('storyShortcut363'))by('storyShortcut363').onclick=()=>{close();outingMenu160();};by('returnShortcut363').onclick=close;
+}
+const outButton363=document.createElement('button');outButton363.id='outShortcut363';outButton363.type='button';outButton363.textContent='外出・街區';outButton363.title='前往街區或劇情外出';outButton363.onclick=outingHub363;
+by('next')?.parentElement?.insertBefore(outButton363,by('next'));
+const drawBefore363=drawRoom;
+drawRoom=function(...args){const result=drawBefore363(...args);if(currentRoom==='entrance'){const door=by('room')?.querySelector('[data-home="entrance"]');if(door){door.dataset.label='大門・外出';door.title='大門・外出';door.setAttribute('aria-label','大門・外出');if(!door.querySelector('.entranceLabel363')){const label=document.createElement('span');label.className='entranceLabel363';label.textContent='外出';door.append(label);}}}return result;};
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
 [S.x,S.y]=[5,7].includes(savedRun?.layout230)&&restore250?[Number(savedRun.x),Number(savedRun.y)]:rooms250[currentRoom].spawn.slice();
