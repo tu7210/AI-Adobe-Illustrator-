@@ -1368,6 +1368,20 @@ body[class*="vn-mode-"] #overlay #modal:has(> .vn-scene){display:flex!important;
 .vn-top.noIllustration411 .vn-inset{display:none!important}
 .vn-top.noIllustration411 .vn-portrait{max-width:180px;width:100%;margin:auto}
 
+</style><style id="outdoor422">
+.destinationGrid422{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.v35district:has(.destinationGrid422){display:block!important}
+.destinationGrid422 .destinationCard422{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:5px;min-width:0;padding:6px;text-align:center;white-space:normal;line-height:1.2;box-sizing:border-box}
+.destinationCard422 canvas{display:block;width:100%;height:auto;aspect-ratio:320/184;image-rendering:pixelated;border:1px solid #83796e;background:#e4d8c1}
+.destinationCard422 b{font-size:clamp(12px,2.8vw,16px);overflow-wrap:anywhere;line-height:1.25}
+.destinationMore422{margin-top:9px;border:1px solid #9b8c7e;padding:7px}
+.destinationMore422 summary{min-height:30px;cursor:pointer;font-weight:bold}
+.destinationMore422 .destinationGrid422{margin-top:7px}
+.propDetail422{display:grid;justify-items:center;gap:6px;text-align:left}
+.propDetail422 img{width:auto;max-width:min(220px,70%);max-height:180px;object-fit:contain;image-rendering:auto}
+.propDetail422 p{margin:0;line-height:1.6}
+@media(max-width:370px){.destinationGrid422{gap:5px}.destinationGrid422 .destinationCard422{padding:3px}.destinationCard422 b{font-size:11px}}
+
 </style></head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
@@ -7023,7 +7037,7 @@ function showMap350(id,keep=null){
  by('v35act').onclick=()=>doAct();by('v35exit').onclick=district350;
  cv.onpointerdown=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*320/r.width,y=(e.clientY-r.top)*184/r.height;
   if(decorSelect350&&id==='atelier'){if(move350(decorSelect350,x,y)){decorSelect350='';st.objects=actualObjects350('atelier');if(blocked350(st.x,st.y,st.objects)){st.x=160;st.y=167;}st.path=[];st.pending=null;by('v35event').textContent='已移動家具並儲存。';}else by('v35event').textContent='這個位置會重疊、堵住入口或讓家具無法靠近。';return;}
-  const npc=st.people.find(n=>Math.abs(n.x-x)<17&&y<n.y+4&&y>n.y-49),o=st.objects.slice().reverse().find(o=>{const [l,t,r,b]=bounds350(o);return x>=l-5&&x<=r+5&&y>=t-5&&y<=b+5});let target=[x,Math.max(51,y)],pending=null;if(npc){target=[npc.x,npc.y];pending={type:'npc',n:npc,label:REL_NAMES330[npc.person]}}else if(o){target=o.anchor;pending={type:'obj',o,label:o.label}}else if(y>176&&x>137&&x<183){target=[160,174];pending={type:'exit',label:'返回地圖'}}st.path=path350([st.x,st.y],target,st.objects);st.pending=pending;st.keys.clear();
+  const npc=st.people.find(n=>Math.abs(n.x-x)<17&&y<n.y+4&&y>n.y-49),o=st.objects.slice().sort((a,b)=>Number(wallKind350(a.kind))-Number(wallKind350(b.kind))+(wallKind350(a.kind)===wallKind350(b.kind)?((b.y+b.h/2)-(a.y+a.h/2)):0)).find(o=>hitProp422(o,x,y));let target=[x,Math.max(51,y)],pending=null;if(npc){target=[npc.x,npc.y];pending={type:'npc',n:npc,label:REL_NAMES330[npc.person]}}else if(o){target=o.anchor;pending={type:'obj',o,label:o.label}}else if(y>176&&x>137&&x<183){target=[160,174];pending={type:'exit',label:'返回地圖'}}st.path=path350([st.x,st.y],target,st.objects);st.pending=pending;st.keys.clear();
  };
  if(by('exhibitPrev350'))by('exhibitPrev350').onclick=()=>{galleryPage350=Math.max(0,galleryPage350-1);showMap350('gallery',[st.x,st.y])};
  if(by('exhibitNext350'))by('exhibitNext350').onclick=()=>{galleryPage350=Math.min(Math.max(0,Math.ceil(artList350().length/5)-1),galleryPage350+1);showMap350('gallery',[st.x,st.y])};
@@ -8948,6 +8962,201 @@ const dialogBefore411=showDialogue;showDialogue=function(...a){
  }
  return z;
 };
+
+// New independent furniture clusters. Each row is [sprite, label, preferred x, preferred y, width, height, observation].
+const DECOR422={
+ cafe:[
+ ['booth','靠牆雙人座',250,70,56,32,'桌角留了一張手寫的咖啡配方。兩個座位都朝向窗外。'],
+ ['pastry','玻璃甜點櫃',139,75,38,30,'展示櫃裡有可麗露和小蛋糕；玻璃上倒映著街景。'],
+ ['cafeTable','窗邊雙人桌',65,137,54,32,'杯墊、兩張椅子與小桌都收得整整齊齊。'],
+ ['reading','沙發閱讀角',270,148,42,29,'靠墊旁放著翻到一半的畫冊。']
+ ],
+ bookshop:[['shelf','文學小說書架',260,66,49,36,'依題材排列的小說裡，有好幾本書封是手繪的。'],['booktable','新書推薦台',98,126,47,28,'店員把新書與創作者介紹放在一起。'],['reading','試讀區',267,145,45,31,'閱讀椅旁有一本沒看完的插畫集。'],['bench','小誌翻閱長椅',36,145,43,26,'每本小誌的裝訂方式都不太一樣。']],
+ exhibition:[['pedestal','手作陶塑展台',60,102,35,37,'表面不規則的釉色來自作者反覆調整燒製溫度。'],['museumBench','觀展長椅',160,111,45,25,'坐在這個位置，剛好能從遠處看見三幅作品。'],['reception','展覽資訊台',265,100,42,29,'紙本展覽資訊列著參展創作者與作品媒材。'],['easel','創作過程展示架',75,144,31,32,'這張未完成的構圖透露出最後作品的草稿方向。']],
+ market:[['stallpink','獨立插畫攤',145,70,51,34,'攤位展示著同一角色的不同紙材與印刷測試。'],['stallgreen','手工紙品攤',45,147,48,32,'各種不同厚度的紙被整理成樣品。'],['flowers','花草市集攤',270,143,43,34,'小盆栽與乾燥花都附著照顧說明。'],['benchstreet','休息長椅',215,145,36,26,'走累的訪客可以在這裡等同行朋友。']],
+ gallery:[['museumBench','作品欣賞座',103,114,49,27,'坐下後可以並排看見作品。'],['pedestal','小型立體展台',40,100,29,35,'這裡展示的是一件抽象陶塑，而不是玩家畫作。'],['booktable','展館導覽架',52,146,41,29,'展館依年代整理作品，但你可以自行安排展示順序。']],
+ atelier:[['storage','素材收納架',38,137,42,33,'紙張、墨水和各種畫筆被分開收好。'],['easel','窗邊練習畫架',137,69,32,36,'光線照在空白畫布上，等著下一次練習。'],['booktable','參考資料桌',273,144,43,28,'桌面留著幾本參考資料，方便隨時翻閱。']],
+ alley400:[['planter','老街花簍',35,95,30,31,'這盆花由附近店家輪流照顧。'],['benchstreet','等候朋友的長椅',265,110,46,25,'長椅對著另外一側的巷口。'],['trunks','送貨紙箱與貨物',80,141,35,29,'貨箱貼著二手書及畫材的分類記號。']],
+ second400:[['catalog','舊書索引櫃',106,66,34,37,'抽屜中的卡片按作者姓氏排列。'],['booktable','待整理舊畫冊',50,146,46,27,'其中一冊夾著一張年代久遠的書店收據。'],['reading','慢慢翻書的座位',269,144,42,30,'座位旁有一疊借來翻閱的舊書。']],
+ late400:[['snacks','餅乾與糖果貨架',112,72,39,36,'架上每種餅乾都有不同口味，最下面放著試吃包。'],['storage','日用品貨架',200,73,42,35,'小包衛生紙與便條紙排在一起。'],['benchstreet','便利店外休息區',44,144,45,25,'夜晚來這裡的人常坐下等朋友。']],
+ nameless400:[['easel','老畫架',160,83,35,40,'畫布上保留了鉛筆打稿的痕跡。'],['artcabinet','顏料與畫具櫃',45,147,43,31,'顏料管有磨損，但每一支都仔細蓋好。'],['reading','磨舊的休息椅',269,147,43,28,'椅背掛著一條用過的擦筆布。']],
+ rift:[['hourglass','沒有刻度的沙漏',166,103,30,36,'沙粒不沿固定方向落下。'],['crystal','另一條世界線的微光',77,144,29,34,'間歇閃爍的光沒有指向任何結局。'],['reading','另一個自己的座位',265,143,45,28,'書頁上的日期彼此不同。']],
+ free:[['cafeTable','社區分享桌',70,140,50,28,'不同繪友在桌上放過自己的明信片。'],['artcabinet','共同畫具收納架',159,76,38,35,'互相借用的畫具都貼著分類便條。'],['reading','下午茶閱讀角',279,148,42,29,'今天不必為了交稿而匆忙離開。']],
+ time360:[['hourglass','流逝的沙漏',255,105,30,36,'它只是時間的象徵，不能替你修改已做過的決定。'],['trunks','整理好的年份箱',100,143,34,26,'留下的是不同年份保存的筆記。'],['lamp','回憶燈座',45,76,22,32,'微弱燈光照亮了沿路的年代記錄。']],
+ dream360a:[['crystal','飛起的色彩結晶',70,99,32,36,'有些顏色好像不受重力限制。'],['easel','倒影畫架',143,85,32,34,'畫架上的天空與窗外互相對調。'],['lamp','月光閱讀燈',270,143,25,33,'燈光像浮在半空的一顆小星星。']],
+ dream360b:[['ticket','下一種顏色售票亭',233,67,34,36,'每張車票都有不同色票，而不是目的地。'],['stationbench','等待色彩的長椅',54,124,52,27,'列車還沒抵達，雜誌卻已經翻到最後一頁。'],['trunks','寄存行李',277,144,33,28,'箱子只裝滿幾張彩色草稿。']],
+ dream360c:[['pedestal','倒影雕塑',61,99,32,36,'雕塑的影子比作品本身更多了一個方向。'],['museumBench','留白座位',150,126,47,26,'從這裡望出去，展覽不需要解釋每個畫面。'],['crystal','不合重力的色塊',268,145,28,34,'顏色彼此倒轉，卻仍然很和諧。']],
+ secret370:[['easel','沒有署名的畫架',253,96,34,38,'畫架上的作品只是為了自己而畫。'],['artcabinet','被忘記的畫具',105,79,40,34,'乾掉的筆刷與還能用的顏料被分開整理。'],['reading','安靜的閱讀位',248,145,44,29,'書籤上只有一句話：慢慢來。']],
+ festival380:[['stallpink','節慶明信片攤',178,87,49,34,'插畫明信片有很多種不同的紙面紋理。'],['flowers','祝福花束攤',87,146,43,31,'花束旁邊放著給未來自己的空白祝福卡。'],['benchstreet','廣場休息區',267,145,45,26,'人們會在這排座位一起看著節慶燈火。']],
+ dream380:[['crystal','紫色地面標記',45,67,26,32,'這道微光只是路標，別忘記真正的門。'],['hourglass','倒轉的沙漏架',271,69,26,34,'沙粒的方向和時鐘不一樣。'],['lamp','迷路時的燈',130,148,22,28,'沿著微光可以重新看清楚出口。']],
+ legend380:[['easel','夜色中的無名畫架',251,73,32,34,'畫布沒有署名，只有月光落在筆觸上。'],['lamp','街角舊燈',37,101,22,36,'玻璃罩透出柔和光線。'],['benchstreet','等候日出的座位',104,146,45,25,'在城市安靜下來時，這裡依然有人留下畫紙。']],
+ harbor390:[['pier','繩索與碼頭工具箱',56,86,35,29,'整理好的繩索旁有一張海景印刷品。'],['stationbench','臨海座位',244,114,49,26,'從座位能看見停靠的船和遠方海面。'],['ticket','小型交通服務亭',265,146,32,29,'服務亭只保留交通資訊，沒有新的旅費扣除。']],
+ hill390:[['planter','山間植物花臺',57,100,31,31,'這些耐風的植物是小站工作人員照顧的。'],['stationbench','望山候車長椅',257,110,50,26,'從這個座位能看見山坡的輪廓。'],['ticket','小站服務亭',105,145,31,31,'只要看時間表，就能知道下一個回程機會。']],
+ oldtown390:[['stallgreen','老街手作紙品',49,92,50,32,'壓印紙和手寫卡片被仔細放在木架上。'],['planter','石階旁的盆花',271,106,30,31,'盆花前放著一小塊舊木牌。'],['benchstreet','巷口歇腳座',80,143,43,25,'坐下後可以仔細觀察老屋窗框。']],
+ con390:[['stallpink','獨立漫畫印製桌',260,65,51,33,'桌面上是不同尺寸的自製漫畫與貼紙。'],['booktable','樣刊與試閱本展示',118,78,42,28,'這裡可以看見創作者各自的印刷設計。'],['bench','讀者小憩處',47,148,44,26,'讀者可以坐下翻閱新買的刊物。']],
+ child390:[['toy','童年的玩具櫃',52,91,39,35,'木櫃裡整理著幾件以前常玩的玩具。'],['reading','陪伴閱讀的小角落',264,105,43,31,'以前常在這裡翻著圖畫書。'],['booktable','舊畫本桌',60,147,45,27,'桌上那幾本泛黃的紙保留了早期的繪畫習慣。']],
+ night390:[['snacks','深夜點心架',132,87,37,35,'深夜的店仍把麵包與點心整理妥當。'],['benchstreet','騎樓座位',263,110,49,26,'等候的人可以不用一直站著。'],['lamp','路邊暖燈',74,148,23,32,'燈光把路面的水漬照得像顏料。']],
+ mirror390:[['hourglass','鏡面沙漏',55,98,30,36,'每一面鏡子中，沙粒都以不同速度落下。'],['crystal','折射的色彩',255,110,30,35,'三種不同的光在鏡面反射。'],['museumBench','觀察座',260,151,45,25,'從這裡看過去，反射的輪廓比較清楚。']],
+ bear390:[['toy','小熊收納櫃',50,72,43,36,'每隻布偶都有不同的睡姿與補丁。'],['reading','玩偶的座位',159,102,43,29,'小熊坐墊旁放了一本手作繪本。'],['trunks','縫紉收藏箱',55,147,34,27,'收納盒裡有各種顏色的布料與線軸。']]
+};
+const ART_SWAP422={
+ cafe:{counter:'coffeebar',table:'cafeTable'},bookshop:{books:'shelf',display:'booktable',zine:'shelf'},
+ market:{stall1:'printstall',stall2:'flowers',decor:'stallgreen'},gallery:{guestbook:'reception'},atelier:{desk0:'artistdesk',chair0:'reading'},alley400:{alleyBench400:'benchstreet'},
+ second400:{usedShelf400:'shelf',usedRegister400:'catalog',usedTape400:'booktable'},late400:{lateFridge400:'fridge',lateRice400:'snacks'},nameless400:{namelessDraft400:'artistdesk',namelessCabinet400:'artcabinet'},
+ free:{studio:'artistdesk',book:'shelf',coffee:'reading'},rift:{ghostdesk:'artistdesk',box:'trunks'},
+ harbor390:{bench390:'stationbench'},hill390:{plant390:'planter'},oldtown390:{stall390:'stallgreen'},con390:{booth390:'stallpink',customer390:'booktable'},child390:{childBox390:'toy'},night390:{nightShop390:'fridge'},
+ bear390:{bearButton390:'planter',bearThread390:'trunks'},mirror390:{mirrorRules390:'reception'},time360:{future:'trunks'},dream360a:{desk:'artistdesk'},dream360b:{bench:'stationbench',suitcase:'trunks'},dream360c:{pot:'planter'},
+ secret370:{gift:'trunks'},festival380:{festivalBooth:'stallpink',festivalTree:'planter'},dream380:{dBlock1:'booktable',dBlock2:'artistdesk'},legend380:{l3:'artistdesk'}
+};
+// Exact existing route algorithm is used to verify both new furniture and old story anchors.
+// Keep clear space around entry and a usable route to every interactable.
+function legalAnchor422(p,obs){if(blocked350(...p,obs))return false;let route=path350([160,167],p,obs);return route.length&&Math.hypot(route.at(-1)[0]-p[0],route.at(-1)[1]-p[1])<=3}
+function placeDecor422(base,id){
+ let result=base.map(o=>({...o,sprite422:ART_SWAP422[id]?.[o.id]||null}));
+ for(const [i,d] of (DECOR422[id]||[]).entries()){
+  const [sprite,label,px,py,w,h,detail]=d;
+  const candidates=[[px,py]];for(let y=68;y<=148;y+=8)for(let x=28;x<=292;x+=8)candidates.push([x,y]);
+  candidates.sort((a,b)=>Math.hypot(a[0]-px,a[1]-py)-Math.hypot(b[0]-px,b[1]-py));
+  for(const [x,y] of candidates){
+   if(x-w/2<12||x+w/2>308||y-h/2<48||y+h/2>156)continue;
+   // Don't place furniture where the hero emerges or walks through the exit.
+   if(x+w/2>135&&x-w/2<185&&y+h/2>147)continue;
+   const o={id:'set422_'+id+'_'+i,label,kind:'table',x,y,w,h,detail422:detail,sprite422:sprite};
+   const [l,t,r,b]=bounds350(o);
+   if(result.some(p=>{if(wallKind350(p.kind))return false;const [pl,pt,pr,pb]=bounds350(p);return l<pr+8&&r>pl-8&&t<pb+8&&b>pt-8;}))continue;
+   const next=[...result,o];
+   if(result.some(p=>!wallKind350(p.kind)||p.anchor?(!legalAnchor422(p.anchor,next)):false))continue;
+   const choices=[[x,b+10],[l-10,y],[r+10,y],[x,t-10]];
+   const anchor=choices.find(p=>p[1]>=51&&p[1]<=166&&p[0]>=10&&p[0]<=310&&Math.hypot(p[0]-160,p[1]-167)>16&&result.every(q=>Math.hypot(q.anchor[0]-p[0],q.anchor[1]-p[1])>11)&&legalAnchor422(p,next));
+   if(!anchor)continue;
+   o.anchor=anchor;result.push(o);break;
+  }
+ }
+ return result;
+}
+
+const STATIC422={"cafe":[{"id":"set422_cafe_0","label":"靠牆雙人座","kind":"table","x":252,"y":68,"w":56,"h":32,"detail422":"桌角留了一張手寫的咖啡配方。兩個座位都朝向窗外。","sprite422":"booth","anchor":[290,68]},{"id":"set422_cafe_1","label":"玻璃甜點櫃","kind":"table","x":139,"y":75,"w":38,"h":30,"detail422":"展示櫃裡有可麗露和小蛋糕；玻璃上倒映著街景。","sprite422":"pastry","anchor":[139,100]},{"id":"set422_cafe_2","label":"窗邊雙人桌","kind":"table","x":65,"y":137,"w":54,"h":32,"detail422":"杯墊、兩張椅子與小桌都收得整整齊齊。","sprite422":"cafeTable","anchor":[65,163]},{"id":"set422_cafe_3","label":"沙發閱讀角","kind":"table","x":188,"y":132,"w":42,"h":29,"detail422":"靠墊旁放著翻到一半的畫冊。","sprite422":"reading","anchor":[188,156.5]}],"bookshop":[{"id":"set422_bookshop_0","label":"文學小說書架","kind":"table","x":260,"y":66,"w":49,"h":36,"detail422":"依題材排列的小說裡，有好幾本書封是手繪的。","sprite422":"shelf","anchor":[225.5,66]},{"id":"set422_bookshop_1","label":"新書推薦台","kind":"table","x":98,"y":126,"w":47,"h":28,"detail422":"店員把新書與創作者介紹放在一起。","sprite422":"booktable","anchor":[98,150]},{"id":"set422_bookshop_2","label":"試讀區","kind":"table","x":180,"y":124,"w":45,"h":31,"detail422":"閱讀椅旁有一本沒看完的插畫集。","sprite422":"reading","anchor":[180,149.5]},{"id":"set422_bookshop_3","label":"小誌翻閱長椅","kind":"table","x":36,"y":140,"w":43,"h":26,"detail422":"每本小誌的裝訂方式都不太一樣。","sprite422":"bench","anchor":[36,163]}],"exhibition":[{"id":"set422_exhibition_0","label":"手作陶塑展台","kind":"table","x":60,"y":102,"w":35,"h":37,"detail422":"表面不規則的釉色來自作者反覆調整燒製溫度。","sprite422":"pedestal","anchor":[60,130.5]},{"id":"set422_exhibition_1","label":"觀展長椅","kind":"table","x":160,"y":111,"w":45,"h":25,"detail422":"坐在這個位置，剛好能從遠處看見三幅作品。","sprite422":"museumBench","anchor":[160,133.5]},{"id":"set422_exhibition_2","label":"展覽資訊台","kind":"table","x":265,"y":100,"w":42,"h":29,"detail422":"紙本展覽資訊列著參展創作者與作品媒材。","sprite422":"reception","anchor":[265,124.5]},{"id":"set422_exhibition_3","label":"創作過程展示架","kind":"table","x":108,"y":140,"w":31,"h":32,"detail422":"這張未完成的構圖透露出最後作品的草稿方向。","sprite422":"easel","anchor":[108,166]}],"market":[{"id":"set422_market_0","label":"獨立插畫攤","kind":"table","x":148,"y":68,"w":51,"h":34,"detail422":"攤位展示著同一角色的不同紙材與印刷測試。","sprite422":"stallpink","anchor":[112.5,68]},{"id":"set422_market_1","label":"手工紙品攤","kind":"table","x":44,"y":140,"w":48,"h":32,"detail422":"各種不同厚度的紙被整理成樣品。","sprite422":"stallgreen","anchor":[44,166]},{"id":"set422_market_2","label":"花草市集攤","kind":"table","x":284,"y":132,"w":43,"h":34,"detail422":"小盆栽與乾燥花都附著照顧說明。","sprite422":"flowers","anchor":[284,159]},{"id":"set422_market_3","label":"休息長椅","kind":"table","x":212,"y":140,"w":36,"h":26,"detail422":"走累的訪客可以在這裡等同行朋友。","sprite422":"benchstreet","anchor":[212,163]}],"gallery":[{"id":"set422_gallery_0","label":"作品欣賞座","kind":"table","x":103,"y":114,"w":49,"h":27,"detail422":"坐下後可以並排看見作品。","sprite422":"museumBench","anchor":[103,137.5]},{"id":"set422_gallery_1","label":"小型立體展台","kind":"table","x":40,"y":100,"w":29,"h":35,"detail422":"這裡展示的是一件抽象陶塑，而不是玩家畫作。","sprite422":"pedestal","anchor":[40,127.5]},{"id":"set422_gallery_2","label":"展館導覽架","kind":"table","x":124,"y":76,"w":41,"h":29,"detail422":"展館依年代整理作品，但你可以自行安排展示順序。","sprite422":"booktable","anchor":[93.5,76]}],"rift":[{"id":"set422_rift_0","label":"沒有刻度的沙漏","kind":"table","x":166,"y":103,"w":30,"h":36,"detail422":"沙粒不沿固定方向落下。","sprite422":"hourglass","anchor":[166,131]},{"id":"set422_rift_1","label":"另一條世界線的微光","kind":"table","x":76,"y":132,"w":29,"h":34,"detail422":"間歇閃爍的光沒有指向任何結局。","sprite422":"crystal","anchor":[76,159]},{"id":"set422_rift_2","label":"另一個自己的座位","kind":"table","x":268,"y":140,"w":45,"h":28,"detail422":"書頁上的日期彼此不同。","sprite422":"reading","anchor":[268,164]}],"atelier":[{"id":"set422_atelier_0","label":"素材收納架","kind":"table","x":38,"y":137,"w":42,"h":33,"detail422":"紙張、墨水和各種畫筆被分開收好。","sprite422":"storage","anchor":[38,163.5]},{"id":"set422_atelier_1","label":"窗邊練習畫架","kind":"table","x":137,"y":69,"w":32,"h":36,"detail422":"光線照在空白畫布上，等著下一次練習。","sprite422":"easel","anchor":[137,97]},{"id":"set422_atelier_2","label":"參考資料桌","kind":"table","x":284,"y":140,"w":43,"h":28,"detail422":"桌面留著幾本參考資料，方便隨時翻閱。","sprite422":"booktable","anchor":[284,164]}],"free":[{"id":"set422_free_0","label":"社區分享桌","kind":"table","x":70,"y":140,"w":50,"h":28,"detail422":"不同繪友在桌上放過自己的明信片。","sprite422":"cafeTable","anchor":[70,164]},{"id":"set422_free_1","label":"共同畫具收納架","kind":"table","x":156,"y":84,"w":38,"h":35,"detail422":"互相借用的畫具都貼著分類便條。","sprite422":"artcabinet","anchor":[156,111.5]},{"id":"set422_free_2","label":"下午茶閱讀角","kind":"table","x":284,"y":140,"w":42,"h":29,"detail422":"今天不必為了交稿而匆忙離開。","sprite422":"reading","anchor":[284,164.5]}],"time360":[{"id":"set422_time360_0","label":"流逝的沙漏","kind":"table","x":255,"y":105,"w":30,"h":36,"detail422":"它只是時間的象徵，不能替你修改已做過的決定。","sprite422":"hourglass","anchor":[255,133]},{"id":"set422_time360_1","label":"整理好的年份箱","kind":"table","x":100,"y":143,"w":34,"h":26,"detail422":"留下的是不同年份保存的筆記。","sprite422":"trunks","anchor":[100,166]},{"id":"set422_time360_2","label":"回憶燈座","kind":"table","x":100,"y":76,"w":22,"h":32,"detail422":"微弱燈光照亮了沿路的年代記錄。","sprite422":"lamp","anchor":[100,102]}],"dream360a":[{"id":"set422_dream360a_0","label":"飛起的色彩結晶","kind":"table","x":70,"y":99,"w":32,"h":36,"detail422":"有些顏色好像不受重力限制。","sprite422":"crystal","anchor":[70,127]},{"id":"set422_dream360a_1","label":"倒影畫架","kind":"table","x":143,"y":85,"w":32,"h":34,"detail422":"畫架上的天空與窗外互相對調。","sprite422":"easel","anchor":[143,112]},{"id":"set422_dream360a_2","label":"月光閱讀燈","kind":"table","x":268,"y":132,"w":25,"h":33,"detail422":"燈光像浮在半空的一顆小星星。","sprite422":"lamp","anchor":[268,158.5]}],"dream360b":[{"id":"set422_dream360b_0","label":"下一種顏色售票亭","kind":"table","x":204,"y":68,"w":34,"h":36,"detail422":"每張車票都有不同色票，而不是目的地。","sprite422":"ticket","anchor":[204,96]},{"id":"set422_dream360b_1","label":"等待色彩的長椅","kind":"table","x":54,"y":124,"w":52,"h":27,"detail422":"列車還沒抵達，雜誌卻已經翻到最後一頁。","sprite422":"stationbench","anchor":[54,147.5]},{"id":"set422_dream360b_2","label":"寄存行李","kind":"table","x":276,"y":140,"w":33,"h":28,"detail422":"箱子只裝滿幾張彩色草稿。","sprite422":"trunks","anchor":[276,164]}],"dream360c":[{"id":"set422_dream360c_0","label":"倒影雕塑","kind":"table","x":61,"y":99,"w":32,"h":36,"detail422":"雕塑的影子比作品本身更多了一個方向。","sprite422":"pedestal","anchor":[61,127]},{"id":"set422_dream360c_1","label":"留白座位","kind":"table","x":150,"y":126,"w":47,"h":26,"detail422":"從這裡望出去，展覽不需要解釋每個畫面。","sprite422":"museumBench","anchor":[150,149]},{"id":"set422_dream360c_2","label":"不合重力的色塊","kind":"table","x":284,"y":132,"w":28,"h":34,"detail422":"顏色彼此倒轉，卻仍然很和諧。","sprite422":"crystal","anchor":[284,159]}],"secret370":[{"id":"set422_secret370_0","label":"沒有署名的畫架","kind":"table","x":253,"y":96,"w":34,"h":38,"detail422":"畫架上的作品只是為了自己而畫。","sprite422":"easel","anchor":[253,125]},{"id":"set422_secret370_1","label":"被忘記的畫具","kind":"table","x":105,"y":79,"w":40,"h":34,"detail422":"乾掉的筆刷與還能用的顏料被分開整理。","sprite422":"artcabinet","anchor":[105,106]},{"id":"set422_secret370_2","label":"安靜的閱讀位","kind":"table","x":220,"y":140,"w":44,"h":29,"detail422":"書籤上只有一句話：慢慢來。","sprite422":"reading","anchor":[220,164.5]}],"festival380":[{"id":"set422_festival380_0","label":"節慶明信片攤","kind":"table","x":178,"y":87,"w":49,"h":34,"detail422":"插畫明信片有很多種不同的紙面紋理。","sprite422":"stallpink","anchor":[178,114]},{"id":"set422_festival380_1","label":"祝福花束攤","kind":"table","x":84,"y":140,"w":43,"h":31,"detail422":"花束旁邊放著給未來自己的空白祝福卡。","sprite422":"flowers","anchor":[84,165.5]},{"id":"set422_festival380_2","label":"廣場休息區","kind":"table","x":268,"y":140,"w":45,"h":26,"detail422":"人們會在這排座位一起看著節慶燈火。","sprite422":"benchstreet","anchor":[268,163]}],"dream380":[{"id":"set422_dream380_0","label":"紫色地面標記","kind":"table","x":60,"y":68,"w":26,"h":32,"detail422":"這道微光只是路標，別忘記真正的門。","sprite422":"crystal","anchor":[83,68]},{"id":"set422_dream380_1","label":"倒轉的沙漏架","kind":"table","x":260,"y":68,"w":26,"h":34,"detail422":"沙粒的方向和時鐘不一樣。","sprite422":"hourglass","anchor":[237,68]},{"id":"set422_dream380_2","label":"迷路時的燈","kind":"table","x":132,"y":132,"w":22,"h":28,"detail422":"沿著微光可以重新看清楚出口。","sprite422":"lamp","anchor":[132,156]}],"legend380":[{"id":"set422_legend380_0","label":"夜色中的無名畫架","kind":"table","x":251,"y":73,"w":32,"h":34,"detail422":"畫布沒有署名，只有月光落在筆觸上。","sprite422":"easel","anchor":[225,73]},{"id":"set422_legend380_1","label":"街角舊燈","kind":"table","x":37,"y":101,"w":22,"h":36,"detail422":"玻璃罩透出柔和光線。","sprite422":"lamp","anchor":[37,129]},{"id":"set422_legend380_2","label":"等候日出的座位","kind":"table","x":100,"y":140,"w":45,"h":25,"detail422":"在城市安靜下來時，這裡依然有人留下畫紙。","sprite422":"benchstreet","anchor":[100,162.5]}],"harbor390":[{"id":"set422_harbor390_0","label":"繩索與碼頭工具箱","kind":"table","x":56,"y":86,"w":35,"h":29,"detail422":"整理好的繩索旁有一張海景印刷品。","sprite422":"pier","anchor":[56,110.5]},{"id":"set422_harbor390_1","label":"臨海座位","kind":"table","x":244,"y":114,"w":49,"h":26,"detail422":"從座位能看見停靠的船和遠方海面。","sprite422":"stationbench","anchor":[244,137]},{"id":"set422_harbor390_2","label":"小型交通服務亭","kind":"table","x":244,"y":76,"w":32,"h":29,"detail422":"服務亭只保留交通資訊，沒有新的旅費扣除。","sprite422":"ticket","anchor":[218,76]}],"hill390":[{"id":"set422_hill390_0","label":"山間植物花臺","kind":"table","x":57,"y":100,"w":31,"h":31,"detail422":"這些耐風的植物是小站工作人員照顧的。","sprite422":"planter","anchor":[57,125.5]},{"id":"set422_hill390_1","label":"望山候車長椅","kind":"table","x":257,"y":110,"w":50,"h":26,"detail422":"從這個座位能看見山坡的輪廓。","sprite422":"stationbench","anchor":[257,133]},{"id":"set422_hill390_2","label":"小站服務亭","kind":"table","x":108,"y":140,"w":31,"h":31,"detail422":"只要看時間表，就能知道下一個回程機會。","sprite422":"ticket","anchor":[108,165.5]}],"oldtown390":[{"id":"set422_oldtown390_0","label":"老街手作紙品","kind":"table","x":49,"y":92,"w":50,"h":32,"detail422":"壓印紙和手寫卡片被仔細放在木架上。","sprite422":"stallgreen","anchor":[49,118]},{"id":"set422_oldtown390_1","label":"石階旁的盆花","kind":"table","x":271,"y":106,"w":30,"h":31,"detail422":"盆花前放著一小塊舊木牌。","sprite422":"planter","anchor":[271,131.5]},{"id":"set422_oldtown390_2","label":"巷口歇腳座","kind":"table","x":80,"y":143,"w":43,"h":25,"detail422":"坐下後可以仔細觀察老屋窗框。","sprite422":"benchstreet","anchor":[80,165.5]}],"con390":[{"id":"set422_con390_0","label":"獨立漫畫印製桌","kind":"table","x":260,"y":65,"w":51,"h":33,"detail422":"桌面上是不同尺寸的自製漫畫與貼紙。","sprite422":"stallpink","anchor":[260,91.5]},{"id":"set422_con390_1","label":"樣刊與試閱本展示","kind":"table","x":118,"y":78,"w":42,"h":28,"detail422":"這裡可以看見創作者各自的印刷設計。","sprite422":"booktable","anchor":[118,102]},{"id":"set422_con390_2","label":"讀者小憩處","kind":"table","x":44,"y":140,"w":44,"h":26,"detail422":"讀者可以坐下翻閱新買的刊物。","sprite422":"bench","anchor":[44,163]}],"child390":[{"id":"set422_child390_0","label":"童年的玩具櫃","kind":"table","x":52,"y":91,"w":39,"h":35,"detail422":"木櫃裡整理著幾件以前常玩的玩具。","sprite422":"toy","anchor":[52,118.5]},{"id":"set422_child390_1","label":"陪伴閱讀的小角落","kind":"table","x":264,"y":105,"w":43,"h":31,"detail422":"以前常在這裡翻著圖畫書。","sprite422":"reading","anchor":[264,130.5]},{"id":"set422_child390_2","label":"舊畫本桌","kind":"table","x":60,"y":140,"w":45,"h":27,"detail422":"桌上那幾本泛黃的紙保留了早期的繪畫習慣。","sprite422":"booktable","anchor":[60,163.5]}],"night390":[{"id":"set422_night390_0","label":"深夜點心架","kind":"table","x":132,"y":87,"w":37,"h":35,"detail422":"深夜的店仍把麵包與點心整理妥當。","sprite422":"snacks","anchor":[132,114.5]},{"id":"set422_night390_1","label":"騎樓座位","kind":"table","x":263,"y":110,"w":49,"h":26,"detail422":"等候的人可以不用一直站著。","sprite422":"benchstreet","anchor":[263,133]},{"id":"set422_night390_2","label":"路邊暖燈","kind":"table","x":84,"y":140,"w":23,"h":32,"detail422":"燈光把路面的水漬照得像顏料。","sprite422":"lamp","anchor":[84,166]}],"mirror390":[{"id":"set422_mirror390_0","label":"鏡面沙漏","kind":"table","x":55,"y":98,"w":30,"h":36,"detail422":"每一面鏡子中，沙粒都以不同速度落下。","sprite422":"hourglass","anchor":[55,126]},{"id":"set422_mirror390_1","label":"折射的色彩","kind":"table","x":255,"y":110,"w":30,"h":35,"detail422":"三種不同的光在鏡面反射。","sprite422":"crystal","anchor":[255,137.5]},{"id":"set422_mirror390_2","label":"觀察座","kind":"table","x":204,"y":132,"w":45,"h":25,"detail422":"從這裡看過去，反射的輪廓比較清楚。","sprite422":"museumBench","anchor":[204,154.5]}],"bear390":[{"id":"set422_bear390_0","label":"小熊收納櫃","kind":"table","x":52,"y":68,"w":43,"h":36,"detail422":"每隻布偶都有不同的睡姿與補丁。","sprite422":"toy","anchor":[20.5,68]},{"id":"set422_bear390_1","label":"玩偶的座位","kind":"table","x":159,"y":102,"w":43,"h":29,"detail422":"小熊坐墊旁放了一本手作繪本。","sprite422":"reading","anchor":[159,126.5]},{"id":"set422_bear390_2","label":"縫紉收藏箱","kind":"table","x":52,"y":140,"w":34,"h":27,"detail422":"收納盒裡有各種顏色的布料與線軸。","sprite422":"trunks","anchor":[52,163.5]}],"alley400":[{"id":"set422_alley400_0","label":"老街花簍","kind":"table","x":35,"y":95,"w":30,"h":31,"detail422":"這盆花由附近店家輪流照顧。","sprite422":"planter","anchor":[35,120.5]},{"id":"set422_alley400_1","label":"等候朋友的長椅","kind":"table","x":265,"y":110,"w":46,"h":25,"detail422":"長椅對著另外一側的巷口。","sprite422":"benchstreet","anchor":[265,132.5]},{"id":"set422_alley400_2","label":"送貨紙箱與貨物","kind":"table","x":80,"y":141,"w":35,"h":29,"detail422":"貨箱貼著二手書及畫材的分類記號。","sprite422":"trunks","anchor":[80,165.5]}],"second400":[{"id":"set422_second400_0","label":"舊書索引櫃","kind":"table","x":108,"y":68,"w":34,"h":37,"detail422":"抽屜中的卡片按作者姓氏排列。","sprite422":"catalog","anchor":[108,96.5]},{"id":"set422_second400_1","label":"待整理舊畫冊","kind":"table","x":52,"y":140,"w":46,"h":27,"detail422":"其中一冊夾著一張年代久遠的書店收據。","sprite422":"booktable","anchor":[52,163.5]},{"id":"set422_second400_2","label":"慢慢翻書的座位","kind":"table","x":268,"y":140,"w":42,"h":30,"detail422":"座位旁有一疊借來翻閱的舊書。","sprite422":"reading","anchor":[268,165]}],"late400":[{"id":"set422_late400_0","label":"餅乾與糖果貨架","kind":"table","x":112,"y":72,"w":39,"h":36,"detail422":"架上每種餅乾都有不同口味，最下面放著試吃包。","sprite422":"snacks","anchor":[112,100]},{"id":"set422_late400_1","label":"日用品貨架","kind":"table","x":196,"y":68,"w":42,"h":35,"detail422":"小包衛生紙與便條紙排在一起。","sprite422":"storage","anchor":[196,95.5]},{"id":"set422_late400_2","label":"便利店外休息區","kind":"table","x":44,"y":140,"w":45,"h":25,"detail422":"夜晚來這裡的人常坐下等朋友。","sprite422":"benchstreet","anchor":[44,162.5]}],"nameless400":[{"id":"set422_nameless400_0","label":"老畫架","kind":"table","x":160,"y":83,"w":35,"h":40,"detail422":"畫布上保留了鉛筆打稿的痕跡。","sprite422":"easel","anchor":[160,113]},{"id":"set422_nameless400_1","label":"顏料與畫具櫃","kind":"table","x":44,"y":140,"w":43,"h":31,"detail422":"顏料管有磨損，但每一支都仔細蓋好。","sprite422":"artcabinet","anchor":[44,165.5]},{"id":"set422_nameless400_2","label":"磨舊的休息椅","kind":"table","x":276,"y":140,"w":43,"h":28,"detail422":"椅背掛著一條用過的擦筆布。","sprite422":"reading","anchor":[276,164]}]};
+
+// v42 — the actual map objects, not a flattened non-interactive illustration.
+const BG_GROUP422={main:['cafe','bookshop','exhibition','market','gallery','atelier'],neighborhood:['alley400','second400','late400','nameless400','rift','free'],travel:['harbor390','hill390','oldtown390','con390','child390','night390'],dream:['mirror390','bear390','time360','dream360a','dream360b','dream360c'],night:['secret370','festival380','dream380','legend380']};
+const art422=()=>window.__outside422||{bg:{},props:{},loaded:{}};
+const load422=new Map();
+function pack422(kind){
+ if(art422().loaded[kind])return Promise.resolve(true);
+ if(load422.has(kind))return load422.get(kind);
+ const p=new Promise(resolve=>{const script=document.createElement('script');script.src='assets/outdoor422/'+kind+'.js?v=42.0';script.async=true;
+  script.onload=()=>{const a=art422(),ok=!!a.loaded[kind];if(ok){const images=kind.startsWith('props')?Object.values(a.props):BG_GROUP422[kind].map(k=>a.bg[k]);Promise.all(images.filter(Boolean).map(src=>{const im=image350(src);return im.decode?.().catch(()=>{})||Promise.resolve()})).then(()=>resolve(true))}else{load422.delete(kind);resolve(false)}};
+  script.onerror=()=>{load422.delete(kind);resolve(false)};document.head.append(script);
+ });load422.set(kind,p);return p;
+}
+const mainAssets422=()=>Promise.all(['main','neighborhood','props1','props2'].map(pack422));
+const mapGroup422=id=>Object.keys(BG_GROUP422).find(k=>BG_GROUP422[k].includes(id));
+const objectBefore422=actualObjects350;
+const atelierCache422=new Map();
+actualObjects350=function(id,...args){
+ const base=objectBefore422(id,...args);
+ // Never interfere with a player's existing furniture purchasing and placement validation.
+ if(id==='atelier'){
+  if(args.length)return base;
+  const key=base.map(o=>[o.id,o.x,o.y,o.w,o.h]).join('|');
+  if(!atelierCache422.has(key)){
+   atelierCache422.set(key,placeDecor422(base,id).map(o=>({...o,scene361:id})));
+   if(atelierCache422.size>12)atelierCache422.delete(atelierCache422.keys().next().value);
+  }return atelierCache422.get(key).map(o=>({...o,anchor:o.anchor.slice()}));
+ }
+ return [...base.map(o=>({...o,sprite422:ART_SWAP422[id]?.[o.id]||null})),...(STATIC422[id]||[]).map(o=>({...o,anchor:o.anchor.slice(),scene361:id}))];
+};
+const CAP422={coffeebar:57,shelf:48,fridge:49,snacks:45,artcabinet:43,catalog:42,artistdesk:39,booth:36,cafeTable:35,pastry:39,stallpink:51,stallgreen:51,flowers:48,reading:35,planter:32,easel:42,pedestal:38,hourglass:37,crystal:37,lamp:40,toy:43,ticket:42,booktable:31,storage:43,bench:30,museumBench:25,benchstreet:27,stationbench:31,reception:44,pier:30,trunks:32,printstall:50};
+// Visual height is separate from the floor collision footprint. Legs sit on the real floor edge.
+function spriteRect422(o){
+ const src=art422().props[o.sprite422],im=image350(src);if(!im?.complete||!im.naturalWidth)return null;
+ const b=o.y+o.h/2,s=Math.min(o.w/im.naturalWidth,(CAP422[o.sprite422]||o.h)/im.naturalHeight,(b-3)/im.naturalHeight);
+ const w=im.naturalWidth*s,h=im.naturalHeight*s;return {im,l:o.x-w/2,t:b-h,r:o.x+w/2,b,w,h};
+}
+function hitProp422(o,x,y){
+ const art=spriteRect422(o),box=art?[art.l,art.t,art.r,art.b]:bounds350(o);
+ return x>=box[0]-4&&x<=box[2]+4&&y>=box[1]-4&&y<=box[3]+4;
+}
+const propsBefore422=drawProp350;
+drawProp350=function(g,o,t){
+ const p=spriteRect422(o);if(!p)return propsBefore422(g,o,t);
+ g.save();g.imageSmoothingEnabled=false;
+ g.fillStyle='#3d302d36';g.beginPath();g.ellipse(o.x,p.b-1,p.w*.42,2,0,0,Math.PI*2);g.fill();
+ g.drawImage(p.im,Math.round(p.l),Math.round(p.t),Math.round(p.w),Math.round(p.h));g.restore();
+};
+const backdropBefore422=drawBackdrop350;
+drawBackdrop350=function(g,d,t){
+ const id=Object.keys(map350).find(k=>map350[k]===d),src=art422().bg[id],im=image350(src);
+ if(!im?.complete||!im.naturalWidth){const kind=mapGroup422(id);if(kind)pack422(kind);return backdropBefore422(g,d,t)}
+ g.imageSmoothingEnabled=false;g.drawImage(im,0,0,320,184);
+ if(phase111()==='night'&&!['late400','night390','legend380','dream380','rift','mirror390','dream360a'].includes(id))rect350(g,0,0,320,184,'#25365224');
+ // Entrance marker is on the floor, without a floating label or false doorway.
+ rect350(g,145,180,30,3,'#c4b694');rect350(g,153,176,14,2,'#e3d9bc');
+};
+const activateBefore422=activate350;
+activate350=function(st,o,...a){
+ if(!o.detail422)return activateBefore422(st,o,...a);
+ const point=[st.x,st.y],src=art422().props[o.sprite422];
+ show(esc350(o.label),'<div class="propDetail422">'+(src?'<img src="'+src+'" alt="'+esc350(o.label)+'">':'')+'<p>'+esc350(o.detail422)+'</p></div>','<button id="returnProp422">返回'+esc350(map350[st.id].name)+'</button>');
+ by('returnProp422').onclick=()=>showMap350(st.id,point);
+};
+// Added furniture must not trap existing scripted travellers or visiting NPCs.
+function repositionPeople422(people,obs){
+ const out=[];
+ for(const n of people){
+  const legal=(x,y)=>Math.hypot(x-160,y-167)>20&&out.every(q=>Math.hypot(x-q.x,y-q.y)>18)&&legalAnchor422([x,y],obs);
+  let x=n.x,y=n.y;
+  if(!legal(x,y)){const spots=[];for(let j=56;j<=168;j+=8)for(let i=18;i<=302;i+=8)spots.push([i,j]);spots.sort((a,b)=>Math.hypot(a[0]-x,a[1]-y)-Math.hypot(b[0]-x,b[1]-y));const p=spots.find(q=>legal(...q));if(!p)continue;[x,y]=p}
+  out.push({...n,x,y,path:[]});
+ }return out;
+}
+const peopleBefore422=peopleFor350;
+peopleFor350=function(id){return repositionPeople422(peopleBefore422(id),actualObjects350(id))};
+const mapBefore422=showMap350;
+showMap350=function(id,...args){
+ const kind=mapGroup422(id);if(kind)pack422(kind);pack422('props1');pack422('props2');
+ return mapBefore422(id,...args);
+};
+// Actual rendered thumbnails use the same background, geometry and sprites as the room.
+function thumbnail422(canvas,id){
+ if(!canvas?.isConnected)return;const ctx=canvas.getContext('2d');if(!ctx)return;
+ drawBackdrop350(ctx,map350[id],0);
+ const obs=actualObjects350(id);for(const o of obs.filter(o=>wallKind350(o.kind)))drawProp350(ctx,o,0);
+ for(const o of obs.filter(o=>!wallKind350(o.kind)).sort((a,b)=>(a.y+a.h/2)-(b.y+b.h/2)))drawProp350(ctx,o,0);
+}
+// One-tap destination cards. Preserve every old location and its handler; additional entrances are folded away.
+const FAST422=['cafe','bookshop','exhibition','market','gallery','atelier','alley400'];
+district350=function(...args){
+ const z=districtBefore411(...args),modal=by('modal'),container=modal?.querySelector('.v35district');
+ if(!by('districtBack350')||!container)return z;
+ const h=modal.querySelector('h2');if(h)h.textContent='要去哪裡？';
+ const items=[...container.querySelectorAll('button[data-district350],button[data-life-map400]')],idOf=b=>b.dataset.district350||b.dataset.lifeMap400;
+ const main=document.createElement('div');main.className='destinationGrid422';
+ const extra=document.createElement('details');extra.className='destinationMore422';const label=document.createElement('summary');label.textContent='其他街區';const other=document.createElement('div');other.className='destinationGrid422';extra.append(label,other);
+ function make(b){const id=idOf(b);b.className='destinationCard422';b.replaceChildren();const cv=document.createElement('canvas');cv.width=320;cv.height=184;cv.setAttribute('aria-hidden','true');const name=document.createElement('b');name.textContent=map350[id].name;b.append(cv,name);return [cv,id]}
+ const thumbs=[];
+ for(const id of FAST422){const b=items.find(x=>idOf(x)===id);if(!b)continue;thumbs.push(make(b));main.append(b)}
+ for(const b of items.filter(b=>!FAST422.includes(idOf(b)))){thumbs.push(make(b));other.append(b)}
+ container.replaceChildren(main,...(other.childElementCount?[extra]:[]));
+ const copy=container.nextElementSibling;if(copy?.tagName==='P')copy.textContent='自由探索不消耗體力。';
+ const area=actions41();
+ if(area){
+  const a=[...area.querySelectorAll(':scope > button')],dupe=a.find(b=>b.textContent==='今日人物行程・新版');if(dupe){a.find(b=>b.textContent==='人物行程表')?.remove();dupe.textContent='人物行程'}
+  if(!S.finished&&S.acts<actionLimit195()){
+   const b=document.createElement('button');b.type='button';b.textContent='劇情外出（1 體力）';b.onclick=()=>{close();outingMenu160()};area.insertBefore(b,by('memo350'));b.id='storyOut422';
+  }
+  const rest=[...area.querySelectorAll(':scope > button')].filter(b=>!['districtBack350','memo350','storyOut422'].includes(b.id));
+  if(rest.length){const d=document.createElement('details');d.className='districtMore411';const t=document.createElement('summary');t.textContent='活動與其他功能';const l=document.createElement('div');l.append(...rest);d.append(t,l);area.append(d)}
+ }
+ const renderThumbs=()=>{for(const [cv,id] of thumbs)thumbnail422(cv,id)};
+ renderThumbs();mainAssets422().then(renderThumbs);
+ for(const [cv,id] of thumbs){const group=mapGroup422(id);if(group&&!['main','neighborhood'].includes(group))pack422(group).then(()=>thumbnail422(cv,id));}
+ return z;
+};
+outingHub363=function(){if(!ui()||!allowed350())return;stopMotion108();district350()};
+outButton363.onclick=outingHub363;
+// Warm the core art in the background after the initial game view becomes usable.
+setTimeout(()=>{mainAssets422().then(()=>{for(const k of ['travel','dream','night'])pack422(k)})},1200);
 
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
