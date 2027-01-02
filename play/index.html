@@ -1336,6 +1336,38 @@ body[class*="vn-mode-"] #overlay #modal:has(> .vn-scene){display:flex!important;
 #worldInbox410{min-height:42px;font-size:.8rem;background:#dccbc4;color:#382d3a;white-space:normal}#worldInbox410[hidden]{display:none!important}
 #modal[data-world-mood410="concern"] .vn-inset{box-shadow:inset 0 0 0 2px #8f96a866;background-color:#e2d9d2}#modal[data-world-mood410="surprise"] .vn-inset{box-shadow:inset 0 0 0 2px #c8a57788;background-color:#e9d6b8}
 
+</style><style id="polish411">
+/* Do not push the scene below a long list of previously released updates. */
+#menu150[open] .menuPanel150{position:absolute!important;top:calc(100% + 8px)!important;right:0!important;margin:0!important;width:min(330px,calc(100vw - 24px))!important;max-width:calc(100vw - 24px)!important;max-height:min(62dvh,480px)!important;overflow:auto!important;overscroll-behavior:contain;box-sizing:border-box;padding:10px}
+#menu150 .menuRoot181{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#menu150 .menuRoot181 button{white-space:normal;line-height:1.35;justify-content:center;text-align:center;min-width:0}
+#menu150 .menuRoot181 button:last-child{grid-column:1/-1}
+#menu150 .menuGroup181>button{min-height:44px;white-space:normal;line-height:1.35;min-width:0}
+@media(max-width:600px){
+ #menu150[open] .menuPanel150{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 56px)!important;right:12px!important;left:auto!important;width:min(340px,calc(100vw - 24px))!important;max-height:min(60dvh,440px)!important}
+}
+
+/* Scene and UI polish. The original paper cards and room paintings remain. */
+.districtRoot411,.districtPane411{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.districtRoot411[hidden],.districtPane411[hidden],.menuRoot181[hidden],.menuGroup181[hidden]{display:none!important}
+.v35district:has(.districtRoot411){display:block!important}
+.districtRoot411 button,.districtPane411 button{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0;gap:6px;white-space:normal;text-align:left;padding:9px}
+.districtThumb411{width:100%;aspect-ratio:320/184;object-fit:cover;display:block;image-rendering:pixelated;border:1px solid #847787;background:#e9dfce}
+.districtReturn411{grid-column:1/-1}
+.districtMore411{width:100%;flex-basis:100%;border:1px solid #847787;padding:9px;box-sizing:border-box}
+.districtMore411 summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.districtMore411>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.districtMore411 button{min-width:0;white-space:normal;line-height:1.35}
+#room.flat-room250 .v38Decor{display:none!important}
+#room.flat-room250 .visitorName160{pointer-events:none;max-width:80px;white-space:normal;font-size:clamp(9px,1.5vw,12px);line-height:1.18;transform:translate(-50%,-100%);padding:2px 4px}
+#room.flat-room250 .lifeActorName400{display:none}
+#room.flat-room250 .visitor160 .visitorName160{display:none}
+#room.flat-room250 .visitor160:focus-visible .visitorName160,#room.flat-room250 .visitor160:hover .visitorName160{display:block}
+#chapterDate411{font-size:.75em;line-height:1.35;opacity:.85}
+.vn-top.noIllustration411{grid-template-columns:1fr!important;justify-items:center!important;min-height:0!important}
+.vn-top.noIllustration411 .vn-inset{display:none!important}
+.vn-top.noIllustration411 .vn-portrait{max-width:180px;width:100%;margin:auto}
+
 </style></head><body><div id="loader108" role="status" aria-live="polite"><div class="loading-card122"><div class="loading-stage122" aria-hidden="true"><div class="loading-dust129"></div><div class="loading-run122"></div></div><div class="loading-label122">載入中…</div><div class="loading-dots122" aria-hidden="true"><i></i><i></i><i></i></div><div class="loading-tip122">江予白正在趕往繪師的人生。</div></div></div><script id="loading-tips128">(()=>{
  const veil=document.getElementById('loader108');
  const tip=veil.querySelector('.loading-tip122');
@@ -5432,7 +5464,7 @@ const oldInteraction220=interact;interact=function(obj){if(arrivalDispatch&&ui()
 // Explicitly close battle on game dialogue dismissal; escape is handled by battle controller.
 // Fixed illustrated rooms. The screen coordinates below are the sole movement coordinate system.
 // No world-to-camera conversion, 3D render, perspective/camera rotation, depth map or model mesh.
-const FLAT250={"rooms":{"studio":{"floor":[3.5,60,96.5,96],"spawn":[44,86],"blocks":[[4,56,16,61],[15,55,45,62],[47,55,80,64],[60,63,72,68],[79,55,86,62]],"items":[["green",10,61,12,24,"plant","盆栽",11,66,80,true],["bookcase",30,61,28,23,"shelf","書櫃",30,67,80,true],["desk",57,45,11,10,"desk","速寫本・練習",56,69,99,true],["pc",65.8,39.6,13,15,"pc","電腦・創作",62,73,99,true],["phone",76.6,45,7,9,"phone","手機",77,69,112,true],["lamp",52.7,39,10,13,"home:clock","桌燈與桌面時鐘",51,69,90,true],["trash",82.1,62,7,14,"trash","垃圾桶",84,67,80,true],["chairRear",66,68,13,24,null,null,66,73,82,true]],"walls":[["studioWindow",26,35,39,33,"window","窗戶",43,67,30,true],["wallShelf",76,34,17,23,"home:life153_supplies","畫具、資料板",75,70,90,true]],"doors":[["hall","woodDoor",93,58,12,52,92,64,false]]},"bedroom":{"floor":[3.5,60,96.5,96],"spawn":[47,83],"blocks":[[1,55,9,62],[9,55,47,65],[46,54,56,62],[56,54,84,62]],"items":[["bed",28,64,38,28,"bed","床鋪・休息",30,70,84,true],["plush113",22.3,46,10,13,"home:plush","床上的娃娃",22,70,113,true],["bookcase",70,62,27,53,"home:wardrobe230","衣櫃",69,69,80,true],["clock",49,47,8,11,"home:clock","床頭時鐘",50,68,112,true]],"walls":[["studioWindow",26,34,34,33,"window","窗戶",42,70,30,true]],"doors":[["hall","woodDoor",92.5,58,13,52,92,65,false]]},"hall":{"floor":[3.5,63,96.5,96],"spawn":[48,84],"blocks":[[37,54,59,66],[92,63,96.5,70.5]],"items":[["console",47.5,65.7,21,22.5,"home:life153_console","小置物桌",48,70,55,true],["keys113",47.3,45,5,5,"home:keys","鑰匙盤",47,70,115,true]],"walls":[["group",46.7,31,14.5,19,"home:familyPhoto","全家福",49,71,80,true],["prop170_calendar",60.7,29.5,5.6,11.5,"home:life153_calendar","月曆",63,68,85,true]],"doors":[["studio","woodDoor",20.7,63.3,15,56.5,20.7,68,false],["bedroom","woodDoor",77.2,63.3,15,56.5,77.2,68,false],["living","woodDoor",50,97,22,9,50,90,false],["bathroom","woodDoor",95.7,70.5,8.4,65.5,92,74,false]]},"living":{"floor":[3.5,54,96.5,96],"spawn":[84,88],"blocks":[[41.5,62.9,73.5,85.3],[51.4,54.5,64.8,64.5],[46.7,48,73.3,55.8],[73.3,49,76.1,55.1],[94.0,54,96.5,67.2]],"items":[["tvstand",60,55.8,26.5,32.6,"home:tv","電視",44.5,58.2,85,true],["remote113",71,40.8,4,4.5,"home:remote","遙控器",77.9,58.5,100,true],["sofaRear",57.6,85.4,31.8,23.5,"home:living","沙發",57.6,90,90,true],["sideTable",58.2,65.5,13.5,11.6,"home:life153_magazine","茶几",48.8,60,85,true],["prop170_console",67.6,40.4,5,5.5,"home:console170","遊戲機",77.9,59,115,true]],"walls":[["childhood",58.4,20.7,11.8,10.2,"home:masterpieces260","畫作",44.5,58.2,80,true],["prop170_album",38.5,30.9,9.0,11.0,"home:album","合照",38.5,57.5,115,true]],"doors":[["hall","woodDoor",7.3,53.2,11,46.3,7.3,57,false],["entrance","woodDoor",24.8,53.2,11,46.3,25,57,false],["kitchen","woodDoor",96.2,67,7.5,61,91.8,73,false],["balcony","glassDoor",83.8,53.1,17.4,49,85,58.5,false]]},"kitchen":{"floor":[3.5,61,96.5,96],"spawn":[50,83],"blocks":[[17,59,85,64],[85,56,98,64]],"items":[["wideCounter",67,62,19,26,"home:kitchen","料理台",67,69,80,true],["recipe113",54.5,42,8,9,"home:recipe","食譜紙條",54.5,69,112,true],["cold",90.6,62,14,47,"home:fridge2","冰箱",90,69,80,true],["prop170_mug",48.2,42,7,9,"home:cup170","馬克杯",48,69,111,true],["prop170_soap",33.5,42,8,9,"home:cleaning303","清潔用具",34,69,109,true],["prop170_board",57.2,34,15,15,"home:life153_utensils","廚具",58,69,110,true]],"walls":[["studioWindow",34,32,25,30,"window","窗戶",40,69,30,true]],"doors":[["living","woodDoor",8.5,58,13,52,8.5,65,false]]},"entrance":{"floor":[3.5,67,96.5,96],"spawn":[50,85],"blocks":[[28,61,64,68],[64,59,73,66],[73,59,82,66]],"items":[["shoeCabinet",46,65,35,33,"home:shoes","鞋櫃",46,74,80,true],["parcel",77,65,9,14,"home:parcel","包裹",76,74,95,true],["umbrella112",69,65,10,25,"home:life153_umbrellas","傘桶",68,73,90,true],["mail153",42,37,11,10,"home:life153_mail","門邊的信件",41,74,112,true],["metalDoor",9.5,90,15,75,"home:entrance","大門・外出",19,82,85,true]],"walls":[],"doors":[["living","woodDoor",92,88,15,63,88,86,false]],"walk":[[17.5,67],[83.7,67],[96.5,96],[7.3,96]]},"balcony":{"floor":[3.5,64,96.5,90.5],"spawn":[39,86],"blocks":[[3,53,15,62],[15,54,35,64],[75,51,96,64],[3.5,83,8.5,90.5],[91.8,83,96.5,90.5]],"items":[["green",24,60,10,30,"home:balcony","盆栽",24,71,80,true],["green",31,60,9,22,"home:life153_balcony2","另一盆植物",34,71,80,true],["rack",86,60,23,31,"home:laundry","曬衣架",84,70,80,true],["chairBack",8.8,62,13,28,"home:sky","觀景椅",11,70,80,true]],"walls":[],"doors":[["living","glassDoor",52.4,58,44,52,52,67,false]]},"bathroom":{"floor":[3.5,65,96.5,96],"spawn":[89,85],"blocks":[[4,57,35,66.5],[41,55,50,66.5],[60,55,84,66.5]],"items":[["wideCounter",22.4,66,25,27,"home:bathSink260","洗手台",22.4,71,75,true],["cold",45.5,66,10.5,25,"home:bathToilet301","馬桶",45.5,71,70,true],["glassDoor",72,66,24,61,"home:bathShower260","淋浴間",72,72,75,true]],"walls":[["group",22.3,36,15,22,"home:bathMirror260","鏡子",22.4,71,75,true]],"doors":[["hall","woodDoor",92.1,65.0,13.7,58.5,92,71,false]]}},"dynamic":{"light":[18.2,36,8,13,23,75],"cat":[50,85.5,11,15.5,43.8,83.2],"visitor":[82.5,77,8.2,24,82.5,84.5],"gift":[55.7,58.4,4.5,4.5],"mag":[55.8,58.4,4,4.5],"doorBell":[19,48],"ghost":[91,69],"shop":{"book":["studio",[29.5,39,6,7],[31,67]],"pencils":["studio",[74.9,40,6,8],[77,69]],"tablet":["studio",[56,44,8,8],[56,69]],"display":["studio",[70,39,8,13],[62,73]],"drive":["studio",[71,44,5,5],[77,69]],"plush":["bedroom",[32,47,8,12],[30,70]],"camera":["balcony",[83,57,6,8],[84,70]]},"windows":{}}};
+const FLAT250={"rooms":{"studio":{"floor":[5.5,60,94.5,96],"spawn":[44,86],"blocks":[[4,56,16,61],[15,55,45,62],[47,55,80,64],[60,63,72,68],[79,55,86,62]],"items":[["green",10,61,12,24,"plant","盆栽",11,66,80,true],["bookcase",30,61,28,23,"shelf","書櫃",30,67,80,true],["desk",57,45,11,10,"desk","速寫本・練習",56,69,99,true],["pc",65.8,39.6,13,15,"pc","電腦・創作",62,73,99,true],["phone",76.6,45,7,9,"phone","手機",77,69,112,true],["lamp",52.7,39,10,13,"home:clock","桌燈與桌面時鐘",51,69,90,true],["trash",82.1,62,7,14,"trash","垃圾桶",84,67,80,true],["chairRear",66,68,13,24,null,null,66,73,82,true]],"walls":[["studioWindow",26,35,39,33,"window","窗戶",43,67,30,true],["wallShelf",76,34,17,23,"home:life153_supplies","畫具、資料板",75,70,90,true]],"doors":[["hall","woodDoor",93,58,12,52,92,64,false]]},"bedroom":{"floor":[5.5,60,94.5,96],"spawn":[47,83],"blocks":[[1,55,9,62],[9,55,47,65],[46,54,56,62],[56,54,84,62]],"items":[["bed",28,64,38,28,"bed","床鋪・休息",30,70,84,true],["plush113",22.3,46,10,13,"home:plush","床上的娃娃",22,70,113,true],["bookcase",70,62,27,53,"home:wardrobe230","衣櫃",69,69,80,true],["clock",49,47,8,11,"home:clock","床頭時鐘",50,68,112,true]],"walls":[["studioWindow",26,34,34,33,"window","窗戶",42,70,30,true]],"doors":[["hall","woodDoor",92.5,58,13,52,92,65,false]]},"hall":{"floor":[5.5,63,94.5,96],"spawn":[48,84],"blocks":[[37,54,59,66],[92,63,96.5,70.5]],"items":[["console",47.5,65.7,21,22.5,"home:life153_console","小置物桌",48,70,55,true],["keys113",47.3,45,5,5,"home:keys","鑰匙盤",47,70,115,true]],"walls":[["group",46.7,31,14.5,19,"home:familyPhoto","全家福",49,71,80,true],["prop170_calendar",60.7,29.5,5.6,11.5,"home:life153_calendar","月曆",63,68,85,true]],"doors":[["studio","woodDoor",20.7,63.3,15,56.5,20.7,68,false],["bedroom","woodDoor",77.2,63.3,15,56.5,77.2,68,false],["living","woodDoor",50,97,22,9,50,90,false],["bathroom","woodDoor",95.7,70.5,8.4,65.5,92,74,false]]},"living":{"floor":[5.5,54,94.5,96],"spawn":[84,88],"blocks":[[41.5,62.9,73.5,85.3],[51.4,54.5,64.8,64.5],[46.7,48,73.3,55.8],[73.3,49,76.1,55.1],[94.0,54,96.5,67.2]],"items":[["tvstand",60,55.8,26.5,32.6,"home:tv","電視",44.5,58.2,85,true],["remote113",71,40.8,4,4.5,"home:remote","遙控器",77.9,58.5,100,true],["sofaRear",57.6,85.4,31.8,23.5,"home:living","沙發",57.6,90,90,true],["sideTable",58.2,65.5,13.5,11.6,"home:life153_magazine","茶几",48.8,60,85,true],["prop170_console",67.6,40.4,5,5.5,"home:console170","遊戲機",77.9,59,115,true]],"walls":[["childhood",58.4,20.7,11.8,10.2,"home:masterpieces260","畫作",44.5,58.2,80,true],["prop170_album",38.5,30.9,9.0,11.0,"home:album","合照",38.5,57.5,115,true]],"doors":[["hall","woodDoor",7.3,53.2,11,46.3,7.3,57,false],["entrance","woodDoor",24.8,53.2,11,46.3,25,57,false],["kitchen","woodDoor",96.2,67,7.5,61,91.8,73,false],["balcony","glassDoor",83.8,53.1,17.4,49,85,58.5,false]]},"kitchen":{"floor":[5.5,61,94.5,96],"spawn":[50,83],"blocks":[[17,59,85,64],[85,56,98,64]],"items":[["wideCounter",67,62,19,26,"home:kitchen","料理台",67,69,80,true],["recipe113",54.5,42,8,9,"home:recipe","食譜紙條",54.5,69,112,true],["cold",90.6,62,14,47,"home:fridge2","冰箱",90,69,80,true],["prop170_mug",48.2,42,7,9,"home:cup170","馬克杯",48,69,111,true],["prop170_soap",33.5,42,8,9,"home:cleaning303","清潔用具",34,69,109,true],["prop170_board",57.2,34,15,15,"home:life153_utensils","廚具",58,69,110,true]],"walls":[["studioWindow",34,32,25,30,"window","窗戶",40,69,30,true]],"doors":[["living","woodDoor",8.5,58,13,52,8.5,65,false]]},"entrance":{"floor":[5.5,67,94.5,96],"spawn":[50,85],"blocks":[[28,61,64,68],[64,59,73,66],[73,59,82,66]],"items":[["shoeCabinet",46,65,35,33,"home:shoes","鞋櫃",46,74,80,true],["parcel",77,65,9,14,"home:parcel","包裹",76,74,95,true],["umbrella112",69,65,10,25,"home:life153_umbrellas","傘桶",68,73,90,true],["mail153",42,37,11,10,"home:life153_mail","門邊的信件",41,74,112,true],["metalDoor",9.5,90,15,75,"home:entrance","大門・外出",19,82,85,true]],"walls":[],"doors":[["living","woodDoor",92,88,15,63,88,86,false]],"walk":[[17.5,67],[83.7,67],[96.5,96],[7.3,96]]},"balcony":{"floor":[5.5,64,94.5,90.5],"spawn":[39,86],"blocks":[[3,53,15,62],[15,54,35,64],[75,51,96,64],[3.5,83,8.5,90.5],[91.8,83,96.5,90.5]],"items":[["green",24,60,10,30,"home:balcony","盆栽",24,71,80,true],["green",31,60,9,22,"home:life153_balcony2","另一盆植物",34,71,80,true],["rack",86,60,23,31,"home:laundry","曬衣架",84,70,80,true],["chairBack",8.8,62,13,28,"home:sky","觀景椅",11,70,80,true]],"walls":[],"doors":[["living","glassDoor",52.4,58,44,52,52,67,false]]},"bathroom":{"floor":[5.5,65,94.5,96],"spawn":[89,85],"blocks":[[4,57,35,66.5],[41,55,50,66.5],[60,55,84,66.5]],"items":[["wideCounter",22.4,66,25,27,"home:bathSink260","洗手台",22.4,71,75,true],["cold",45.5,66,10.5,25,"home:bathToilet301","馬桶",45.5,71,70,true],["glassDoor",72,66,24,61,"home:bathShower260","淋浴間",72,72,75,true]],"walls":[["group",22.3,36,15,22,"home:bathMirror260","鏡子",22.4,71,75,true]],"doors":[["hall","woodDoor",92.1,65.0,13.7,58.5,92,71,false]]}},"dynamic":{"light":[18.2,36,8,13,23,75],"cat":[50,85.5,11,15.5,43.8,83.2],"visitor":[82.5,77,8.2,24,82.5,84.5],"gift":[55.7,58.4,4.5,4.5],"mag":[55.8,58.4,4,4.5],"doorBell":[19,48],"ghost":[91,69],"shop":{"book":["studio",[29.5,39,6,7],[31,67]],"pencils":["studio",[74.9,40,6,8],[77,69]],"tablet":["studio",[56,44,8,8],[56,69]],"display":["studio",[70,39,8,13],[62,73]],"drive":["studio",[71,44,5,5],[77,69]],"plush":["bedroom",[32,47,8,12],[30,70]],"camera":["balcony",[83,57,6,8],[84,70]]},"windows":{}}};
 const rooms250=FLAT250.rooms,D250=FLAT250.dynamic;
 const file250=r=>r==='entrance'?'entry.png':r+'.png';
 const pic250=r=>'assets/flat270/'+file250(r);
@@ -6965,8 +6997,8 @@ function tickPeople350(st,t,dt){for(const n of st.people){if(t>n.next&&!n.path.l
  const p=n.path[0];if(!p)continue;const dx=p[0]-n.x,dy=p[1]-n.y,d=Math.hypot(dx,dy);if(d<2){n.path.shift();continue}const q=[n.x+dx/d*Math.min(d,24*dt),n.y+dy/d*Math.min(d,24*dt)];if(blocked350(...q,st.objects)||Math.hypot(q[0]-st.x,q[1]-st.y)<13){n.path=[];continue}n.x=q[0];n.y=q[1];n.dir=Math.abs(dx)>Math.abs(dy)?1:0;n.flip=dx<0;n.phase=t;
  }}
 function gameView350(st,t){const g=st.g;g.imageSmoothingEnabled=false;drawBackdrop350(g,map350[st.id],t);const sorted=st.objects.filter(o=>wallKind350(o.kind));for(const o of sorted)drawProp350(g,o,t);
- const all=st.objects.filter(o=>!wallKind350(o.kind)).map(o=>({y:o.y+o.h/2,draw:()=>drawProp350(g,o,t)}));for(const n of st.people){all.push({y:n.y,draw:()=>{rect350(g,n.x-7,n.y-1,14,3,'#5f4d433b');const frames=visitorFrames293(n.person),src=frames.length?frames[t-n.phase<180?Math.floor(t/150)%frames.length:0]:peopleArt160[n.person]?.sprite;sprite350(g,src,n.x,n.y,18,30,n.flip)}})}
- all.push({y:st.y,draw:()=>{rect350(g,st.x-7,st.y-1,14,3,'#5f4d433b');const frames=HERO350[st.dir]||HERO350[0];const frame=st.moving?Math.floor(t/145)%3:0;sprite350(g,frames[frame],st.x,st.y,18,30,st.flip)}});
+ const all=st.objects.filter(o=>!wallKind350(o.kind)).map(o=>({y:o.y+o.h/2,draw:()=>drawProp350(g,o,t)}));for(const n of st.people){all.push({y:n.y,draw:()=>{rect350(g,n.x-7,n.y-1,14,3,'#5f4d433b');const frames=visitorFrames293(n.person),src=frames.length?frames[t-n.phase<180?Math.floor(t/150)%frames.length:0]:peopleArt160[n.person]?.sprite;sprite350(g,src,n.x,n.y,29,48,n.flip)}})}
+ all.push({y:st.y,draw:()=>{rect350(g,st.x-7,st.y-1,14,3,'#5f4d433b');const frames=HERO350[st.dir]||HERO350[0];const frame=st.moving?Math.floor(t/145)%3:0;sprite350(g,frames[frame],st.x,st.y,29,48,st.flip)}});
  all.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());
  if(decorSelect350&&st.id==='atelier'){const o=st.objects.find(x=>x.id===decorSelect350);if(o){const [x,y,r,b]=bounds350(o);g.strokeStyle='#fff2a8';g.lineWidth=2;g.strokeRect(x-2,y-5,r-x+4,b-y+8)}}
  const e=near350(st);if(e?.type==='obj'){const o=e.o;rect350(g,o.x-3,o.y-o.h/2-8,6,5,'#f5e9bf');rect350(g,o.x-1,o.y-o.h/2-7,2,3,'#5b4b48')}if(st.path.length){const p=st.path.at(-1);rect350(g,p[0]-2,p[1]-2,4,4,'#f5e3a1')}
@@ -6991,7 +7023,7 @@ function showMap350(id,keep=null){
  by('v35act').onclick=()=>doAct();by('v35exit').onclick=district350;
  cv.onpointerdown=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*320/r.width,y=(e.clientY-r.top)*184/r.height;
   if(decorSelect350&&id==='atelier'){if(move350(decorSelect350,x,y)){decorSelect350='';st.objects=actualObjects350('atelier');if(blocked350(st.x,st.y,st.objects)){st.x=160;st.y=167;}st.path=[];st.pending=null;by('v35event').textContent='已移動家具並儲存。';}else by('v35event').textContent='這個位置會重疊、堵住入口或讓家具無法靠近。';return;}
-  const npc=st.people.find(n=>Math.abs(n.x-x)<12&&y<n.y+4&&y>n.y-31),o=st.objects.slice().reverse().find(o=>{const [l,t,r,b]=bounds350(o);return x>=l-5&&x<=r+5&&y>=t-5&&y<=b+5});let target=[x,Math.max(51,y)],pending=null;if(npc){target=[npc.x,npc.y];pending={type:'npc',n:npc,label:REL_NAMES330[npc.person]}}else if(o){target=o.anchor;pending={type:'obj',o,label:o.label}}else if(y>176&&x>137&&x<183){target=[160,174];pending={type:'exit',label:'返回地圖'}}st.path=path350([st.x,st.y],target,st.objects);st.pending=pending;st.keys.clear();
+  const npc=st.people.find(n=>Math.abs(n.x-x)<17&&y<n.y+4&&y>n.y-49),o=st.objects.slice().reverse().find(o=>{const [l,t,r,b]=bounds350(o);return x>=l-5&&x<=r+5&&y>=t-5&&y<=b+5});let target=[x,Math.max(51,y)],pending=null;if(npc){target=[npc.x,npc.y];pending={type:'npc',n:npc,label:REL_NAMES330[npc.person]}}else if(o){target=o.anchor;pending={type:'obj',o,label:o.label}}else if(y>176&&x>137&&x<183){target=[160,174];pending={type:'exit',label:'返回地圖'}}st.path=path350([st.x,st.y],target,st.objects);st.pending=pending;st.keys.clear();
  };
  if(by('exhibitPrev350'))by('exhibitPrev350').onclick=()=>{galleryPage350=Math.max(0,galleryPage350-1);showMap350('gallery',[st.x,st.y])};
  if(by('exhibitNext350'))by('exhibitNext350').onclick=()=>{galleryPage350=Math.min(Math.max(0,Math.ceil(artList350().length/5)-1),galleryPage350+1);showMap350('gallery',[st.x,st.y])};
@@ -8398,8 +8430,8 @@ const viewBefore400=gameView350;
 gameView350=function(st,t){const cv=st.cv;if(!cv)return viewBefore400(st,t);if(!st.hd391){cv.width=960;cv.height=552;st.g=cv.getContext('2d');st.hd391=true}const g=st.g;g.setTransform(cv.width/320,0,0,cv.height/184,0,0);g.imageSmoothingEnabled=false;drawBackdrop350(g,map350[st.id],t);
  for(const o of st.objects.filter(o=>wallKind350(o.kind)))drawProp350(g,o,t);
  const all=st.objects.filter(o=>!wallKind350(o.kind)).map(o=>({y:o.y+o.h/2,draw:()=>drawProp350(g,o,t)}));
- for(const n of st.people)all.push({y:n.y,draw:()=>{rect350(g,n.x-7,n.y-1,14,3,'#5f4d433b');const p=npcImage400(n,t);sprite350(g,p.src,n.x,n.y,18,30,p.flip)}});
- all.push({y:st.y,draw:()=>{rect350(g,st.x-7,st.y-1,14,3,'#5f4d433b');const f=HERO350[st.dir]||HERO350[0];sprite350(g,f[st.moving?Math.floor(t/145)%3:0],st.x,st.y,18,30,st.flip)}});
+ for(const n of st.people)all.push({y:n.y,draw:()=>{rect350(g,n.x-7,n.y-1,14,3,'#5f4d433b');const p=npcImage400(n,t);sprite350(g,p.src,n.x,n.y,29,48,p.flip)}});
+ all.push({y:st.y,draw:()=>{rect350(g,st.x-7,st.y-1,14,3,'#5f4d433b');const f=HERO350[st.dir]||HERO350[0];sprite350(g,f[st.moving?Math.floor(t/145)%3:0],st.x,st.y,29,48,st.flip)}});
  all.sort((a,b)=>a.y-b.y).forEach(a=>a.draw());
  if(decorSelect350&&st.id==='atelier'){const o=st.objects.find(x=>x.id===decorSelect350);if(o){const [x,y,r,b]=bounds350(o);g.strokeStyle='#fff2a8';g.lineWidth=2;g.strokeRect(x-2,y-5,r-x+4,b-y+8)}}
  const e=near350(st);if(e?.type==='obj'){let o=e.o;rect350(g,o.x-3,o.y-o.h/2-8,6,5,'#f5e9bf');rect350(g,o.x-1,o.y-o.h/2-7,2,3,'#5b4b48')}
@@ -8762,6 +8794,160 @@ const packState41={};
 function loadArtPack41(kind){if(packState41[kind])return;packState41[kind]='loading';const s=document.createElement('script');s.src='assets/art410/'+kind+'.js';s.async=true;s.onload=()=>{const a=window.__art410?.[kind];if(!a){packState41[kind]='failed';return}packState41[kind]='loaded';if(bgGroups41[kind])Object.assign(assets41.backgrounds,a);else{assets41[kind]=Array.isArray(a)?a:[];if(kind==='npc'||kind==='furn')for(const src of assets41[kind])if(src)image350(src);roomFrames41()}};s.onerror=()=>{packState41[kind]='failed'};document.head.append(s)}
 // First-view packs are preloaded. Dream, travel and night backgrounds are fetched only when needed; legacy art is a safe temporary fallback.
 for(const kind of ['backgrounds','cg','npc','furn'])loadArtPack41(kind);
+
+function frameMetric411(sig){
+ if(!sig?.bookRaw)return null;
+ const{w,h,a}=sig.bookRaw,seen=new Uint8Array(w*h),regions=[];
+ const point=(x,y)=>y*w+x;
+ for(let i=0;i<a.length;i++){if(a[i]||seen[i])continue;let q=[i],n=0,l=w,r=-1,t=h,b=-1,center=false;seen[i]=1;for(let j=0;j<q.length;j++){let v=q[j],x=v%w,y=Math.floor(v/w);n++;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);if(x>=w*.42&&x<=w*.58&&y>=h*.42&&y<=h*.58)center=true;for(let [X,Y] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]])if(X>=0&&Y>=0&&X<w&&Y<h&&!a[point(X,Y)]&&!seen[point(X,Y)]){seen[point(X,Y)]=1;q.push(point(X,Y))}}regions.push({n,l,r,t,b,center,ratio:n/((r-l+1)*(b-t+1)),touch:l===0||t===0||r===w-1||b===h-1})}
+ return {w,h,regions:regions.sort((x,y)=>y.n-x.n).slice(0,5)}
+}
+// QA geometry: reject rectangular decoration frames and crossed scribbles before template confidence can award book credit.
+function bookGuard411(sig,q,v){
+ if(!sig?.bookRaw)return 'shape';
+ const {w,h,a}=sig.bookRaw,at=(x,y)=>x>=0&&y>=0&&x<w&&y<h?!!a[y*w+x]:false;
+ if(w<7||h<7)return 'shape';
+ const regions=frameMetric411(sig).regions;
+ // A nested frame encloses a single near-rectangular blank centre, with balanced margins on all sides.
+ // A real closed book has an offset spine and page edge; an open book has a centre gutter.
+ const frame=regions.some(r=>r.center&&!r.touch&&r.ratio>=.87&&r.n>=w*h*.09&&r.n<=w*h*.64&&
+  r.l>=Math.max(2,w*.105)&&r.t>=Math.max(2,h*.105)&&w-1-r.r>=Math.max(2,w*.105)&&h-1-r.b>=Math.max(2,h*.105)&&
+  Math.abs(r.l-(w-1-r.r))<=Math.max(1,w*.08)&&Math.abs(r.t-(h-1-r.b))<=Math.max(1,h*.08));
+ if(frame)return 'frame';
+ // Four triangular negative spaces (N/E/S/W) indicate an X through a frame rather than a central gutter.
+ const triangles=regions.filter(r=>!r.touch&&r.n>=w*h*.027&&r.ratio>=.32&&r.ratio<=.79);
+ const sides=new Set(triangles.map(r=>{const x=(r.l+r.r)/2-(w-1)/2,y=(r.t+r.b)/2-(h-1)/2;return Math.abs(x/w)>Math.abs(y/h)?(x>0?'r':'l'):(y>0?'b':'t')}));
+ if(sides.size>=4)return 'cross';
+ // Keep a high-confidence match with independently observed outer/page boundaries,
+ // including thick pixels whose inner line merges into the page. Do not pay for an unstructured similarity score.
+ if(!q?.kind&&!(q?.outline&&q?.pageEdge&&v.scores?.book>=.975))return 'shape';
+ return '';
+}
+function outlinePot411(sig){
+ if(!sig?.bookRaw||sig.aspect<.3||sig.aspect>1.85)return false;
+ if(!plantStructure31(sig))return false;
+ const {w,h,a}=sig.bookRaw,rows=[];
+ for(let y=0;y<h;y++){let l=w,r=-1,n=0;for(let x=0;x<w;x++)if(a[y*w+x]){l=Math.min(l,x);r=x;n++;}rows.push({l,r,n,width:r-l+1})}
+ // A real pot has unmistakable width and a stable base. Thin flowers without a vessel are not accepted.
+ const floor=rows.slice(Math.floor(h*.83)).sort((x,y)=>y.width-x.width)[0];if(!floor||floor.width<w*.35||floor.n<floor.width*.54)return false;
+ const c=(floor.l+floor.r)/2;let stem=false,leaf=false;
+ for(let y=Math.floor(h*.23);y<Math.floor(h*.60);y++){const r=rows[y];if(r.n&&r.width<floor.width*.60&&r.l<=c+floor.width*.20&&r.r>=c-floor.width*.20)stem=true;if(r.n&&r.width>floor.width*.60)leaf=true}
+ return stem&&leaf;
+}
+const recogniseBefore411=recognise311;
+recognise311=function(p){
+ const v=recogniseBefore411(p);
+ // Do not alter the old cache or change validated cat and separated-volume pathways.
+ const sig=motifSignature294(p,true),oldName=v.name,q=v.bookStructure;
+ if((v.name==='book'||v.bookNear)&&!(q?.kind==='stack'&&!v.scores&&spacedBooks32(p))){
+  const reason=bookGuard411(sig,q,v);
+  if(reason)return {...v,name:oldName==='book'?null:oldName,bookNear:false,bookBlocked:true,bookConflict:true,bookGuard411:reason};
+ }
+ if(v.name!=='plant'&&v.name!=='cat'&&v.name!=='book'&&(v.plantShape||outlinePot411(sig))&&v.scores?.plant>=.72&&v.scores.plant>=v.confidence-.10)return {...v,name:'plant',plantShape:true,plantConflict:false};
+ return v;
+};
+const oldBookFeedback411=bookFeedback30;
+bookFeedback30=function(v){if(v.bookGuard411==='frame')return '辨識到內外兩層方框，不是書本。請畫出與外框相接的書脊及書頁邊緣。';if(v.bookGuard411==='cross')return '辨識到交叉線，不是書頁。請畫出外輪廓、中央書脊和左右獨立頁線。';if(v.bookGuard411==='shape')return '尚未確認書本結構；必須畫出實際書脊與頁邊，單靠外框或亂塗不會驗收。';return oldBookFeedback411(v)};
+const oldPlantFeedback411=plantFeedback31;
+plantFeedback31=function(v){if(v.name!=='plant'&&!v.plantShape)return '尚未找到下方完整的花盆。請補上盆口、兩側盆壁與盆底，再連接花莖；不必塗滿。';return oldPlantFeedback411(v)};
+
+// v41.0.1 — keep the navigation compact and preserve every existing handler.
+function compactMenu411(){
+ const section=document.createElement('section');section.className='menuGroup181';section.hidden=true;
+ const back=document.createElement('button');back.type='button';back.className='menuBack181';back.dataset.menu181='root';back.textContent='返回遊戲選單';back.onclick=()=>openMenu181('');
+ const title=document.createElement('div');title.className='menuHeading181';title.textContent='街區與世界';section.append(back,title);
+ section181.世界=section;panel.append(section);
+ const root=document.createElement('button');root.type='button';root.dataset.menu181='世界';root.textContent='街區與世界';root.onclick=()=>openMenu181('世界');menuRoot181.append(root);
+ const targets=[
+  ['荒謬小結局','收藏','荒謬小結局'],
+  ['本周目人生紀念冊','收藏','本周目人生紀念冊'],
+  ['人生失控・故事簿','故事','人生失控・故事簿'],
+  ['街區探索・創作生活','世界','街區自由探索'],
+  ['荒謬人生・新故事','故事','荒謬人生・新故事'],
+  ['v37.0 失控篇','故事','失控篇'],
+  ['v38.0 世界逐漸離譜篇','故事','世界逐漸離譜篇'],
+  ['v39.1 現實已停止回應篇','故事','現實已停止回應篇'],
+  ['v40.0 世界活起來了・生活紀念冊','收藏','世界生活紀念冊'],
+  ['v41.0 世界會記住你','世界','世界會記住你']
+ ];
+ for(const b of [...panel.children]){if(b.tagName!=='BUTTON')continue;const target=targets.find(t=>t[0]===b.textContent.trim());if(!target)continue;b.textContent=target[2];section181[target[1]].append(b)}
+ openMenu181('');
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;e.preventDefault()}});
+}
+compactMenu411();
+
+// v41.1: consolidate world navigation without deleting saved destinations.
+const districtBefore411=district350;
+district350=function(...args){
+ const result=districtBefore411(...args), modal=by('modal'), container=modal?.querySelector('.v35district');
+ if(!by('districtBack350')||!container)return result;
+ const heading=modal.querySelector('h2');if(heading)heading.textContent='街區地圖';
+ const buttons=[...container.querySelectorAll('button[data-district350],button[data-life-map400]')];
+ const groups=[
+  ['咖啡與閱讀',['cafe','bookshop','second400']],
+  ['展覽與市集',['exhibition','market']],
+  ['自己的創作空間',['gallery','atelier']],
+  ['巷弄與特殊街區',['alley400','late400','nameless400','rift','free']]
+ ];
+ const root=document.createElement('div');root.className='districtRoot411';
+ const pane=document.createElement('div');pane.className='districtPane411';pane.hidden=true;
+ const locationId=b=>b.dataset.district350||b.dataset.lifeMap400;
+ const thumb=(b,k,alt='')=>{const src=assets41.backgrounds[k];if(!src)return;const im=document.createElement('img');im.className='districtThumb411';im.src=src;im.alt=alt;im.loading='lazy';b.prepend(im)};
+ for(const [title,ids] of groups){
+  const group=buttons.filter(b=>ids.includes(locationId(b)));if(!group.length)continue;
+  const b=document.createElement('button');b.type='button';b.className='districtCard411';b.dataset.districtGroup411=title;
+  const name=document.createElement('b');name.textContent=title;b.append(name);thumb(b,ids[0]);
+  b.onclick=()=>{
+   const back=document.createElement('button');back.type='button';back.className='districtReturn411';back.textContent='返回街區地圖';back.onclick=()=>{pane.hidden=true;root.hidden=false;heading.textContent='街區地圖'};
+   pane.replaceChildren(back,...group);for(const leaf of group){if(!leaf.querySelector('img'))thumb(leaf,locationId(leaf));}
+   root.hidden=true;pane.hidden=false;heading.textContent=title;
+  };root.append(b);
+ }
+ // Future destination IDs remain reachable rather than silently dropped.
+ const remaining=buttons.filter(b=>!groups.some(([,ids])=>ids.includes(locationId(b))));for(const b of remaining)root.append(b);
+ container.replaceChildren(root,pane);
+ const area=actions41();if(area){
+  const all=[...area.querySelectorAll(':scope > button')];const duplicate=all.find(b=>b.textContent==='今日人物行程・新版');
+  for(const b of all)if(duplicate&&b.textContent==='人物行程表')b.remove();
+  if(duplicate)duplicate.textContent='人物行程';
+  const extra=[...area.querySelectorAll(':scope > button')].filter(b=>!['districtBack350','memo350'].includes(b.id));
+  if(extra.length){const more=document.createElement('details');more.className='districtMore411';const title=document.createElement('summary');title.textContent='活動與其他入口';const list=document.createElement('div');list.append(...extra);more.append(title,list);area.append(more)}
+ }
+ return result;
+};
+// One physical mother: the existing visitor event is the source of truth.
+routine400=function(){return null};
+const scheduleBefore411=schedule41;
+schedule41=function(...a){return scheduleBefore411(...a).map(r=>{
+ if(r.person!=='mom')return r;
+ const visiting=currentVisit160()?.[0]==='mom',status=visitStatus160();
+ if(visiting&&status==='door')return {...r,where:'visit',label:'玄關門外',activity:'等待應門'};
+ if(visiting&&status==='inside')return {...r,where:'visit',label:'客廳・來訪',activity:'正在拜訪'};
+ return {...r,where:'rest',label:'媽媽自己家中',activity:'依來訪事件前來'};
+})};
+// Keep room instructions about what the player can actually interact with.
+const roomHints411={bedroom:'從走廊前往工作室創作；床與衣櫃可以互動。',living:'與家中來訪者聊天，或探索客廳的物件。',kitchen:'探索冰箱、料理台與餐具。',hall:'靠近門口可查看目的地，並前往其他房間。',entrance:'靠近大門查看外出選項。',balcony:'照顧盆栽，留意陽台的日常。',bathroom:'探索浴室，或返回走廊。'};
+function refreshGoal411(){
+ if(S.finished)return;const e=by('todayGoal250');
+ if(e&&currentRoom!=='studio'&&roomHints411[currentRoom])e.textContent=roomHints411[currentRoom];
+ else if(e&&currentRoom==='studio'&&job190())e.textContent='使用工作室電腦查看進行中的委託。';
+ else if(e&&currentRoom==='studio'&&S.day===1&&S.paintings119.some(p=>p.pixels&&!/^0+$/.test(p.pixels)))e.textContent='作品已保存；可以繼續創作、接案或休息。';
+ const heading=by('chapterTitle150');if(!heading)return;
+ let date=by('chapterDate411');if(!date){date=document.createElement('small');date.id='chapterDate411';heading.after(date)}
+ const parse=d=>date170(d).match(/(\d+) 年 (\d+) 月 (\d+) 日/).slice(1).map(Number);
+ const now=parse(S.day),last=parse(Math.max(1,S.day-1)),delta=(now[0]-last[0])*12+now[1]-last[1];
+ date.textContent=date170(S.day)+(S.day>1&&delta>0?'｜故事已快轉 '+delta+' 個月':'');
+}
+const renderBefore411=render;render=function(...a){const r=renderBefore411(...a);refreshGoal411();return r};
+const drawBefore411=drawRoom;drawRoom=function(...a){const r=drawBefore411(...a);refreshGoal411();return r};
+// No large placeholder illustration if there is no meaningful scene image.
+const dialogBefore411=showDialogue;showDialogue=function(...a){
+ const z=dialogBefore411(...a),modal=by('modal'),inset=modal?.querySelector('.vn-inset'),reward=inset?.querySelector('.reward');
+ if(reward){const generic=reward.querySelector('path[d="M12 12H52V52H12Z"]');const noVisual=!reward.querySelector('img,svg,canvas');
+  if(generic||noVisual){inset.hidden=true;inset.parentElement.classList.add('noIllustration411')}
+ }
+ return z;
+};
 
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
