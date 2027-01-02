@@ -3253,7 +3253,7 @@ window.audioReady170=async()=>{if(!prefs.enabled||prefs.music===0)return true;st
 document.addEventListener('visibilitychange',()=>{if(!ctx)return;if(document.hidden){ctx.suspend().catch(()=>{});}else if(prefs.enabled){ctx.resume().then(()=>{nextAt=ctx.currentTime+.05;}).catch(()=>{});} });
 labels();
 })();
-</script><script src="assets/dialog362.js"></script><script id="story150">(()=>{
+</script><script src="assets/dialog362.js?v=41.0.1-book"></script><script id="story150">(()=>{
 'use strict';
 const by=id=>document.getElementById(id), has=k=>has110(k), mark=k=>mark110(k), ui=()=>!transitioning&&by('overlay').style.display!=='flex';
 const sound=kind=>document.dispatchEvent(new CustomEvent('yubaiSound150',{detail:kind}));
