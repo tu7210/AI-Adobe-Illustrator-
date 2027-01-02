@@ -9158,6 +9158,27 @@ outButton363.onclick=outingHub363;
 // Warm the core art in the background after the initial game view becomes usable.
 setTimeout(()=>{mainAssets422().then(()=>{for(const k of ['travel','dream','night'])pack422(k)})},1200);
 
+// Align old hit targets with the specific doors, notice board and wall lamp painted into new scenes.
+const WALL_ALIGN423={
+ cafe:{board:[281,21,51,27,300,58,true]},
+ late400:{lateNote400:[235,23,23,23,230,60,true]},
+ alley400:{
+  alleyLamp400:[34,19,12,24,34,63,true],
+  alleyBooks400:[76,25,63,48,76,65,true],
+  alleyShop400:[168,25,62,48,168,65,true],
+  alleyStudio400:[263,25,62,48,263,65,true],
+  alleyBoard400:[126,24,17,24,126,62,false]
+ }
+};
+function alignWall423(id,obs){return obs.map(o=>{
+ const a=WALL_ALIGN423[id]?.[o.id];if(!a)return o;
+ return {...o,x:a[0],y:a[1],w:a[2],h:a[3],anchor:[a[4],a[5]],baked423:a[6]?id:null};
+})}
+const actualBefore423=actualObjects350;
+actualObjects350=function(id,...a){return alignWall423(id,actualBefore423(id,...a)).map(o=>id==='late400'&&o.id==='lateRice400'?{...o,sprite422:null}:o)};
+const propBefore423=drawProp350;
+drawProp350=function(g,o,t){if(o.baked423){const im=image350(art422().bg[o.baked423]);if(im?.complete&&im.naturalWidth)return;}return propBefore423(g,o,t)};
+
 const restore250=validState307(savedRun)&&Object.hasOwn(rooms250,savedRun.room)?savedRun.room:null;
 currentRoom=restore250||'bedroom';
 [S.x,S.y]=[5,7].includes(savedRun?.layout230)&&restore250?[Number(savedRun.x),Number(savedRun.y)]:rooms250[currentRoom].spawn.slice();
